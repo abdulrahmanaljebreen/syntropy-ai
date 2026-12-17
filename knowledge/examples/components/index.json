@@ -446,6 +446,13 @@
   "path": "knowledge/examples/components/reinvest/reference.png"
  },
  {
+  "id": "6904:18136",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Planner",
+  "path": "knowledge/examples/components/goal-tracker/goal-planner.png"
+ },
+ {
   "id": "821:17",
   "page": "input",
   "kind": "set",
@@ -972,13 +979,6 @@
   "path": "knowledge/examples/components/card-deal/card-deal-highlights.png"
  },
  {
-  "id": "3048:330",
-  "page": "card-deal",
-  "kind": "set",
-  "name": "CardDeal / Media",
-  "path": "knowledge/examples/components/card-deal/card-deal-media.png"
- },
- {
   "id": "3085:61",
   "page": "card-goal",
   "kind": "set",
@@ -1061,6 +1061,27 @@
   "kind": "set",
   "name": "Section",
   "path": "knowledge/examples/components/section/section.png"
+ },
+ {
+  "id": "6943:794",
+  "page": "card-deal",
+  "kind": "set",
+  "name": "CardDeal / Overlay Title",
+  "path": "knowledge/examples/components/card-deal/card-deal-overlay-title.png"
+ },
+ {
+  "id": "6943:807",
+  "page": "card-deal",
+  "kind": "set",
+  "name": "CardDeal / Overlay Metric",
+  "path": "knowledge/examples/components/card-deal/card-deal-overlay-metric.png"
+ },
+ {
+  "id": "6943:5914",
+  "page": "card-deal",
+  "kind": "set",
+  "name": "CardDeal / KPI Strip",
+  "path": "knowledge/examples/components/card-deal/card-deal-kpi-strip.png"
  },
  {
   "id": "3275:806",
@@ -1350,11 +1371,32 @@
   "path": "knowledge/examples/components/portfolio-header/wallet-chip.png"
  },
  {
-  "id": "3521:3470",
+  "id": "6631:1411",
+  "page": "portfolio-header",
+  "kind": "set",
+  "name": "RollingDigit",
+  "path": "knowledge/examples/components/portfolio-header/rolling-digit.png"
+ },
+ {
+  "id": "6631:1484",
+  "page": "portfolio-header",
+  "kind": "set",
+  "name": "RollingAmount",
+  "path": "knowledge/examples/components/portfolio-header/rolling-amount.png"
+ },
+ {
+  "id": "6904:15122",
   "page": "goal-tracker",
-  "kind": "component",
-  "name": "GoalChart",
-  "path": "knowledge/examples/components/goal-tracker/goal-chart.png"
+  "kind": "set",
+  "name": "Goal / Purpose icon",
+  "path": "knowledge/examples/components/goal-tracker/goal-purpose-icon.png"
+ },
+ {
+  "id": "6904:15167",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Health chip",
+  "path": "knowledge/examples/components/goal-tracker/goal-health-chip.png"
  },
  {
   "id": "3673:2408",
@@ -1362,6 +1404,104 @@
   "kind": "set",
   "name": "ComplianceBadge",
   "path": "knowledge/examples/components/sharia-cma-disclosure/compliance-badge.png"
+ },
+ {
+  "id": "6904:15177",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Month dot",
+  "path": "knowledge/examples/components/goal-tracker/goal-month-dot.png"
+ },
+ {
+  "id": "6904:15193",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Check item",
+  "path": "knowledge/examples/components/goal-tracker/goal-check-item.png"
+ },
+ {
+  "id": "6904:15232",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Celebrate total",
+  "path": "knowledge/examples/components/goal-tracker/goal-celebrate-total.png"
+ },
+ {
+  "id": "6904:15265",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Header entry",
+  "path": "knowledge/examples/components/goal-tracker/goal-header-entry.png"
+ },
+ {
+  "id": "6904:15282",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Purpose tile",
+  "path": "knowledge/examples/components/goal-tracker/goal-purpose-tile.png"
+ },
+ {
+  "id": "6904:15380",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Month dots",
+  "path": "knowledge/examples/components/goal-tracker/goal-month-dots.png"
+ },
+ {
+  "id": "6904:15405",
+  "page": "goal-tracker",
+  "kind": "component",
+  "name": "Goal / Card row",
+  "path": "knowledge/examples/components/goal-tracker/goal-card-row.png"
+ },
+ {
+  "id": "6904:15407",
+  "page": "goal-tracker",
+  "kind": "component",
+  "name": "Goal / Allocation row",
+  "path": "knowledge/examples/components/goal-tracker/goal-allocation-row.png"
+ },
+ {
+  "id": "6904:15409",
+  "page": "goal-tracker",
+  "kind": "component",
+  "name": "Goal / Controls",
+  "path": "knowledge/examples/components/goal-tracker/goal-controls.png"
+ },
+ {
+  "id": "6904:15413",
+  "page": "goal-tracker",
+  "kind": "component",
+  "name": "Goal / Learn card",
+  "path": "knowledge/examples/components/goal-tracker/goal-learn-card.png"
+ },
+ {
+  "id": "6904:15415",
+  "page": "goal-tracker",
+  "kind": "component",
+  "name": "Goal / Expected deal",
+  "path": "knowledge/examples/components/goal-tracker/goal-expected-deal.png"
+ },
+ {
+  "id": "6904:15417",
+  "page": "goal-tracker",
+  "kind": "component",
+  "name": "Goal / Hold card",
+  "path": "knowledge/examples/components/goal-tracker/goal-hold-card.png"
+ },
+ {
+  "id": "6904:15530",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Allocation amount",
+  "path": "knowledge/examples/components/goal-tracker/goal-allocation-amount.png"
+ },
+ {
+  "id": "6904:15597",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Day picker",
+  "path": "knowledge/examples/components/goal-tracker/goal-day-picker.png"
  },
  {
   "id": "3681:2658",
@@ -1376,20 +1516,6 @@
   "kind": "set",
   "name": "ProvinceSelector",
   "path": "knowledge/examples/components/province-selector/province-selector.png"
- },
- {
-  "id": "6631:1411",
-  "page": "portfolio-header",
-  "kind": "set",
-  "name": "RollingDigit",
-  "path": "knowledge/examples/components/portfolio-header/rolling-digit.png"
- },
- {
-  "id": "6631:1484",
-  "page": "portfolio-header",
-  "kind": "set",
-  "name": "RollingAmount",
-  "path": "knowledge/examples/components/portfolio-header/rolling-amount.png"
  },
  {
   "id": "3718:190",
@@ -1707,13 +1833,6 @@
   "path": "knowledge/examples/components/otp-input/otp-input.png"
  },
  {
-  "id": "3488:49761",
-  "page": "goal-tracker",
-  "kind": "set",
-  "name": "Goal card",
-  "path": "knowledge/examples/components/goal-tracker/goal-card.png"
- },
- {
   "id": "952:636",
   "page": "amount-input",
   "kind": "set",
@@ -1945,6 +2064,13 @@
   "path": "knowledge/examples/components/issuance-row/issuance-list.png"
  },
  {
+  "id": "6904:17279",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Month dial",
+  "path": "knowledge/examples/components/goal-tracker/goal-month-dial.png"
+ },
+ {
   "id": "1141:63",
   "page": "file-upload",
   "kind": "set",
@@ -2076,6 +2202,13 @@
   "kind": "set",
   "name": "Search Dropdown",
   "path": "knowledge/examples/components/search/search-dropdown.png"
+ },
+ {
+  "id": "6904:15289",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Purpose row",
+  "path": "knowledge/examples/components/goal-tracker/goal-purpose-row.png"
  },
  {
   "id": "1281:63",
@@ -2554,6 +2687,13 @@
   "path": "knowledge/examples/components/empty-state/illustrations.png"
  },
  {
+  "id": "6904:16543",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Card",
+  "path": "knowledge/examples/components/goal-tracker/goal-card.png"
+ },
+ {
   "id": "2158:2",
   "page": "skeleton",
   "kind": "set",
@@ -2687,6 +2827,13 @@
   "path": "knowledge/examples/components/breadcrumb/breadcrumb.png"
  },
  {
+  "id": "3048:330",
+  "page": "card-deal",
+  "kind": "set",
+  "name": "CardDeal / Media",
+  "path": "knowledge/examples/components/card-deal/card-deal-media.png"
+ },
+ {
   "id": "4013:1046",
   "page": "scroll-container",
   "kind": "set",
@@ -2699,6 +2846,20 @@
   "kind": "set",
   "name": "CardDeal",
   "path": "knowledge/examples/components/card-deal/card-deal.png"
+ },
+ {
+  "id": "3456:9742",
+  "page": "investment-calculator",
+  "kind": "set",
+  "name": "Calculator-list-item",
+  "path": "knowledge/examples/components/investment-calculator/calculator-list-item.png"
+ },
+ {
+  "id": "6944:925",
+  "page": "card-deal",
+  "kind": "set",
+  "name": "CardDeal / Feature",
+  "path": "knowledge/examples/components/card-deal/card-deal-feature.png"
  },
  {
   "id": "3091:392",
@@ -2848,13 +3009,6 @@
   "path": "knowledge/examples/components/investment-calculator/investment-calculator.png"
  },
  {
-  "id": "3456:9742",
-  "page": "investment-calculator",
-  "kind": "set",
-  "name": "Calculator-list-item",
-  "path": "knowledge/examples/components/investment-calculator/calculator-list-item.png"
- },
- {
   "id": "5996:5988",
   "page": "investment-calculator",
   "kind": "set",
@@ -2876,25 +3030,53 @@
   "path": "knowledge/examples/components/reservation-timer/small-numbers.png"
  },
  {
-  "id": "3488:48634",
+  "id": "6904:15198",
   "page": "goal-tracker",
   "kind": "set",
-  "name": "Goal-Card",
-  "path": "knowledge/examples/components/goal-tracker/goal-card.png"
+  "name": "Goal / Month tile",
+  "path": "knowledge/examples/components/goal-tracker/goal-month-tile.png"
  },
  {
-  "id": "3519:2731",
+  "id": "6904:15325",
   "page": "goal-tracker",
   "kind": "set",
-  "name": "GoalCard",
-  "path": "knowledge/examples/components/goal-tracker/goal-card.png"
+  "name": "Goal / Purpose picker",
+  "path": "knowledge/examples/components/goal-tracker/goal-purpose-picker.png"
  },
  {
-  "id": "3569:2394",
+  "id": "6904:15598",
   "page": "goal-tracker",
   "kind": "set",
-  "name": "GoalPlan",
-  "path": "knowledge/examples/components/goal-tracker/goal-plan.png"
+  "name": "Goal / Summary",
+  "path": "knowledge/examples/components/goal-tracker/goal-summary.png"
+ },
+ {
+  "id": "6904:15424",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Card form",
+  "path": "knowledge/examples/components/goal-tracker/goal-card-form.png"
+ },
+ {
+  "id": "6904:15437",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Card verification",
+  "path": "knowledge/examples/components/goal-tracker/goal-card-verification.png"
+ },
+ {
+  "id": "6904:16816",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Month",
+  "path": "knowledge/examples/components/goal-tracker/goal-month.png"
+ },
+ {
+  "id": "6904:17078",
+  "page": "goal-tracker",
+  "kind": "set",
+  "name": "Goal / Month · fresh",
+  "path": "knowledge/examples/components/goal-tracker/goal-month-fresh.png"
  },
  {
   "id": "3663:2618",

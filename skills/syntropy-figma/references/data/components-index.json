@@ -3,15 +3,15 @@
  "source": {
   "file": "a7Z956YZy9n6f9uz5DK16Y",
   "name": "Syntropy - Safqah Design System 2.0.0",
-  "lastModified": "2026-10-22T16:35:49Z"
+  "lastModified": "2026-12-17T12:17:57Z"
  },
  "counts": {
   "pages": 85,
-  "sets": 326,
-  "standalone": 34,
-  "variants": 4931,
-  "published": 285,
-  "withDescription": 63
+  "sets": 347,
+  "standalone": 39,
+  "variants": 4985,
+  "published": 282,
+  "withDescription": 94
  },
  "families": [
   {
@@ -618,7 +618,7 @@
    "name": "GoalTracker",
    "slug": "goal-tracker",
    "family": "08 Safqah-Specific",
-   "status": "wip"
+   "status": "stable"
   },
   {
    "id": "69:960",
@@ -9600,7 +9600,7 @@
    "hidden": false,
    "key": "094e7b2bb619ed24701bccd46d9e223c7e26aef4",
    "description": "",
-   "variantCount": 66,
+   "variantCount": 70,
    "props": [
     {
      "name": "Property 1",
@@ -9640,7 +9640,9 @@
       "Face ID standing",
       "Face ID flat",
       "Face ID deep",
-      "Face ID layered"
+      "Face ID layered",
+      "Files",
+      "Hourglass"
      ],
      "canonicalOptions": [
       "Scheduled",
@@ -9675,7 +9677,9 @@
       "Face ID standing",
       "Face ID flat",
       "Face ID deep",
-      "Face ID layered"
+      "Face ID layered",
+      "Files",
+      "Hourglass"
      ],
      "issue": "unnamed property in Figma"
     },
@@ -13797,7 +13801,7 @@
    "hidden": false,
    "key": "7c9b7f843c5b03b1ba6aaf306cdc079637d5b761",
    "description": "CardDeal Media atom — image surface. Size=Hero (16:9, r16) / Thumb (square, r8). Swap the image fill per deal.",
-   "variantCount": 2,
+   "variantCount": 3,
    "props": [
     {
      "name": "Size",
@@ -13806,11 +13810,13 @@
      "default": "Hero",
      "options": [
       "Hero",
-      "Thumb"
+      "Thumb",
+      "Feature"
      ],
      "canonicalOptions": [
       "Hero",
-      "Thumb"
+      "Thumb",
+      "Feature"
      ]
     }
    ],
@@ -13820,6 +13826,215 @@
     "container": "3034:49024"
    },
    "published": true
+  },
+  {
+   "id": "6943:794",
+   "name": "CardDeal / Overlay Title",
+   "kind": "set",
+   "page": "card-deal",
+   "pageCode": "07a",
+   "family": "07 Cards & Lists",
+   "status": "stable",
+   "hidden": false,
+   "key": "d9f6831b290647550e157f4891943f26a44c8adc",
+   "description": "Deal name and highlights set on a photo. White title, 70% white highlights on one line.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "Title",
+     "canonical": "title",
+     "type": "TEXT",
+     "default": "مشروع رابية نجد"
+    },
+    {
+     "name": "Highlights",
+     "canonical": "highlights",
+     "type": "TEXT",
+     "default": "عائد عالي • 14 سنة خبرة تطوير • ضمانات ثلاثة أضعاف التمويل"
+    },
+    {
+     "name": "Direction",
+     "canonical": "direction",
+     "type": "VARIANT",
+     "default": "RTL",
+     "options": [
+      "RTL",
+      "LTR"
+     ],
+     "canonicalOptions": [
+      "RTL",
+      "LTR"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "3053:344",
+    "reference": null,
+    "container": "6943:785"
+   },
+   "published": false
+  },
+  {
+   "id": "6943:807",
+   "name": "CardDeal / Overlay Metric",
+   "kind": "set",
+   "page": "card-deal",
+   "pageCode": "07a",
+   "family": "07 Cards & Lists",
+   "status": "stable",
+   "hidden": false,
+   "key": "4a294d8195a3549fdf5f76e3323d0e0c136c097d",
+   "description": "Label over value for the frosted KPI strip. Brand tone shows the return in light green.",
+   "variantCount": 4,
+   "props": [
+    {
+     "name": "Label",
+     "canonical": "label",
+     "type": "TEXT",
+     "default": "عائد الاستثمار"
+    },
+    {
+     "name": "Value",
+     "canonical": "value",
+     "type": "TEXT",
+     "default": "12% - 29%"
+    },
+    {
+     "name": "Tone",
+     "canonical": "tone",
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Brand"
+     ],
+     "canonicalOptions": [
+      "Default",
+      "Brand"
+     ]
+    },
+    {
+     "name": "Direction",
+     "canonical": "direction",
+     "type": "VARIANT",
+     "default": "RTL",
+     "options": [
+      "RTL",
+      "LTR"
+     ],
+     "canonicalOptions": [
+      "RTL",
+      "LTR"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "3053:344",
+    "reference": null,
+    "container": "6943:785"
+   },
+   "published": false
+  },
+  {
+   "id": "6943:5914",
+   "name": "CardDeal / KPI Strip",
+   "kind": "set",
+   "page": "card-deal",
+   "pageCode": "07a",
+   "family": "07 Cards & Lists",
+   "status": "stable",
+   "hidden": false,
+   "key": "9a2a0f80d5592dca0e20a854081c33f967983de9",
+   "description": "Frosted strip at the bottom of the feature card: return, term and the open arrow. Composes Overlay Metric, Divider and the Syntropy arrow icon.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "Direction",
+     "canonical": "direction",
+     "type": "VARIANT",
+     "default": "RTL",
+     "options": [
+      "RTL",
+      "LTR"
+     ],
+     "canonicalOptions": [
+      "RTL",
+      "LTR"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "3053:344",
+    "reference": null,
+    "container": "6943:785"
+   },
+   "published": false
+  },
+  {
+   "id": "6944:925",
+   "name": "CardDeal / Feature",
+   "kind": "set",
+   "page": "card-deal",
+   "pageCode": "07a",
+   "family": "07 Cards & Lists",
+   "status": "stable",
+   "hidden": false,
+   "key": "3c3ed815bb6ef007a71e9a48ede56d2c836528f7",
+   "description": "App Store style deal card for the Deals home. Full photo, tags and the qualified badge on top, title and highlights, then the frosted KPI strip. Tapping it grows the card into the deal page photo. Built from Media (Feature), Deal_Tags, Overlay Title and KPI Strip.\n\nTint: the scrim and the kpis strip take the colour of the photo (a dark tone sampled from its lower part), so the glass reads as part of the picture. Override both per card when the photo changes.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "Qualified",
+     "canonical": "qualified",
+     "type": "BOOLEAN",
+     "default": true
+    },
+    {
+     "name": "Tag 1",
+     "canonical": "tag1",
+     "type": "BOOLEAN",
+     "default": true
+    },
+    {
+     "name": "Tag 2",
+     "canonical": "tag2",
+     "type": "BOOLEAN",
+     "default": true
+    },
+    {
+     "name": "Tag 3",
+     "canonical": "tag3",
+     "type": "BOOLEAN",
+     "default": true
+    },
+    {
+     "name": "Media image",
+     "canonical": "mediaImage",
+     "type": "INSTANCE_SWAP",
+     "default": "6943:808",
+     "defaultComponent": "Size=Feature"
+    },
+    {
+     "name": "Direction",
+     "canonical": "direction",
+     "type": "VARIANT",
+     "default": "RTL",
+     "options": [
+      "RTL",
+      "LTR"
+     ],
+     "canonicalOptions": [
+      "RTL",
+      "LTR"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "3053:344",
+    "reference": null,
+    "container": "6944:923"
+   },
+   "published": false
   },
   {
    "id": "3085:61",
@@ -17725,7 +17940,7 @@
     "reference": "3452:3591",
     "container": "5998:370314"
    },
-   "published": false
+   "published": true
   },
   {
    "id": "5994:6001",
@@ -19819,270 +20034,966 @@
    "published": false
   },
   {
-   "id": "3488:48634",
-   "name": "Goal-Card",
+   "id": "6904:15122",
+   "name": "Goal / Purpose icon",
    "kind": "set",
    "page": "goal-tracker",
    "pageCode": "08f",
    "family": "08 Safqah-Specific",
-   "status": "wip",
+   "status": "stable",
    "hidden": false,
-   "key": "39d7d630ff748278313714cd56b0937fe50cecda",
-   "description": "",
-   "variantCount": 13,
+   "key": "30f4efbc745f3dcbb2d0c4f1ee4d1d51381ce166",
+   "description": "Isometric goal-type icon. Type: House, Car, Marriage, Education, Other. Tokens border/brand/accent and bg/brand/accent-50/100.",
+   "variantCount": 5,
    "props": [
     {
-     "name": "RIO",
-     "canonical": "rio",
-     "type": "TEXT",
-     "default": "123.03+"
-    },
-    {
-     "name": "Currency",
-     "canonical": "currency",
-     "type": "TEXT",
-     "default": "ريال"
-    },
-    {
-     "name": "Message",
-     "canonical": "message",
-     "type": "TEXT",
-     "default": "ملتزم بالخطة، استمر على هذا الأداء."
-    },
-    {
-     "name": "Show CTA",
-     "canonical": "showCta",
-     "type": "BOOLEAN",
-     "default": false
-    },
-    {
-     "name": "State",
-     "canonical": "state",
+     "name": "Type",
+     "canonical": "type",
      "type": "VARIANT",
-     "default": "No-goal",
+     "default": "House",
      "options": [
-      "No-goal",
-      "Property 210",
-      "Property 211",
-      "Property 212",
-      "Goal start outline",
-      "No-goal - outline",
-      "Goal start"
+      "House",
+      "Car",
+      "Marriage",
+      "Education",
+      "Other"
      ],
      "canonicalOptions": [
-      "No-goal",
-      "Property 210",
-      "Property 211",
-      "Property 212",
-      "Goal start outline",
-      "No-goal - outline",
-      "Goal start"
-     ]
-    },
-    {
-     "name": "Language",
-     "canonical": "language",
-     "type": "VARIANT",
-     "default": "Arabic",
-     "options": [
-      "Arabic",
-      "English"
-     ],
-     "canonicalOptions": [
-      "Arabic",
-      "English"
+      "House",
+      "Car",
+      "Marriage",
+      "Education",
+      "Other"
      ]
     }
    ],
    "frames": {
-    "doc": null,
+    "doc": "6902:23741",
     "reference": null,
-    "container": null
+    "container": "6902:22562"
    },
    "published": false
   },
   {
-   "id": "3488:49761",
-   "name": "Goal card",
+   "id": "6904:15167",
+   "name": "Goal / Health chip",
    "kind": "set",
    "page": "goal-tracker",
    "pageCode": "08f",
    "family": "08 Safqah-Specific",
-   "status": "wip",
+   "status": "stable",
    "hidden": false,
-   "key": "08374137cf3a4e61581fcb2dcb3716aba2004878",
-   "description": "",
-   "variantCount": 6,
+   "key": "43b110ce9f3a7ae7c702ec862a893276b67c25c3",
+   "description": "Status chip on the goal card. Health: On track, Missed, Missed 3+.",
+   "variantCount": 3,
    "props": [
     {
-     "name": "Property 1",
-     "canonical": "unnamed1",
+     "name": "Health",
+     "canonical": "health",
      "type": "VARIANT",
-     "default": "Begining",
+     "default": "On track",
      "options": [
-      "Begining",
-      "Started",
-      "Static"
+      "On track",
+      "Missed",
+      "Missed 3+"
      ],
      "canonicalOptions": [
-      "Begining",
-      "Started",
-      "Static"
-     ],
-     "issue": "unnamed property in Figma"
-    },
-    {
-     "name": "Language",
-     "canonical": "language",
-     "type": "VARIANT",
-     "default": "Arabic",
-     "options": [
-      "Arabic",
-      "English"
-     ],
-     "canonicalOptions": [
-      "Arabic",
-      "English"
+      "On track",
+      "Missed",
+      "Missed 3+"
      ]
     }
    ],
    "frames": {
-    "doc": null,
+    "doc": "6902:23741",
     "reference": null,
-    "container": null
+    "container": "6902:22562"
    },
-   "published": true
+   "published": false
   },
   {
-   "id": "3519:2731",
-   "name": "GoalCard",
+   "id": "6904:15177",
+   "name": "Goal / Month dot",
    "kind": "set",
    "page": "goal-tracker",
    "pageCode": "08f",
    "family": "08 Safqah-Specific",
-   "status": "wip",
+   "status": "stable",
    "hidden": false,
-   "key": "df0f51d79cc9cf92c4349a3459674550bc3a1444",
-   "description": "",
+   "key": "e84a49fb27bd492198962611e59e042519b5d8fe",
+   "description": "One month in the month pager. Status (done, missed, paused, current, upcoming, clock) × Size.",
    "variantCount": 13,
+   "props": [
+    {
+     "name": "Status",
+     "canonical": "status",
+     "type": "VARIANT",
+     "default": "Active",
+     "options": [
+      "Active",
+      "Done",
+      "Missed",
+      "Future",
+      "Current",
+      "Dial"
+     ],
+     "canonicalOptions": [
+      "Active",
+      "Done",
+      "Missed",
+      "Future",
+      "Current",
+      "Dial"
+     ]
+    },
+    {
+     "name": "Size",
+     "canonical": "size",
+     "type": "VARIANT",
+     "default": "Strip",
+     "options": [
+      "Strip",
+      "Edge",
+      "Ring",
+      "Selected"
+     ],
+     "canonicalOptions": [
+      "Strip",
+      "Edge",
+      "Ring",
+      "Selected"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22562"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15193",
+   "name": "Goal / Check item",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "7bc36a8576c710491f7129cbb3c62def1b25523a",
+   "description": "Row of the monthly checklist. State: Default, Checked. Built on Checkbox.",
+   "variantCount": 2,
    "props": [
     {
      "name": "State",
      "canonical": "state",
      "type": "VARIANT",
-     "default": "No-goal",
+     "default": "Done",
      "options": [
-      "Property 210",
-      "No-goal",
-      "Property 211",
-      "Property 212",
-      "Goal start",
-      "No-goal - outline",
-      "Goal start outline"
+      "Done",
+      "Todo"
      ],
      "canonicalOptions": [
-      "Property 210",
-      "No-goal",
-      "Property 211",
-      "Property 212",
-      "Goal start",
-      "No-goal - outline",
-      "Goal start outline"
-     ]
-    },
-    {
-     "name": "Language",
-     "canonical": "language",
-     "type": "VARIANT",
-     "default": "English",
-     "options": [
-      "English",
-      "Arabic"
-     ],
-     "canonicalOptions": [
-      "English",
-      "Arabic"
+      "Done",
+      "Todo"
      ]
     }
    ],
    "frames": {
-    "doc": null,
+    "doc": "6902:23741",
     "reference": null,
-    "container": null
+    "container": "6902:22562"
    },
-   "published": true
+   "published": false
   },
   {
-   "id": "3521:3470",
-   "name": "GoalChart",
-   "kind": "component",
-   "page": "goal-tracker",
-   "pageCode": "08f",
-   "family": "08 Safqah-Specific",
-   "status": "wip",
-   "hidden": false,
-   "key": "0c3a853655a4b2d30b78ef30ee841df060c82c67",
-   "description": "",
-   "variantCount": 1,
-   "props": [],
-   "frames": {
-    "doc": null,
-    "reference": null,
-    "container": null
-   },
-   "published": true
-  },
-  {
-   "id": "3569:2394",
-   "name": "GoalPlan",
+   "id": "6904:15198",
+   "name": "Goal / Month tile",
    "kind": "set",
    "page": "goal-tracker",
    "pageCode": "08f",
    "family": "08 Safqah-Specific",
-   "status": "wip",
+   "status": "stable",
    "hidden": false,
-   "key": "a047da758ef91b75ca1029c667ccd4f4b3ef06e0",
-   "description": "",
-   "variantCount": 6,
+   "key": "bc579347bdcc05de4197f781e5e8ec7f8b00ed09",
+   "description": "Month card in the month carousel. State: Done, Current, Upcoming.",
+   "variantCount": 3,
    "props": [
     {
-     "name": "Property 1",
-     "canonical": "unnamed1",
+     "name": "State",
+     "canonical": "state",
      "type": "VARIANT",
-     "default": "Started",
+     "default": "Done",
      "options": [
-      "Started",
-      "Begining",
-      "Static"
+      "Done",
+      "Current",
+      "Upcoming"
      ],
      "canonicalOptions": [
-      "Started",
-      "Begining",
-      "Static"
-     ],
-     "issue": "unnamed property in Figma"
-    },
-    {
-     "name": "Language",
-     "canonical": "language",
-     "type": "VARIANT",
-     "default": "English",
-     "options": [
-      "English",
-      "Arabic"
-     ],
-     "canonicalOptions": [
-      "English",
-      "Arabic"
+      "Done",
+      "Current",
+      "Upcoming"
      ]
     }
    ],
    "frames": {
-    "doc": null,
+    "doc": "6902:23741",
     "reference": null,
-    "container": null
+    "container": "6902:22562"
    },
-   "published": true
+   "published": false
+  },
+  {
+   "id": "6904:15232",
+   "name": "Goal / Celebrate total",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "074165d4dd5616e361883db7b56c0e77f1c71612",
+   "description": "Final total on the celebration screen. The number rolls in like an odometer.",
+   "variantCount": 1,
+   "props": [
+    {
+     "name": "State",
+     "canonical": "state",
+     "type": "VARIANT",
+     "default": "Loaded",
+     "options": [
+      "Loaded"
+     ],
+     "canonicalOptions": [
+      "Loaded"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22562"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15265",
+   "name": "Goal / Header entry",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "8d3e58ca29ee5ca31b80d016b0e33aed895ff974",
+   "description": "Goal entry point in the Deals header. State: No goal, Active, New.",
+   "variantCount": 3,
+   "props": [
+    {
+     "name": "State",
+     "canonical": "state",
+     "type": "VARIANT",
+     "default": "No goal",
+     "options": [
+      "No goal",
+      "Active",
+      "New"
+     ],
+     "canonicalOptions": [
+      "No goal",
+      "Active",
+      "New"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22562"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15282",
+   "name": "Goal / Purpose tile",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "85396156b6e694d3e8f81b3c3c8a2ab54666c603",
+   "description": "Goal-type tile used by the Purpose picker. State: Default, Selected.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "Icon",
+     "canonical": "icon",
+     "type": "INSTANCE_SWAP",
+     "default": "6904:15123",
+     "defaultComponent": "Type=House"
+    },
+    {
+     "name": "State",
+     "canonical": "state",
+     "type": "VARIANT",
+     "default": "Default",
+     "options": [
+      "Default",
+      "Selected"
+     ],
+     "canonicalOptions": [
+      "Default",
+      "Selected"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22562"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15289",
+   "name": "Goal / Purpose row",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "f0e08f8e845c8c3cf1cfb4ec39fa72a1b45ba868",
+   "description": "Goal-type row on the first step. Tapping a row selects it and moves on (no Next button). Purpose × Selected.",
+   "variantCount": 5,
+   "props": [
+    {
+     "name": "Selected",
+     "canonical": "selected",
+     "type": "BOOLEAN",
+     "default": false
+    },
+    {
+     "name": "Purpose",
+     "canonical": "purpose",
+     "type": "VARIANT",
+     "default": "House",
+     "options": [
+      "House",
+      "Car",
+      "Marriage",
+      "Education",
+      "Other"
+     ],
+     "canonicalOptions": [
+      "House",
+      "Car",
+      "Marriage",
+      "Education",
+      "Other"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15325",
+   "name": "Goal / Purpose picker",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "7b02c7f5439b4b761d0685d9067b65ac117d0e38",
+   "description": "Goal-type grid used when editing a goal. Selected: one per type + none.",
+   "variantCount": 6,
+   "props": [
+    {
+     "name": "Selected",
+     "canonical": "selected",
+     "type": "VARIANT",
+     "default": "None",
+     "options": [
+      "None",
+      "بيت",
+      "سيارة",
+      "زواج",
+      "تعليم",
+      "أخرى"
+     ],
+     "canonicalOptions": [
+      "None",
+      "بيت",
+      "سيارة",
+      "زواج",
+      "تعليم",
+      "أخرى"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15380",
+   "name": "Goal / Month dots",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "5439443a9d4a22fbce30fa6cf7fd522f373948a8",
+   "description": "Pager under the month cards: at most 6 dots plus the clock dot that opens the dial. Window: Start, Middle, End.",
+   "variantCount": 3,
+   "props": [
+    {
+     "name": "Window",
+     "canonical": "window",
+     "type": "VARIANT",
+     "default": "Start",
+     "options": [
+      "Start",
+      "Middle",
+      "End"
+     ],
+     "canonicalOptions": [
+      "Start",
+      "Middle",
+      "End"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15405",
+   "name": "Goal / Card row",
+   "kind": "component",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "3e592659c9e5b906b59fce6907b98d9a92129c43",
+   "description": "Saved card row with the «تغيير» action, inside the استقطاع edit screen.",
+   "variantCount": 1,
+   "props": [],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15407",
+   "name": "Goal / Allocation row",
+   "kind": "component",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "517ba2a473c882e8c9a434cadf7d590984029340",
+   "description": "Monthly استقطاع switch row (ListItem + Switch).",
+   "variantCount": 1,
+   "props": [],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15409",
+   "name": "Goal / Controls",
+   "kind": "component",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "79525ae1df2280f5f2c3816f69e0a7db1bdd6c26",
+   "description": "Goal options list: edit, pause, end (ListItem rows).",
+   "variantCount": 1,
+   "props": [],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15413",
+   "name": "Goal / Learn card",
+   "kind": "component",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "a08cc569712cd25f53cc5602bcf4895f9e9b1b60",
+   "description": "Learning card under the month details (CardInfo).",
+   "variantCount": 1,
+   "props": [],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15415",
+   "name": "Goal / Expected deal",
+   "kind": "component",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "647f4483e76cfe21fb08c2507fa87d643ae53600",
+   "description": "Expected next deal card (CardInfo). Hidden in the flows until a decision is made.",
+   "variantCount": 1,
+   "props": [],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15417",
+   "name": "Goal / Hold card",
+   "kind": "component",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "4fd7362690415240699854bb042a28b1244ae488",
+   "description": "Suggested deal card with countdown (Tag + Countdown + Button).",
+   "variantCount": 1,
+   "props": [],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15424",
+   "name": "Goal / Card form",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "d6f9427c0e6f2f84b4133682bf8748e331e5906e",
+   "description": "Card details form for the monthly استقطاع. State: Empty, Filled.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "State",
+     "canonical": "state",
+     "type": "VARIANT",
+     "default": "Empty",
+     "options": [
+      "Empty",
+      "Filled"
+     ],
+     "canonicalOptions": [
+      "Empty",
+      "Filled"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15437",
+   "name": "Goal / Card verification",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "aa0f49ca584b0f47ac26fc74fa89cad17383db67",
+   "description": "Bank code verification for the card (OTP Input). State: Empty, Complete.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "State",
+     "canonical": "state",
+     "type": "VARIANT",
+     "default": "Empty",
+     "options": [
+      "Empty",
+      "Complete"
+     ],
+     "canonicalOptions": [
+      "Empty",
+      "Complete"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15530",
+   "name": "Goal / Allocation amount",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "6f396cc26329ab6a5fbf6138d72ee980bd6ede34",
+   "description": "Monthly amount ruler, 1,000 to 20,000. Shown at 3,000.",
+   "variantCount": 1,
+   "props": [
+    {
+     "name": "Amount",
+     "canonical": "amount",
+     "type": "VARIANT",
+     "default": "3000",
+     "options": [
+      "3000"
+     ],
+     "canonicalOptions": [
+      "3000"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15597",
+   "name": "Goal / Day picker",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "879a3548394d459bc58702b9dfed2718477665c8",
+   "description": "Debit day, 1 to 31 (29 to 31 move to the 1st in short months). Shown on day 27.",
+   "variantCount": 1,
+   "props": [
+    {
+     "name": "Day",
+     "canonical": "day",
+     "type": "VARIANT",
+     "default": "27",
+     "options": [
+      "27"
+     ],
+     "canonicalOptions": [
+      "27"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:15598",
+   "name": "Goal / Summary",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "5439171d00cd6bc739c744121af6947aecbb2b95",
+   "description": "Whole-goal summary above the months. State: Loaded, Reached, Deadline, Behind, Paused, Fresh.",
+   "variantCount": 6,
+   "props": [
+    {
+     "name": "State",
+     "canonical": "state",
+     "type": "VARIANT",
+     "default": "Loaded",
+     "options": [
+      "Loaded",
+      "Reached",
+      "Deadline",
+      "Behind",
+      "Paused",
+      "Fresh"
+     ],
+     "canonicalOptions": [
+      "Loaded",
+      "Reached",
+      "Deadline",
+      "Behind",
+      "Paused",
+      "Fresh"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:16543",
+   "name": "Goal / Card",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "f95cd591a1d9d9075ae66e56472ceaa640cd0e53",
+   "description": "Goal card with health colours. Health: On track (green), Missed (yellow), Missed 3+ (orange), Paused (grey).",
+   "variantCount": 4,
+   "props": [
+    {
+     "name": "Health",
+     "canonical": "health",
+     "type": "VARIANT",
+     "default": "On track",
+     "options": [
+      "On track",
+      "Missed",
+      "Missed 3+",
+      "Paused"
+     ],
+     "canonicalOptions": [
+      "On track",
+      "Missed",
+      "Missed 3+",
+      "Paused"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22589"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:16816",
+   "name": "Goal / Month",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "278f37c2cf9b30b1ea285b88593d34ce3bba6b48",
+   "description": "Month details under the carousel: tiles, dots, checklist, FAQ. Shown for the current month.",
+   "variantCount": 1,
+   "props": [
+    {
+     "name": "Month",
+     "canonical": "month",
+     "type": "VARIANT",
+     "default": "Oct",
+     "options": [
+      "Oct"
+     ],
+     "canonicalOptions": [
+      "Oct"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22637"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:17078",
+   "name": "Goal / Month · fresh",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "8a1816c9efc64d4f6c42c121546fc26f0cf4c256",
+   "description": "First month of a new goal. Case: On (استقطاع on), Off, Late in the month.",
+   "variantCount": 3,
+   "props": [
+    {
+     "name": "Case",
+     "canonical": "case",
+     "type": "VARIANT",
+     "default": "On",
+     "options": [
+      "On",
+      "Off",
+      "Late"
+     ],
+     "canonicalOptions": [
+      "On",
+      "Off",
+      "Late"
+     ]
+    },
+    {
+     "name": "Month",
+     "canonical": "month",
+     "type": "VARIANT",
+     "default": "First",
+     "options": [
+      "First"
+     ],
+     "canonicalOptions": [
+      "First"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22637"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:17279",
+   "name": "Goal / Month dial",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "044feb629ef61bc7887e2c12ba22fbf411ddca9d",
+   "description": "All-months dial: a ring of every month, drag to pick. Months: 36, 60.",
+   "variantCount": 2,
+   "props": [
+    {
+     "name": "Months",
+     "canonical": "months",
+     "type": "VARIANT",
+     "default": "36",
+     "options": [
+      "36",
+      "60"
+     ],
+     "canonicalOptions": [
+      "36",
+      "60"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22637"
+   },
+   "published": false
+  },
+  {
+   "id": "6904:18136",
+   "name": "Goal / Planner",
+   "kind": "set",
+   "page": "goal-tracker",
+   "pageCode": "08f",
+   "family": "08 Safqah-Specific",
+   "status": "stable",
+   "hidden": false,
+   "key": "38f700d8a5b4d3ff7bc943a3cd3b4541f57b54fa",
+   "description": "Goal setup: expected-return card, amount ruler and duration. Duration: 1y, 2y, 3y, 5y (shown at 30,000 a year). Ruler step = 1,000 × years.",
+   "variantCount": 4,
+   "props": [
+    {
+     "name": "Duration",
+     "canonical": "duration",
+     "type": "VARIANT",
+     "default": "1y",
+     "options": [
+      "1y",
+      "2y",
+      "3y",
+      "5y"
+     ],
+     "canonicalOptions": [
+      "1y",
+      "2y",
+      "3y",
+      "5y"
+     ]
+    },
+    {
+     "name": "Amount",
+     "canonical": "amount",
+     "type": "VARIANT",
+     "default": "30000",
+     "options": [
+      "30000",
+      "60000",
+      "90000",
+      "150000"
+     ],
+     "canonicalOptions": [
+      "30000",
+      "60000",
+      "90000",
+      "150000"
+     ]
+    }
+   ],
+   "frames": {
+    "doc": "6902:23741",
+    "reference": null,
+    "container": "6902:22637"
+   },
+   "published": false
   },
   {
    "id": "3663:2618",

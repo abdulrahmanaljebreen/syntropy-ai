@@ -16,7 +16,7 @@ Reference image (every variant, labelled): `knowledge/examples/components/empty-
 | Component | Figma id | Kind | Variants | In library | Example image |
 | --- | --- | --- | --- | --- | --- |
 | EmptyState | [2066:434](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=2066-434) | set | 12 | yes | `knowledge/examples/components/empty-state/empty-state.png` |
-| Illustrations | [2071:38797](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=2071-38797) | set | 66 | yes | `knowledge/examples/components/empty-state/illustrations.png` |
+| Illustrations | [2071:38797](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=2071-38797) | set | 70 | yes | `knowledge/examples/components/empty-state/illustrations.png` |
 | Empty Illustration / default / Default | [2083:647](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=2083-647) | component | 1 | yes | `knowledge/examples/components/empty-state/empty-illustration-default-default.png` |
 | Empty Illustration / search / Default | [2083:659](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=2083-659) | component | 1 | yes | `knowledge/examples/components/empty-state/empty-illustration-search-default.png` |
 | Empty Illustration / error / Default | [2083:671](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=2083-671) | component | 1 | yes | `knowledge/examples/components/empty-state/empty-illustration-error-default.png` |
@@ -76,7 +76,7 @@ Accessibility: Decorative; mark aria-hidden and let adjacent text carry the mess
 
 | Property in Figma | Code name | Type | Values | Default |
 | --- | --- | --- | --- | --- |
-| Property 1 | `unnamed1` | variant | Scheduled, Defaulted, In recovery, Repayment due, Matured, Active, Preparing, Raising, Partial, Backspace, Cards, Stairs, Garbage - Delete, Data info alert, Hearts - Favorite, Info, Settings, Start, Web - Globe, Think, Puzzle, Flower, Diamond, Group hug, Group, Chosen checkmark, Light bulb, Arabic badge, Bank, Face ID standing, Face ID flat, Face ID deep, Face ID layered | Defaulted |
+| Property 1 | `unnamed1` | variant | Scheduled, Defaulted, In recovery, Repayment due, Matured, Active, Preparing, Raising, Partial, Backspace, Cards, Stairs, Garbage - Delete, Data info alert, Hearts - Favorite, Info, Settings, Start, Web - Globe, Think, Puzzle, Flower, Diamond, Group hug, Group, Chosen checkmark, Light bulb, Arabic badge, Bank, Face ID standing, Face ID flat, Face ID deep, Face ID layered, Files, Hourglass | Defaulted |
 | Alignment | `alignment` | variant | Right, Left | Left |
 
 ### Empty Illustration / default / Default

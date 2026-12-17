@@ -5,136 +5,439 @@
 
 # GoalTracker
 
-Figma: [08f. GoalTracker](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=69-958) · Family: 08 Safqah-Specific · Status: wip
+Figma: [08f. GoalTracker](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=69-958) · Family: 08 Safqah-Specific · Status: stable · Version 2.0.0 · Updated 2026-11-05
+
+The investment goal (الهدف الاستثماري). The investor picks a goal type, an amount and a duration, turns on a monthly استقطاع, and follows the goal month by month.
 
 ## Components on this page
 
 | Component | Figma id | Kind | Variants | In library | Example image |
 | --- | --- | --- | --- | --- | --- |
-| Goal-Card | [3488:48634](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3488-48634) | set | 13 | no | `knowledge/examples/components/goal-tracker/goal-card.png` |
-| Goal card | [3488:49761](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3488-49761) | set | 6 | yes | `knowledge/examples/components/goal-tracker/goal-card.png` |
-| GoalCard | [3519:2731](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3519-2731) | set | 13 | yes | `knowledge/examples/components/goal-tracker/goal-card.png` |
-| GoalChart | [3521:3470](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3521-3470) | component | 1 | yes | `knowledge/examples/components/goal-tracker/goal-chart.png` |
-| GoalPlan | [3569:2394](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3569-2394) | set | 6 | yes | `knowledge/examples/components/goal-tracker/goal-plan.png` |
+| Goal / Purpose icon | [6904:15122](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15122) | set | 5 | no | `knowledge/examples/components/goal-tracker/goal-purpose-icon.png` |
+| Goal / Health chip | [6904:15167](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15167) | set | 3 | no | `knowledge/examples/components/goal-tracker/goal-health-chip.png` |
+| Goal / Month dot | [6904:15177](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15177) | set | 13 | no | `knowledge/examples/components/goal-tracker/goal-month-dot.png` |
+| Goal / Check item | [6904:15193](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15193) | set | 2 | no | `knowledge/examples/components/goal-tracker/goal-check-item.png` |
+| Goal / Month tile | [6904:15198](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15198) | set | 3 | no | `knowledge/examples/components/goal-tracker/goal-month-tile.png` |
+| Goal / Celebrate total | [6904:15232](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15232) | set | 1 | no | `knowledge/examples/components/goal-tracker/goal-celebrate-total.png` |
+| Goal / Header entry | [6904:15265](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15265) | set | 3 | no | `knowledge/examples/components/goal-tracker/goal-header-entry.png` |
+| Goal / Purpose tile | [6904:15282](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15282) | set | 2 | no | `knowledge/examples/components/goal-tracker/goal-purpose-tile.png` |
+| Goal / Purpose row | [6904:15289](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15289) | set | 5 | no | `knowledge/examples/components/goal-tracker/goal-purpose-row.png` |
+| Goal / Purpose picker | [6904:15325](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15325) | set | 6 | no | `knowledge/examples/components/goal-tracker/goal-purpose-picker.png` |
+| Goal / Month dots | [6904:15380](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15380) | set | 3 | no | `knowledge/examples/components/goal-tracker/goal-month-dots.png` |
+| Goal / Card row | [6904:15405](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15405) | component | 1 | no | `knowledge/examples/components/goal-tracker/goal-card-row.png` |
+| Goal / Allocation row | [6904:15407](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15407) | component | 1 | no | `knowledge/examples/components/goal-tracker/goal-allocation-row.png` |
+| Goal / Controls | [6904:15409](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15409) | component | 1 | no | `knowledge/examples/components/goal-tracker/goal-controls.png` |
+| Goal / Learn card | [6904:15413](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15413) | component | 1 | no | `knowledge/examples/components/goal-tracker/goal-learn-card.png` |
+| Goal / Expected deal | [6904:15415](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15415) | component | 1 | no | `knowledge/examples/components/goal-tracker/goal-expected-deal.png` |
+| Goal / Hold card | [6904:15417](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15417) | component | 1 | no | `knowledge/examples/components/goal-tracker/goal-hold-card.png` |
+| Goal / Card form | [6904:15424](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15424) | set | 2 | no | `knowledge/examples/components/goal-tracker/goal-card-form.png` |
+| Goal / Card verification | [6904:15437](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15437) | set | 2 | no | `knowledge/examples/components/goal-tracker/goal-card-verification.png` |
+| Goal / Allocation amount | [6904:15530](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15530) | set | 1 | no | `knowledge/examples/components/goal-tracker/goal-allocation-amount.png` |
+| Goal / Day picker | [6904:15597](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15597) | set | 1 | no | `knowledge/examples/components/goal-tracker/goal-day-picker.png` |
+| Goal / Summary | [6904:15598](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-15598) | set | 6 | no | `knowledge/examples/components/goal-tracker/goal-summary.png` |
+| Goal / Card | [6904:16543](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-16543) | set | 4 | no | `knowledge/examples/components/goal-tracker/goal-card.png` |
+| Goal / Month | [6904:16816](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-16816) | set | 1 | no | `knowledge/examples/components/goal-tracker/goal-month.png` |
+| Goal / Month · fresh | [6904:17078](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-17078) | set | 3 | no | `knowledge/examples/components/goal-tracker/goal-month-fresh.png` |
+| Goal / Month dial | [6904:17279](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-17279) | set | 2 | no | `knowledge/examples/components/goal-tracker/goal-month-dial.png` |
+| Goal / Planner | [6904:18136](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6904-18136) | set | 4 | no | `knowledge/examples/components/goal-tracker/goal-planner.png` |
 
-### Goal-Card
+### Goal / Purpose icon
 
-Legacy investment-goal card (unpublished) with ROI, currency and progress message texts: covers no-goal CTA with map illustration, goal start, outline variants and in-progress plan states in Arabic and English.
-
-Level: organism · Contains: GoalChart
-
-Use when:
-- Reproducing legacy goal screens that need editable ROI or message text
-- Reference when migrating to GoalActivate / GoalTracker
-
-Don't use when:
-- For new work use GoalActivate before a goal exists and GoalTracker after
-
-Accessibility: CTA button needs a clear label (حدد هدفك). Status wip with no doc page; prefer GoalActivate and GoalTracker (07b CardGoal).
-
-Compliance: Projected plan lines are illustrative; never promise reaching the goal.
+Isometric goal-type icon. Type: House, Car, Marriage, Education, Other. Tokens border/brand/accent and bg/brand/accent-50/100.
 
 > Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
 | Property in Figma | Code name | Type | Values | Default |
 | --- | --- | --- | --- | --- |
-| RIO | `rio` | text |  | 123.03+ |
-| Currency | `currency` | text |  | ريال |
-| Message | `message` | text |  | ملتزم بالخطة، استمر على هذا الأداء. |
-| Show CTA | `showCta` | boolean |  | false |
-| State | `state` | variant | No-goal, Property 210, Property 211, Property 212, Goal start outline, No-goal - outline, Goal start | No-goal |
-| Language | `language` | variant | Arabic, English | Arabic |
+| Type | `type` | variant | House, Car, Marriage, Education, Other | House |
 
-### Goal card
+### Goal / Health chip
 
-Legacy goal card with three phases: Begining (map illustration with «حدد هدفك الاستثماري» CTA), Started (investment plan chart, period chips and target), Static.
+Status chip on the goal card. Health: On track, Missed, Missed 3+.
 
-Level: organism · Contains: GoalChart
-
-Use when:
-- Legacy goal entry (Begining) and plan (Started) cards
-- Mapping legacy phases onto GoalActivate
-
-Don't use when:
-- Use GoalActivate (its phases mirror this Property 1) and GoalTracker
-
-Accessibility: Status wip with no doc page; prefer GoalActivate and GoalTracker (07b CardGoal).
-
-Compliance: Show the comparison with and without investment as projected.
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
 | Property in Figma | Code name | Type | Values | Default |
 | --- | --- | --- | --- | --- |
-| Property 1 | `unnamed1` | variant | Begining, Started, Static | Begining |
-| Language | `language` | variant | Arabic, English | Arabic |
+| Health | `health` | variant | On track, Missed, Missed 3+ | On track |
 
-### GoalCard
+### Goal / Month dot
 
-Published copy of the legacy Goal-Card state set (no-goal, goal start, outline, plan states) without editable text props.
+One month in the month pager. Status (done, missed, paused, current, upcoming, clock) × Size.
 
-Level: organism · Contains: GoalChart
-
-Use when:
-- Legacy screens that already instance it
-- Reference for goal states during migration
-
-Don't use when:
-- For new screens use GoalActivate / GoalTracker
-
-Accessibility: Status wip with no doc page; prefer GoalActivate and GoalTracker (07b CardGoal).
-
-Compliance: Projections must be labelled as such.
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
 | Property in Figma | Code name | Type | Values | Default |
 | --- | --- | --- | --- | --- |
-| State | `state` | variant | Property 210, No-goal, Property 211, Property 212, Goal start, No-goal - outline, Goal start outline | No-goal |
-| Language | `language` | variant | English, Arabic | English |
+| Status | `status` | variant | Active, Done, Missed, Future, Current, Dial | Active |
+| Size | `size` | variant | Strip, Edge, Ring, Selected | Strip |
 
-### GoalChart
+### Goal / Check item
 
-Stepped area chart comparing growth with Safqah investment (green) against without investment (grey) over months.
+Row of the monthly checklist. State: Default, Checked. Built on Checkbox.
 
-Level: molecule · Part of: GoalPlan, Goal card, Goal-Card, GoalCard
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
-Use when:
-- Inside GoalPlan or Goal card Started
-- Showing with and without investment growth paths side by side
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| State | `state` | variant | Done, Todo | Done |
 
-Don't use when:
-- For general charts use Chart / Area or Chart / Line
+### Goal / Month tile
 
-Accessibility: Provide a text summary of the two end values; chart is otherwise decorative.
+Month card in the month carousel. State: Done, Current, Upcoming.
 
-Compliance: Illustrative projection only.
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| State | `state` | variant | Done, Current, Upcoming | Done |
+
+### Goal / Celebrate total
+
+Final total on the celebration screen. The number rolls in like an odometer.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| State | `state` | variant | Loaded | Loaded |
+
+### Goal / Header entry
+
+Goal entry point in the Deals header. State: No goal, Active, New.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| State | `state` | variant | No goal, Active, New | No goal |
+
+### Goal / Purpose tile
+
+Goal-type tile used by the Purpose picker. State: Default, Selected.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Icon | `icon` | instance swap | default Type=House | 6904:15123 |
+| State | `state` | variant | Default, Selected | Default |
+
+### Goal / Purpose row
+
+Goal-type row on the first step. Tapping a row selects it and moves on (no Next button). Purpose × Selected.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Selected | `selected` | boolean |  | false |
+| Purpose | `purpose` | variant | House, Car, Marriage, Education, Other | House |
+
+### Goal / Purpose picker
+
+Goal-type grid used when editing a goal. Selected: one per type + none.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Selected | `selected` | variant | None, بيت, سيارة, زواج, تعليم, أخرى | None |
+
+### Goal / Month dots
+
+Pager under the month cards: at most 6 dots plus the clock dot that opens the dial. Window: Start, Middle, End.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Window | `window` | variant | Start, Middle, End | Start |
+
+### Goal / Card row
+
+Saved card row with the «تغيير» action, inside the استقطاع edit screen.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
 _No properties._
 
-### GoalPlan
+### Goal / Allocation row
 
-Legacy «خطتك الاستثمارية» plan card: chart, period selector (3M to 5Y), with and without investment legend, goal amount and progress chip, and target details link; also begining and static states.
+Monthly استقطاع switch row (ListItem + Switch).
 
-Level: organism · Contains: GoalChart
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
-Use when:
-- Legacy goal plan screens with period chips
-- Reference for the plan layout when extending GoalTracker
+_No properties._
 
-Don't use when:
-- For new work use GoalTracker
+### Goal / Controls
 
-Accessibility: Period chips act as a radiogroup. Status wip with no doc page; prefer GoalActivate and GoalTracker (07b CardGoal).
+Goal options list: edit, pause, end (ListItem rows).
 
-Compliance: Projected values; no guarantees.
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+_No properties._
+
+### Goal / Learn card
+
+Learning card under the month details (CardInfo).
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+_No properties._
+
+### Goal / Expected deal
+
+Expected next deal card (CardInfo). Hidden in the flows until a decision is made.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+_No properties._
+
+### Goal / Hold card
+
+Suggested deal card with countdown (Tag + Countdown + Button).
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+_No properties._
+
+### Goal / Card form
+
+Card details form for the monthly استقطاع. State: Empty, Filled.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
 
 | Property in Figma | Code name | Type | Values | Default |
 | --- | --- | --- | --- | --- |
-| Property 1 | `unnamed1` | variant | Started, Begining, Static | Started |
-| Language | `language` | variant | English, Arabic | English |
+| State | `state` | variant | Empty, Filled | Empty |
+
+### Goal / Card verification
+
+Bank code verification for the card (OTP Input). State: Empty, Complete.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| State | `state` | variant | Empty, Complete | Empty |
+
+### Goal / Allocation amount
+
+Monthly amount ruler, 1,000 to 20,000. Shown at 3,000.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Amount | `amount` | variant | 3000 | 3000 |
+
+### Goal / Day picker
+
+Debit day, 1 to 31 (29 to 31 move to the 1st in short months). Shown on day 27.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Day | `day` | variant | 27 | 27 |
+
+### Goal / Summary
+
+Whole-goal summary above the months. State: Loaded, Reached, Deadline, Behind, Paused, Fresh.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| State | `state` | variant | Loaded, Reached, Deadline, Behind, Paused, Fresh | Loaded |
+
+### Goal / Card
+
+Goal card with health colours. Health: On track (green), Missed (yellow), Missed 3+ (orange), Paused (grey).
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Health | `health` | variant | On track, Missed, Missed 3+, Paused | On track |
+
+### Goal / Month
+
+Month details under the carousel: tiles, dots, checklist, FAQ. Shown for the current month.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Month | `month` | variant | Oct | Oct |
+
+### Goal / Month · fresh
+
+First month of a new goal. Case: On (استقطاع on), Off, Late in the month.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Case | `case` | variant | On, Off, Late | On |
+| Month | `month` | variant | First | First |
+
+### Goal / Month dial
+
+All-months dial: a ring of every month, drag to pick. Months: 36, 60.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Months | `months` | variant | 36, 60 | 36 |
+
+### Goal / Planner
+
+Goal setup: expected-return card, amount ruler and duration. Duration: 1y, 2y, 3y, 5y (shown at 30,000 a year). Ruler step = 1,000 × years.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Duration | `duration` | variant | 1y, 2y, 3y, 5y | 1y |
+| Amount | `amount` | variant | 30000, 60000, 90000, 150000 | 30000 |
 
 ## Guide from the doc page
 
-_This page has no doc page in Figma yet._
+### Overview
+
+Goal is the family behind the investment goal. Setup is one step per screen: goal type, then amount and duration, then the monthly استقطاع and card. The goal centre shows the whole goal on a coloured card, the current month in a carousel of at most six cards, and every month in a dial.
+
+Use these parts only inside the goal flow. Everything generic (ListItem, CardInfo, Tag, Button, Input, OTP Input, Checkbox, Switch, SegmentedControl, AccordionItem, Countdown) comes from Syntropy and is not duplicated here.
+
+### Atomic architecture
+
+Atoms compose molecules, and molecules compose organisms. Each line shows what a part is built from.
+
+### Atoms (8)
+
+- Purpose icon · Health chip · Month dot · Check item (Checkbox) · Month tile (Tag) · Celebrate total · Header entry · Purpose tile
+
+### Molecules (15)
+
+- Purpose row ← Purpose icon · Purpose picker ← Purpose tile · Month dots ← Month dot · Card row, Allocation row, Controls ← ListItem · Learn card, Expected deal ← CardInfo · Hold card ← Tag + Countdown + Button
+- Card form ← Input · Card verification ← OTP Input + Button · Allocation amount · Day picker · Summary ← Purpose icon · Card ← Health chip + Purpose icon
+
+### Organisms (4)
+
+- Month ← Month tile + Month dot + Check item + AccordionItem · Month · fresh ← Month tile + Check item + Learn card · Month dial ← Month dot · Planner ← SegmentedControl
+
+### Anatomy & slots
+
+### Goal / Card
+
+- Top: Purpose icon, goal name and period, Health chip. Then the invested label and amount, the progress bar, the stats row (goal amount, expected return) and the 16% disclaimer.
+
+### Goal / Month
+
+- Title, the carousel of Month tiles (at most 6, then the «كل الأشهر» card), the Month dots row, and the month details (checklist, FAQ) that change on swipe.
+
+### Goal / Month dial
+
+- A ring of every month built from Month dots, the year labels outside the ring, and the selected month in the centre (status tag, amount, month name).
+
+### States
+
+Health is shown by colour and by the chip text together, never by colour alone. Orange is the worst state; the goal card never turns red.
+
+- Card · Health: On track (green), Missed (yellow), Missed 3+ (orange), Paused (grey).
+- Summary · State: Loaded, Reached, Deadline, Behind, Paused, Fresh.
+- Month dot · Status: done, missed, paused, current, upcoming, and the grey clock dot that opens the dial.
+- Purpose row · Selected on or off. Card form · Empty, Filled. Card verification · Empty, Complete.
+
+### Direction
+
+RTL only. The goal flow ships in Arabic, so no LTR variants were built. Add LTR variants before using any of these parts in an English screen.
+
+### Tokens
+
+All solid colours are Syntropy variables. The health gradients on Card and Summary are raw values; they are listed so they can become tokens later.
+
+- Text on the card: text/inverse, text/brand/darkest on the white return pill, bg/base for the pill.
+- Purpose icon: bg/brand/accent-50 (front), bg/brand/accent-100 (side), border/brand/accent.
+- Purpose row: bg/base, border/subtle; selected bg/brand/lightest with bg/brand/primary radio and icon/on-brand check.
+- Month tile and dial: bg/surface, bg/elevated, border/subtle, text/default, text/muted, text/subtle, bg/brand/primary for the current month.
+- Health gradients (raw): Missed #94760a to #4d3d00 with #ffd60a glow · Missed 3+ #a25f00 to #4f2e00 with #ff9500 glow · Paused #5f666d to #33383d with #c9ced3 glow.
+
+### Accessibility
+
+### Screen readers
+
+- Rolling numbers read the final value only, never the digits in between.
+- Each Month dot reads its month and status, for example «أكتوبر، تم».
+- Health chip text carries the state; colour is never the only signal.
+
+### Touch and motion
+
+- Every press-and-hold has a tap alternative: the clock dot and the «كل الأشهر» card open the same dial.
+- Purpose rows are 76pt tall; targets everywhere are at least 44pt.
+- With Reduce Motion on, numbers appear without rolling and the setup screen skips its staged entrance.
+
+### Code examples
+
+From the Flutter prototype (safqah-goal-proto).
+
+### Month dots with the dial
+
+```dart
+MonthDots(
+  plan: goal.plan,
+  start: windowStart,   // at most 6 months shown
+  count: 6,
+  index: selected,
+  onSelect: goTo,
+  child: carousel,      // hold the dots to open MonthDial
+)
+```
+
+### Goal type moves on when picked
+
+```dart
+PurposeRow(
+  purpose,
+  selected: goal.purpose == purpose.key,
+  onTap: () => pick(purpose.key), // select, wait 420ms, push SetupScreen
+)
+```
+
+### Usage: Do & Don’t
+
+Do
+
+Let a tap on a goal type move straight to the amount. The row shows its selected state for a moment first; there is no Next button.
+
+Don’t
+
+Don’t use red for a goal that falls behind. Orange is the worst state, and the chip says what happened.
+
+Do
+
+Show at most six month cards and the grey clock dot. Longer plans open the dial.
+
+Don’t
+
+Don’t pause, end or change the استقطاع in one tap. Every change outside the main flow asks first.
+
+### Resources
+
+- Goal center research (Notion)
+- Flutter prototype: ~/safqah-goal-proto
+- Review page for comments (claude.ai artifact)
+
+### Notes from the maintainer
+
+> **Open:** Expected deal is hidden in every flow until there is a decision for the Linear ticket.
+
+> **Open:** First-day card: six designs (V1 to V6) replace the big zero in the prototype. Only the chosen one will be added here.
 
 ## Sources
 
-- Figma page 69:958
+- Figma page 69:958, doc frame 6902:23741
 - Manifest: `knowledge/components/index.json`

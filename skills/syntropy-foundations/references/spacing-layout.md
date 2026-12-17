@@ -7,8 +7,8 @@ The `space/*` scale, how to pad components and separate sections, screen margins
    Why: off-scale values cannot be mapped to tokens in Flutter and drift across screens.
 2. The base unit is 4. Everything is a multiple of 4 (with `space/2xs` = 2 as the only hairline exception).
    Why: predictable rhythm on all densities.
-3. Related items sit closer than unrelated ones: label to input `space/xs`, field to field `space/lg`, section to section `space/2xl`.
-   Why: spacing communicates grouping before the user reads.
+3. Space by relationship, not by habit: every step out is clearly bigger than the one inside it (see "Spacing rhythm"). Being on the scale is not enough.
+   Why: spacing communicates grouping before the user reads; one gap used everywhere reads as one flat block.
 4. Mobile screens keep 16 on each side (`space/lg`) and never let content touch the screen edge.
    Why: edge content collides with gesture zones and looks broken.
 5. Use logical (start/end) padding, never left/right. Values never flip in RTL; only the side they apply to does.
@@ -27,13 +27,52 @@ The `space/*` scale, how to pad components and separate sections, screen margins
 | `space/2xs` | 2 | Hairline: between visually tight elements, inside dense controls |
 | `space/xs` | 4 | Icon to its label, status dot to text, label to its input |
 | `space/sm` | 8 | Chip padding, dense list row gap, between tap targets, button to adjacent item |
-| `space/md` | 12 | List item vertical padding, related items, most internal padding. The default when unsure |
+| `space/md` | 12 | List item vertical padding, item to item. Unsure? Use the rhythm table, not this step by default |
 | `space/lg` | 16 | Standard component padding, mobile screen side margin, field to field |
 | `space/xl` | 20 | Card padding, distinct content blocks |
 | `space/2xl` | 24 | Gap between sections on a screen, top padding of a screen body |
 | `space/3xl` | 32 | Major section breaks, padding around heroes |
 | `space/4xl` | 48 | Page-level vertical padding, unrelated sections, onboarding |
 | `space/5xl` | 64 | Hero margins, marketing layouts |
+
+## Spacing rhythm (which step goes where)
+Pick a density row, then use its steps across the whole region. Steps grow by about 1.5 to 2 times, the closest the 4px scale gets to LiftKit's golden ratio (x1.618).
+
+| Density | Inside an item (icon to label, value to caption) | Heading to its content | Item to item | Group to group | Major section break |
+|---|---|---|---|---|---|
+| High (tables, inboxes, feeds, side panels) | `space/2xs` or `space/xs` | `space/xs` | `space/sm` | `space/xl` | `space/3xl` |
+| Medium (default) | `space/xs` | `space/sm` | `space/md` | `space/2xl` | `space/3xl` |
+| Low (onboarding, KYC, payment) | `space/sm` | `space/md` | `space/xl` | `space/3xl` | `space/4xl` |
+
+Rhythm rules:
+1. **Order:** inside an item < heading to its content < item to item < group to group. Never equal, never reversed.
+   Why: a heading as far from its own cards as the cards are from each other belongs to nothing.
+2. **Groups are at least 1.5 times the item gap, normally 2.** A group gap one step above the item gap (8 then 12, 12 then 16) reads as uneven, not as a group.
+   Why: the eye needs a clear jump to see a boundary.
+3. **Padding follows the text size** and is never smaller than the largest gap inside the same box:
+
+   | Largest text in the box | Vertical padding | Horizontal padding |
+   |---|---|---|
+   | 9 to 13 (chip, caption, dense row) | `space/xs` to `space/sm` | `space/sm` to `space/md` |
+   | 14 to 16 (list row, form, default card) | `space/md` to `space/lg` | `space/lg` |
+   | 18 to 22 (title block, summary card) | `space/lg` to `space/xl` | `space/xl` |
+   | 24 and up (hero amount, page header) | `space/2xl` to `space/3xl` | `space/2xl` |
+
+   Why: the same padding looks cramped around a title and loose around a caption.
+4. **Components keep their built-in padding.** These rules set the space between components and inside your own layouts; never override a Syntropy component to fit them.
+5. **Forms** keep their own ladder: label to input `space/xs`, field to field `space/lg`, group to group `space/2xl`.
+
+**Squint test:** blur the screen. If you can still count the groups, the rhythm works. If one value covers most of the gaps, it is flat: move headings one step closer and groups two steps apart.
+
+Example, a back-office inbox with grouped cards (High density):
+
+| Relationship | Flat (wrong) | With rhythm |
+|---|---|---|
+| Title to meta line inside a card | `space/sm` | `space/xs` |
+| Group heading to first card | `space/sm` | `space/xs` |
+| Card to card | `space/sm` | `space/sm` |
+| Group to group | `space/lg` | `space/xl` |
+| Toolbar to the list | `space/sm` | `space/xl` |
 
 Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96 have no semantic token and are reserved for desktop or large marketing surfaces.
 
@@ -45,7 +84,7 @@ Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96
 | Form | label to input `space/xs`, input to helper `space/xs`, field to field `space/lg` |
 | Button row | `space/sm` between buttons, `space/lg` above the row |
 | Screen | `space/lg` side margins, `space/2xl` top padding, `space/2xl` between sections |
-| Section header to its content | `space/md` |
+| Section header to its content | `space/sm` (always less than the gap between the items under it) |
 | Chip / tag | `space/sm` horizontal, `space/xs` vertical |
 | Bottom sheet | `space/lg` sides, `space/2xl` top below the handle, CTA above the home indicator inset |
 | Hero amount block | `space/3xl` around it |
@@ -103,5 +142,6 @@ If cells are not equal weight, use a wrapping stack instead of a grid.
 | Two 32 px icon buttons with 48 tap areas and space between | Two 24 px icons touching each other |
 
 ## Sources
+- Proportional steps adapted from LiftKit by Chainlift: https://www.chainlift.io/liftkit (Syntropy keeps its own 4px tokens; LiftKit values are never used directly).
 - `data/tokens-resolved.json` (`space/*`, `Spacing/*` with descriptions).
 - Figma foundation page Layout 69:884 (`data/foundations/layout.md`).

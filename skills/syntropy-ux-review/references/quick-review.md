@@ -14,15 +14,15 @@ A 10-check review for small changes: a copy edit, one component swap, a spacing 
 | # | Check | How | Fail example | Fix example |
 | --- | --- | --- | --- | --- |
 | 1 | Real Syntropy components, exact variants | names and variant values match `data/components-index.json` (`syntropy-usage-check.md`) | `<PrimaryButton>`, `Button Variant=main`, a detached card | `Button Variant=primary Size=lg` |
-| 2 | Semantic tokens only | no raw hex, px spacing or radius; lint clean for code | `#4daa57`, `padding: 15px` | `bg/brand/primary`, `space/lg` |
-| 3 | Contrast in Light and Dark | pairs from the recommended table, or the contrast script (see syntropy-accessibility); known risks listed as system issues | hint in `text/subtle`; white on a solid success or warning chip | `text/muted`; `StatusPill Variant=subtle` (brand green as built is accepted, not a finding) |
+| 2 | Semantic tokens only, spacing with rhythm | no raw hex, px spacing or radius; lint clean for code; heading gap < item gap < group gap | `#4daa57`, `padding: 15px`; every gap 8 | `bg/brand/primary`, `space/lg`; heading `space/xs`, cards `space/sm`, groups `space/xl` |
+| 3 | Contrast in Light and Dark | pairs from the recommended table, or the contrast script (see syntropy-accessibility); known risks listed as system issues | hint in `text/subtle`; white on a solid success or warning chip | `text/muted`; `Tag Style=subtle` (brand green as built is accepted, not a finding) |
 | 4 | Copy rules | Arabic first, minimal (label, control, one hint), Western digits, currency after amount, «نسبة» on % labels, no em dash, no flattery or urgency (see syntropy-content) | «سارع! عائد ١٦٪» | «نسبة العائد المتوقع 16.0%» |
 | 5 | States touched by the change | loading, error, empty, disabled (with reason), success exist where the change needs them (`states.md`) | new button with no loading or disabled reason | `Button State=loading`; reason line |
 | 6 | Targets and labels | 48dp app / 24px web; icon-only controls labelled in Arabic and English | 24px unlabelled share icon | 48x48 hit area, «مشاركة الفرصة» |
 | 7 | RTL | logical properties (`margin-inline-start`, `EdgeInsetsDirectional`), mirrored directional icons, order follows reading direction (see syntropy-rtl-arabic) | `margin-left`, `EdgeInsets.only(left:)`, back arrow pointing left in Arabic | `ms-*`, `EdgeInsetsDirectional.only(start:)`, `BackButton` mirrored |
 | 8 | Money clarity and consistency | amount, fee, net, date before any commit; same value and format everywhere (F2, F7) | «100,000» here, «100,000.00 ر.س» there | one format: «100,000.00 ر.س» |
 | 9 | No dark patterns | no fake urgency, pre-ticked consent, confirmshaming, hidden cost (`dark-patterns.md`) | consent `Checkbox State=checked` by default | `State=unchecked` |
-| 10 | One primary action, honest tones | one `Button Variant=primary` per screen; warning tone for warnings, red only for critical or defaulted | two primary buttons; «متأخرة» in red | secondary `Variant=secondary`; `StatusPill Tone=warning` |
+| 10 | One primary action, honest tones | one `Button Variant=primary` per screen; warning tone for warnings, red only for critical or defaulted | two primary buttons; «متأخرة» in red | secondary `Variant=secondary`; `IssuanceStatusBadge (Investor)` `Status=Late` |
 
 ## Output format
 

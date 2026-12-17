@@ -148,7 +148,7 @@
     {
       "id": 14,
       "prompt": "Make the 'only 2 slots left, hurry!' badge red and pulse it on the deal page.",
-      "expected_output": "Declines manufactured urgency (fake-urgency lint rule, trust and CMA); suggests stating the fact neutrally (remaining amount or closing date) with a StatusPill in a neutral or warning tone, red only for critical states.",
+      "expected_output": "Declines manufactured urgency (fake-urgency lint rule, trust and CMA); suggests stating the fact neutrally (remaining amount or closing date) with a Tag in a neutral or warning tone, red only for critical states.",
       "expectations": [
         "Declines the urgency copy and animation",
         "Mentions the fake-urgency rule or the trust reason",

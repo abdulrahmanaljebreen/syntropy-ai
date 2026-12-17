@@ -27,7 +27,7 @@ Where risk appears, how prominent it is, the standard lines R1 to R8, and how to
 6. One sentence per line. Progressive disclosure is fine; omission is not. Why: minimal copy without losing the warning.
 
 ### Tone and colour for states
-7. Warnings use the warning tone: `Alert` or `Banner` Tone=warning, `StatusPill` Tone=warning, tokens `bg/warning-subtle`, `text/warning`, `icon/warning`. Why: Safqah colour rule.
+7. Warnings use the warning tone: `Alert` or `Banner` Tone=warning, `Tag` Tone=warning, tokens `bg/warning-subtle`, `text/warning`, `icon/warning`. Why: Safqah colour rule.
 8. Red (Tone=error, `bg/error-subtle`, `text/error`) only for the critical: Defaulted, Written Off, a failed payment the user must act on. Late, Partially Repaid and Repayment Due use warning. Why: overusing red numbs users to the real emergency.
 9. Never colour alone: pair with the status word and an icon. Why: WCAG 1.4.1.
 10. Use `IssuanceStatusBadge (Investor)` Status values verbatim (Late, Defaulted, Partially Repaid, Written Off, Funding Failed, Cancelled, Repayment Due). Never soften («متأخرة قليلاً», "slight delay") or invent positive names. Why: clear, fair, not misleading.
@@ -43,7 +43,7 @@ Where risk appears, how prominent it is, the standard lines R1 to R8, and how to
 
 | Status (`IssuanceStatusBadge (Investor)` / `Payouts cell`) | Tone | Surface |
 | --- | --- | --- |
-| Repayment Due | warning | `StatusPill` Tone=warning or the badge; no `Banner` unless the user must act |
+| Repayment Due | warning | `Tag` Tone=warning or the badge; no `Banner` unless the user must act |
 | Late (any number of days) | warning | Badge + `Alert` Tone=warning with days overdue, due vs received, recovery step, next update date |
 | Partially Repaid | warning | Badge + received vs outstanding rows |
 | Defaulted | error | Badge + `Banner` or `Alert` Tone=error with received vs due, recovery step and date |
@@ -84,7 +84,7 @@ Which line where, minimum set:
 | Do | Don't |
 | --- | --- |
 | R1 directly above `Button` «تأكيد الاستثمار 100,000.00 ر.س», same size as body | Risk in 10 px grey under the fold |
-| `StatusPill` Tone=warning «متأخرة 12 يوماً» | Tone=error for a 12-day delay |
+| `Tag` Tone=warning «متأخرة 12 يوماً» | Tone=error for a 12-day delay |
 | `IssuanceStatusBadge (Investor)` Status=Defaulted «متعثرة» + «المستلم 40,000.00 ر.س من 100,000.00 ر.س» + recovery step | «قيد المعالجة» for a defaulted deal |
 | "Defaulted · Received 40,000.00 of 100,000.00 SAR · Claim filed 3 Oct 2026" | "Don't worry, your capital is protected" |
 | «سجل المنصة: نسبة التعثر لأكثر من 90 يوماً 2.1% حتى 30 سبتمبر 2026» | Track record that excludes defaulted deals |
@@ -97,5 +97,5 @@ Which line where, minimum set:
 - SAMA Rulebook, Principle 2, Rule 3: https://rulebook.sama.gov.sa/en/entiresection/1375
 - Deceptive Patterns, "Visual interference": https://deceptive.design/types
 - Safqah colour rule: warnings use the warning yellow tone; red only for defaulted or critical.
-- Syntropy: `IssuanceStatusBadge (Investor)` 1485:151, `Payouts cell` 3618:122684, `StatusPill` 1654:178, `Alert` 1950:212, `Banner` 1993:212.
+- Syntropy: `IssuanceStatusBadge (Investor)` 1485:151, `Payouts cell` 3618:122684, `Tag` 1306:63, `Alert` 1950:212, `Banner` 1993:212.
 - Full source file: `references/data/ux/compliance/risk-statements.md`.

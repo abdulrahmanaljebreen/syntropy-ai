@@ -41,7 +41,7 @@
 ## Data display (04)
 | Component | Id | Published route or action |
 |---|---|---|
-| `Tag` | 1306:63 | Nested in `Tag Group`, `CardDeal`, `Table / Cell` `Type=Tag`, `Keypad / Presets`. Standalone: copy from the Syntropy file. Never substitute `StatusPill` for a category |
+| `Tag` | 1306:63 | Nested in `Tag Group`, `CardDeal`, `Table / Cell` `Type=Tag`, `Keypad / Presets`. Standalone: copy from the Syntropy file. Never substitute `StatusPill`, for a category or a state |
 | `Tag Removable` | 1311:63 | Nested in `Tag Group` and `Table / Toolbar` |
 | `Badge Count` | 1324:63 | Nested in `TabBar` items and `NavRailItem` (`Show badge`); `Badge Dot` is published |
 

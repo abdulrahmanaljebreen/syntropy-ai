@@ -7,9 +7,9 @@ How to build or extend a Syntropy component in Figma: decompose into atoms, mole
    Why: most "new" components are 80% existing parts; finding them first prevents duplicates.
 2. Each level is its own component (or component set). The organism contains instances of molecules, which contain instances of atoms.
    Why: one inline composition cannot be reused, audited or mapped to code.
-3. Reuse real Syntropy parts: `Button`, `IconButton`, `Tag`, `Badge Dot`, `Badge Count`, `StatusPill`, `dealTags`, `Divider`, `Avatar`, `Content`, `ListItem`, Syntropy Icons. Never fake them with shapes and text.
+3. Reuse real Syntropy parts: `Button`, `IconButton`, `Tag`, `Badge Dot`, `Badge Count`, `dealTags`, `Divider`, `Avatar`, `Content`, `ListItem`, Syntropy Icons. Never fake them with shapes and text.
    Why: fakes drift from the library on the first update.
-4. Never build a custom chip, pill or badge. Pick `Tag`, `Badge Dot`, `Badge Count`, `StatusPill` or `dealTags`; if none fits, report the gap.
+4. Never build a custom chip, pill or badge. Pick `Tag`, `Badge Dot`, `Badge Count` or `dealTags`; if none fits, report the gap.
    Why: chips are the most duplicated element in legacy files.
 5. Bind tokens while you build, never "fix later": every fill, stroke, radius, padding, gap and text style.
    Why: unbound atoms multiply into every variant.
@@ -29,7 +29,7 @@ Organism: <Name>  (what it is for, one line)
     <Name / Part>  = atoms: <...>   exists? <set id or "new">
   Atoms:
     <Name / Atom>  exists? <set id or "new">
-  Reused Syntropy components: Button 417:2, StatusPill 1654:178, Content 3210:738, Icon / chevron-left
+  Reused Syntropy components: Button 417:2, Tag 1306:63, Content 3210:738, Icon / chevron-left
   Variant axes: State (...) x Direction (LTR, RTL) = n
   Properties: Title (TEXT), Show description (BOOLEAN), Icon (INSTANCE_SWAP)
 ```
@@ -38,10 +38,10 @@ Organism: <Name>  (what it is for, one line)
 ```
 Organism: InvestmentSummary (amount, status and next payout of one investment)
   Molecules:
-    InvestmentSummary / Header  = Content (title + description) + StatusPill   new
+    InvestmentSummary / Header  = Content (title + description) + Tag          new
     InvestmentSummary / Metric  = label text + value text                      new (or KeyValue 1739:122 if it fits)
   Atoms: none new
-  Reused: Content 3210:738, StatusPill 1654:178, KeyValue 1739:122, Divider 1767:2
+  Reused: Content 3210:738, Tag 1306:63, KeyValue 1739:122, Divider 1767:2
   Variant axes: Direction (LTR, RTL) = 2
   Properties: Show status (BOOLEAN)
 ```
@@ -56,7 +56,7 @@ header.layoutMode = 'HORIZONTAL';
 header.primaryAxisSizingMode = 'FIXED';
 header.counterAxisSizingMode = 'AUTO';
 header.setBoundVariable('itemSpacing', V['space/sm']);
-// ...append Content and StatusPill instances (see local-components.md)
+// ...append Content and Tag instances (see local-components.md)
 
 // 2. Variants: build the LTR component, clone for RTL, mirror the layout, then combine
 const ltr = header; ltr.name = 'Direction=LTR';

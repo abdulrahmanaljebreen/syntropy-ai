@@ -7,7 +7,7 @@
       "expected_output": "A slot-by-slot spec following deal-page.md: Base card hero (Platform=Mobile, State=Expanded, Direction=RTL), dealTags, IssuanceStatusBadge (Investor), 2-3 Stat with HasDelta=false, ProgressBar «نسبة التمويل», KeyValue facts in a bg/elevated card, Distribution-schedule, DealTimeline, Guarantees with the three guarantees listed, CardInfo developer, ShariaDisclosure and ComplianceBadge, risk Alert, sticky Button «استثمر الآن», plus all five states.",
       "expectations": [
         "Uses `Base card` (HeaderCard) for the hero and notes it is not yet in the published library",
-        "Lifecycle status uses `IssuanceStatusBadge (Investor)`, not a free StatusPill",
+        "Lifecycle status uses `IssuanceStatusBadge (Investor)`, not a free Tag",
         "Headline numbers are 2 to 3 `Stat` with `HasDelta=false`, the rest are `KeyValue` rows",
         "Return label reads «نسبة العائد المتوقع» and the value is labelled expected, never guaranteed",
         "A risk line appears above the sticky footer, and fees or net return are shown before the CTA",
@@ -32,7 +32,7 @@
     {
       "id": 3,
       "prompt": "Design the withdraw flow for a user whose bank account has an IBAN name mismatch.",
-      "expected_output": "Wallet with the bank ListItem showing StatusPill Tone=warning «مطلوب إجراء», one Alert Tone=warning «اسم صاحب الحساب لا يطابق اسمك في الهوية» with «حل المشكلة», withdraw Button disabled with one helper line linking to the fix, fix screen with Upload Button for «أرفق شهادة الآيبان» and a text button «استخدام حساب آخر باسمك», waiting and rejected states, then the normal withdraw flow once verified.",
+      "expected_output": "Wallet with the bank ListItem showing Tag Tone=warning «مطلوب إجراء», one Alert Tone=warning «اسم صاحب الحساب لا يطابق اسمك في الهوية» with «حل المشكلة», withdraw Button disabled with one helper line linking to the fix, fix screen with Upload Button for «أرفق شهادة الآيبان» and a text button «استخدام حساب آخر باسمك», waiting and rejected states, then the normal withdraw flow once verified.",
       "expectations": [
         "Name mismatch is warning tone, never red error",
         "Withdraw is disabled while the account is unverified, with one visible line explaining why and linking to the fix",

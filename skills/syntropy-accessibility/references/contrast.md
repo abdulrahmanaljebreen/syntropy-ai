@@ -27,7 +27,7 @@ How to choose a foreground and background that pass WCAG 2.2 AA in Light and Dar
 | Placeholder | `text/subtle`, never the label, never needed info | grey hex like `#ccc` |
 | Green text, link colour | `text/brand/primary` as the components build it (brand green as built, accepted) | a raw green hex or a hand-darkened green |
 | Status text on neutral | `text/success`, `text/warning`, `text/error`, `text/info`, `text/caution` | `text/progress` (large only) |
-| Status chip | `StatusPill Variant=subtle` (status text on `bg/*-subtle`) | `Variant=solid` with white on `bg/success` or `bg/warning` |
+| Status chip | `Tag Style=subtle` (status text on `bg/*-subtle`) | `Style=filled` with white on `bg/success` or `bg/warning` |
 | Soft brand callout | `bg/brand/primary-subtle` + `text/default` or `text/brand/darkest` | `bg/brand/lightest` + green text |
 | Yellow highlight | `bg/brand/yellow-subtle` + `text/default` | `text/default` on `bg/brand/yellow` (1.02 Dark) |
 | Warning surface | `bg/warning-subtle` + `text/warning` | `text/default` on `bg/warning` (1.67 Dark) |

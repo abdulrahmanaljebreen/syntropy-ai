@@ -11,7 +11,7 @@ The `radius/*` scale and which corner radius each Safqah surface takes. Open thi
    Why: overrides break the component's token binding.
 4. One radius per visual unit. Nested elements use the same or a smaller radius: inner radius = outer radius minus the padding between them, rounded to the nearest token.
    Why: mixed corners inside one unit look broken.
-5. `radius/full` only for circles (avatars, circular icon buttons) and intentional pills (StatusPill, chips). On a rectangle it becomes a pill, which is a different visual choice.
+5. `radius/full` only for circles (avatars, circular icon buttons) and intentional pills (chips). On a rectangle it becomes a pill, which is a different visual choice.
    Why: full on wide shapes changes the component's character.
 6. Radius never flips in RTL; asymmetric corners (a bubble tail, a segmented end) mirror with the layout.
    Why: logical corners follow reading direction.

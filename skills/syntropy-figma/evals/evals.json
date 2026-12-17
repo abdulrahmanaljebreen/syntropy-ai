@@ -74,7 +74,7 @@
     {
       "id": 7,
       "prompt": "Build a FilterChip component for the deals list: a rounded pill with a label and a check icon when selected.",
-      "expected_output": "Checks the index first and steers to existing chips (Tag, StatusPill, dealTags, Badge) or Tag Group; if a selectable chip is truly missing, reports the gap and proposes an atoms-first plan composed from Syntropy parts rather than drawing a custom pill.",
+      "expected_output": "Checks the index first and steers to existing chips (Tag, dealTags, Badge) or Tag Group; if a selectable chip is truly missing, reports the gap and proposes an atoms-first plan composed from Syntropy parts rather than drawing a custom pill.",
       "expectations": [
         "Does not draw a custom chip from rectangles and text",
         "Names Tag (and Tag Group) or the closest existing Syntropy component",

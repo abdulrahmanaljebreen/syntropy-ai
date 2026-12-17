@@ -3,8 +3,8 @@
 Status, validation, selection, gain or loss and chart series in Safqah must carry a second cue (icon, text, shape, pattern or position) so they work for colour-blind users (about 8% of men), in grayscale, in sunlight and with screen readers. Use whenever colour encodes meaning.
 
 ## Rules
-1. Every coloured status has text. `StatusPill` and `Tag` always show a label; a dot alone (`Badge Dot`) never carries status meaning by itself. Why: SC 1.4.1.
-2. Add an icon for states that need action or warn: `StatusPill HasIcon=true` for warning, error, success; `Alert`, `Banner`, `Toast` always show their tone icon. Why: shape is read before colour and survives grayscale.
+1. Every coloured status has text. `Tag` and `IssuanceStatusBadge (Investor)` always show a label; a dot alone (`Badge Dot`) never carries status meaning by itself. Why: SC 1.4.1.
+2. `Tag` has no icon slot, so its words name the state («بانتظار الدفع», not «معلّق» in orange); when the person must act, add one `Alert` or `Banner`, which always show their tone icon. Why: the words carry the meaning, and the icon shape survives grayscale.
 3. Gain or loss uses a sign and an arrow, not just green or red: `TrendBadge` with `+4.2%` and up arrow, `−2.5%` and down arrow. Why: red/green is the most common confusion pair.
 4. Errors use red border plus error icon plus text (`Input State=error` with `Input Helper Text`). Why: SC 1.4.1, 3.3.1.
 5. Selection uses border plus check or fill change plus semantics `selected` (`SelectRow`, `RegionChip`, `Calculator / Duration option`, `SegmentItem`). Why: `border/brand/primary` alone is under 3:1 in Light.
@@ -17,17 +17,17 @@ Status, validation, selection, gain or loss and chart series in Safqah must carr
 
 | Status (AR / EN) | Component | Tone | Icon | Text always shown |
 | --- | --- | --- | --- | --- |
-| متاحة / Open | `StatusPill` | `Tone=brand` or `success` | none or play | «متاحة» |
-| مكتملة التمويل / Fully funded | `StatusPill` | `Tone=info` | check-circle | «مكتملة التمويل» |
-| قيد المعالجة / Processing | `StatusPill` | `Tone=info` | clock or spinner | «قيد المعالجة» + time |
-| بانتظار الدفع / Awaiting payment | `StatusPill` | `Tone=warning` | clock | «بانتظار الدفع» + deadline |
-| مكتمل / Settled | `StatusPill` | `Tone=success` | check | «مكتمل» + date |
-| فشل / Failed | `StatusPill` | `Tone=error` | alert | «فشل» + reason link |
-| متأخرة / Late | `StatusPill` | `Tone=warning` | alert-triangle | «متأخرة» + days |
-| متعثرة / Defaulted | `StatusPill` | `Tone=error` | alert-octagon | «متعثرة» |
-| مغلقة / Closed | `StatusPill` | `Tone=neutral` | lock | «مغلقة» |
+| متاحة / Open | `Tag` | `Tone=brand` or `success` | none (no icon slot) | «متاحة» |
+| مكتملة التمويل / Fully funded | `IssuanceStatusBadge (Investor)` `Status=Fully Funded` | locked | as built | «مكتملة التمويل» |
+| قيد المعالجة / Processing | `Tag` | `Tone=info` | none (no icon slot) | «قيد المعالجة» + time |
+| بانتظار الدفع / Awaiting payment | `Tag` | `Tone=warning` | none (no icon slot) | «بانتظار الدفع» + deadline |
+| مكتمل / Settled | `Tag` | `Tone=success` | none (no icon slot) | «مكتمل» + date |
+| فشل / Failed | `Tag` | `Tone=error` | none (no icon slot) | «فشل» + reason link |
+| متأخرة / Late | `IssuanceStatusBadge (Investor)` `Status=Late` | locked | as built | «متأخرة»; the number of days in text beside it |
+| متعثرة / Defaulted | `IssuanceStatusBadge (Investor)` `Status=Defaulted` | locked | as built | «متعثرة» |
+| مغلقة / Closed | `Tag` | `Tone=neutral` | none (no icon slot) | «مغلقة» |
 
-Prefer `Variant=subtle` for status pills. `Variant=solid` with `text/on-brand` fails contrast on `bg/success` and `bg/warning` in both modes (see `contrast-pairs.md`). In `Variant=subtle Tone=warning`, `icon/warning` on `bg/warning-subtle` sits just under 3:1 in Light, so the text label is the cue that must carry the meaning.
+Use `Tag` `Style=subtle` for states. A solid fill (`Style=filled`, or `Variant=solid` on a nested `StatusPill`) with `text/on-brand` fails contrast on `bg/success` and `bg/warning` in both modes (see `contrast-pairs.md`). In the subtle warning tone, `icon/warning` on `bg/warning-subtle` sits just under 3:1 in Light, so the text label is the cue that must carry the meaning.
 
 ## Charts checklist (`Chart / *`)
 - Title states the takeaway: «العائد التراكمي ارتفع 12% منذ يناير».
@@ -44,12 +44,12 @@ Prefer `Variant=subtle` for status pills. `Variant=solid` with `text/on-brand` f
 4. Check `contrast-pairs.md` rows for the status text and icon tokens used.
 
 ## Examples
-- Do: `StatusPill Tone=warning Variant=subtle HasIcon=true` «بانتظار الدفع». Don't: an orange dot next to the deal name.
+- Do: `Tag Tone=warning Style=subtle` «بانتظار الدفع». Don't: an orange dot next to the deal name.
 - Do: `TrendBadge` «+4.2%» with up arrow. Don't: green «4.2%» with no sign.
 - Do: line chart with «فعلي» solid and «متوقع» dashed, labelled at the line end. Don't: two greens distinguished by shade.
 
 ## Sources
 - https://www.w3.org/WAI/WCAG22/quickref/#use-of-color
 - https://www.w3.org/WAI/WCAG22/quickref/#non-text-contrast
-- knowledge/components/index.json (`StatusPill`, `Tag`, `TrendBadge`, `Chart / *`)
+- knowledge/components/index.json (`Tag`, `IssuanceStatusBadge (Investor)`, `TrendBadge`, `Chart / *`)
 - knowledge/ux/accessibility/contrast-pairs.md

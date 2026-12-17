@@ -86,12 +86,12 @@
     },
     {
       "id": 8,
-      "prompt": "Our StatusPill for 'awaiting payment' uses Variant=solid Tone=warning with white text. Any problem?",
-      "expected_output": "Yes: text/on-brand on bg/warning is 2.20 Light / 1.93 Dark, fails both; switch to Variant=subtle (text/warning on bg/warning-subtle) with HasIcon=true and the label «بانتظار الدفع» plus deadline.",
+      "prompt": "Our status chip for 'awaiting payment' uses a solid warning fill with white text. Any problem?",
+      "expected_output": "Yes: text/on-brand on bg/warning is 2.20 Light / 1.93 Dark, fails both; switch to Variant=subtle (text/warning on bg/warning-subtle) as Tag Style=subtle with the label «بانتظار الدفع» plus deadline.",
       "expectations": [
         "Identifies that white on bg/warning fails in both modes",
-        "Recommends StatusPill Variant=subtle",
-        "Recommends HasIcon=true or an icon as a second cue",
+        "Recommends Tag Style=subtle",
+        "Says the label text must name the state (Tag has no icon slot), never colour alone",
         "Keeps the warning tone rather than switching to red"
       ]
     },

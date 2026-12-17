@@ -69,7 +69,7 @@ Legend: **Safqah** = what it means here. **Syntropy** = tokens, components, patt
 
 ### 1.4.1 Use of Color (A) `#use-of-color`
 - **Safqah**: deal status, gain or loss, errors, selected chips are never colour-only.
-- **Syntropy**: `StatusPill` with `HasIcon=true` plus label; `TrendBadge` shows sign (+/−) and arrow; `SelectRow` selected = border plus check; `Input State=error` plus error text. See `color-not-alone.md`.
+- **Syntropy**: `Tag` whose label names the state; `TrendBadge` shows sign (+/−) and arrow; `SelectRow` selected = border plus check; `Input State=error` plus error text. See `color-not-alone.md`.
 - **Test**: grayscale screenshot; every state is still distinguishable.
 
 ### 1.4.2 Audio Control (A) `#audio-control`

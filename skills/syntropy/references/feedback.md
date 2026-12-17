@@ -44,10 +44,10 @@ Where:
 ```
 
 ## Example
-> **Person:** /syntropy feedback استخدم Tag بدل StatusPill لحالة التحقق
+> **Person:** /syntropy feedback المفروض Tag مو StatusPill لحالة التحقق
 > **Agent:**
 > ```text
-> Summary: Tag used for KYC status instead of StatusPill
+> Summary: StatusPill used for KYC status instead of Tag
 > Type: Wrong component
 > Tool: Claude Code
 >
@@ -55,10 +55,10 @@ Where:
 > «صمم صف حالة التحقق من الهوية في الإعدادات»
 >
 > What the agent did:
-> Tag with the label «مكتمل»
+> StatusPill with the label «مكتمل»
 >
 > What it should be:
-> StatusPill: a state, not a category (skills/syntropy-components/references/confusables.md, Tag vs StatusPill)
+> Tag Style=subtle: a standalone label is always Tag (skills/syntropy-components/references/confusables.md, Tag vs StatusPill)
 >
 > Where:
 > Settings, identity verification row

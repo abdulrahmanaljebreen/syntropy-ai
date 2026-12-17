@@ -19,7 +19,7 @@ Patterns, limits and Arabic/English do and don't for every kind of UI string in 
 | Alert / Banner title | 2-6 words, optional one sentence | State + action | `Alert`, `Banner` |
 | Dialog / sheet title | 2-6 words | The decision as a question or action | `Dialog`, `SheetHeader` |
 | Tooltip / popover | 1-2 short sentences | Definition | `Tooltip`, `Popover` |
-| Status label | 1-2 words | Canonical status | `StatusPill`, `IssuanceStatusBadge (Investor)` |
+| Status label | 1-2 words | Canonical status | `Tag`, `IssuanceStatusBadge (Investor)` |
 | Push title | about 30 characters | The event | see `notifications.md` |
 | Push body | about 90 characters | Amount, deal, next step | see `notifications.md` |
 

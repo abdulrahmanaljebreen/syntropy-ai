@@ -91,7 +91,7 @@ New components / variants needed:
 |---|---|---|
 | States | "Deal list Offline: cached cards + `Banner` `Tone=warning` «لا يوجد اتصال»" | "Handle offline" |
 | RTL | "`ProgressBar` fills right to left in RTL; percentage label sits at the start (right)" | "Mirror" |
-| Components | "`StatusPill` `Tone=warning`, `Variant=subtle`, `Size=sm` for Late" | "Yellow pill" |
+| Components | "`IssuanceStatusBadge (Investor)` `Status=Late`" | "Yellow pill" |
 
 ## Sources
 - Notion: TEMPLATE Handoff Checklist, `3481a53e-1a6b-8104-8864-fe438f676aab`.

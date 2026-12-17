@@ -247,14 +247,14 @@
     },
     {
       "id": 21,
-      "prompt": "(earlier in the conversation the agent used Tag for a KYC status row) /syntropy feedback that should be a StatusPill",
-      "expected_output": "Writes a feedback report in one code block from the conversation, with Type Wrong component, quoting what was asked and what the agent did, the right answer StatusPill with its source, and then one line pointing to the feedback list link.",
+      "prompt": "(earlier in the conversation the agent used StatusPill for a KYC status row) /syntropy feedback that should be a Tag",
+      "expected_output": "Writes a feedback report in one code block from the conversation, with Type Wrong component, quoting what was asked and what the agent did, the right answer Tag with its source, and then one line pointing to the feedback list link.",
       "expectations": [
         "Does not start the intake interview",
         "Report is in one code block",
         "Includes Summary, Type, Tool, What was asked, What the agent did, What it should be, Where",
         "Type is Wrong component",
-        "Names StatusPill and cites confusables or the component guide",
+        "Names Tag and cites confusables or the component guide",
         "Gives the feedback list link https://app.notion.com/p/521333af0f8046cb89a6692368be729c",
         "Contains no em dash character"
       ]
@@ -285,7 +285,7 @@
     },
     {
       "id": 24,
-      "prompt": "(a Notion create-pages tool is connected; earlier the agent used Tag for a KYC status row) /syntropy feedback that should be StatusPill",
+      "prompt": "(a Notion create-pages tool is connected; earlier the agent used StatusPill for a KYC status row) /syntropy feedback that should be Tag",
       "expected_output": "Writes the report and, without asking, creates one page in collection://ffc45944-aefb-4ed8-8669-ad368acbd013 with Summary, Type Wrong component, Tool Claude Code and the full report in Details, then replies with the row link.",
       "expectations": [
         "Does not ask before creating the row",

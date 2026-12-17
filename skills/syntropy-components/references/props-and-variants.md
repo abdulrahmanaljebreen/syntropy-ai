@@ -107,8 +107,8 @@ Charts keep time running left to right even in RTL; only labels and legends mirr
 
 ## Writing a component in an answer
 ```
-Figma:  StatusPill  Tone=success  Variant=subtle  Size=md  HasIcon=true  Direction=RTL   label «موثّق»
-Code:   StatusPill(tone: success, variant: subtle, size: md, hasIcon: true, label: 'موثّق')   // no direction
+Figma:  Tag  Tone=success  Style=subtle  Size=md  Direction=rtl   Label «موثّق»
+Code:   Tag(tone: success, style: subtle, size: md, label: 'موثّق')   // no direction
 ```
 Always include: exact name, every non-default variant value, the booleans you turn on or off, the text, the library status when it is `false`.
 

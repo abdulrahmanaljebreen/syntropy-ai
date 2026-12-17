@@ -228,7 +228,7 @@ Page status: stable · guide `references/data/components/tag.md` · no reference
 
 | Component | Id | Level | Library | Variant properties | Other properties | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Tag` | 1306:63 | atom | **no** | `Tone`=neutral / info / success / warning / error / brand<br>`Size`=lg / md / sm<br>`Style`=filled / subtle<br>`Direction`=ltr / rtl | Label (text) | Small static pill that labels a category or short metadata with one of six semantic tones (sector, investor classification, document type, risk level). It is display-only and never interactive. |
+| `Tag` | 1306:63 | atom | **no** | `Tone`=neutral / info / success / warning / error / brand<br>`Size`=lg / md / sm<br>`Style`=filled / subtle<br>`Direction`=ltr / rtl | Label (text) | Small static label for a category (sector, document type, risk level) or for a state or attribute outside the deal lifecycle (Verified, KYC complete, Pending review), with one of six semantic tones. It is display-only and never interactive. |
 | `Tag Removable` | 1311:63 | molecule | **no** | `Tone`=neutral / info / success / warning / error / brand<br>`Size`=lg / md / sm<br>`Direction`=ltr / rtl | Label (text) | Tag with a built-in close X for dismissible filter chips and applied selections, for example an applied sector filter above the deals list. Always subtle style so the X stays visible. |
 | `Tag Group` | 1313:89 | molecule | yes | `Layout`=inline / wrap / overflow<br>`Direction`=ltr / rtl |  | Layout container that arranges two or more Tags inline, wrapped, or as the first three plus a +N overflow counter. Spacing between tags is fixed by the component. |
 
@@ -269,7 +269,7 @@ Page status: stable · guide `references/data/components/status-pill.md` · refe
 
 | Component | Id | Level | Library | Variant properties | Other properties | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `StatusPill` | 1654:178 | atom | yes | `Tone`=neutral / info / success / warning / error / brand<br>`Variant`=subtle / solid<br>`Size`=sm / md<br>`HasIcon`=true / false<br>`Direction`=LTR / RTL | icon (swap) | Read-only pill that labels an attribute or state outside the deal lifecycle (Verified, KYC complete, Pending review, Sharia-certified, Featured) with a semantic tone and optional leading icon. |
+| `StatusPill` | 1654:178 | atom | yes | `Tone`=neutral / info / success / warning / error / brand<br>`Variant`=subtle / solid<br>`Size`=sm / md<br>`HasIcon`=true / false<br>`Direction`=LTR / RTL | icon (swap) | Nested only: delta chip in Stat, status on CardDeal, KYCTaskRow and NewsCard / Meta. A label you place yourself is a `Tag`. |
 
 ### 04f Stat
 

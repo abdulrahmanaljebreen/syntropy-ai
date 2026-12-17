@@ -159,7 +159,7 @@ Ask the person to connect a tool only once per session, with the exact steps fro
 ### When not to research
 | Situation | Do instead |
 |---|---|
-| The answer is a documented Syntropy component (a `Button` variant, a `StatusPill` tone) | Use it |
+| The answer is a documented Syntropy component (a `Button` variant, a `Tag` tone) | Use it |
 | Pure copy fix with a rule | Follow syntropy-content |
 | Token or spacing alignment in an existing screen | Follow syntropy-foundations |
 | The person already gave a reference and asked to build from it | Translate it (`references/translate-to-syntropy.md`), still without copying brand assets |

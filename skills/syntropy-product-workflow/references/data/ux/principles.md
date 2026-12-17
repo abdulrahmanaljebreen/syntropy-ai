@@ -74,7 +74,7 @@ Each principle keeps its Notion ID. Format: **Why** (the v1 failure it answers),
 - **Why:** v1 product files used raw colours outside the tokens (cyan `#6ab0bb`, deep green `#123d26`) chosen by feel.
 - **Rule:** Every colour is intentional. Brand green (`bg/brand/primary`, `#4daa57`) for brand identity and primary CTAs. Status colours (success / warning / error / info) only for status. Neutrals for everything else. No ad-hoc accents.
 - **Warning vs error:** Warnings use the warning tone (`Tone=warning`, `bg/warning`, `text/warning`; yellow/orange). Red (`Tone=error`, `bg/error`) is reserved for critical or extreme states such as a defaulted deal or a blocking failure.
-- **Looks like:** A success state in `bg/success-subtle` + `text/success`. A primary `Button` in `bg/brand/primary`. A `CardDeal` in neutrals with a `StatusPill` carrying the intent.
+- **Looks like:** A success state in `bg/success-subtle` + `text/success`. A primary `Button` in `bg/brand/primary`. A `CardDeal` in neutrals with its status label carrying the intent.
 - **Doesn't look like:** A cyan accent because "it looks fresh". A brand-green border on something unrelated to the brand. A late payment shown in red.
 - Note: Notion named the v1 family `Color/Label/Green/Main`. Built semantic tokens are `bg/success`, `text/success`, `border/success` etc.
 
@@ -167,8 +167,8 @@ Stakeholders review the `Stakeholder Review` page: canonical flows (deal browse,
 |---|---|
 | Fill a card with `bg/surface`, pad with `space/lg` | Fill with `#ffffff`, pad 15px |
 | Add `Size=sm` to `Button` for a compact toolbar | Publish `ButtonSmall` as a new component |
-| `StatusPill` `Tone=warning` for "Late" (متأخرة) | Red `Tone=error` for "Late" |
-| `StatusPill` `Tone=error` for "Defaulted" (متعثرة) | Warning yellow for a defaulted deal |
+| `IssuanceStatusBadge (Investor)` `Status=Late` (متأخرة, warning) | Red `Tone=error` for "Late" |
+| `IssuanceStatusBadge (Investor)` `Status=Defaulted` (متعثرة, error) | Warning yellow for a defaulted deal |
 | Title in `heading / 20 / semibold`, body `body / 14 / regular` | Title as `body / 14 / bold` beside regular body |
 | `Skeleton` while deals load | A spinning brand logo animation |
 | Empty portfolio: one geometric illustration + one line of copy | Mascot plus three paragraphs of explanation |

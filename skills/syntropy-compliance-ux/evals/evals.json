@@ -63,7 +63,7 @@
     {
       "id": 5,
       "prompt": "A payout is 12 days late. What tone and copy do we use on the payouts list?",
-      "expected_output": "Payouts cell Property 1=Late with warning tone, «متأخرة 12 يوماً», amount due vs received, what Safqah is doing and the next update date; StatusPill or Alert Tone=warning, not error; R3 can support on the deal page.",
+      "expected_output": "Payouts cell Property 1=Late with warning tone, «متأخرة 12 يوماً», amount due vs received, what Safqah is doing and the next update date; Tag or Alert Tone=warning, not error; R3 can support on the deal page.",
       "expectations": [
         "Uses warning tone, not error red, for a late payout",
         "Uses the Payouts cell Late state or IssuanceStatusBadge (Investor) Status=Late",
@@ -99,7 +99,7 @@
     {
       "id": 8,
       "prompt": "Where does the Sharia seal go in the invest flow, and what does 'Learn more' open?",
-      "expected_output": "Deal page: one ShariaDisclosure near the summary. Summary and calculator: ComplianceBadge Type=Shariah and Type=CMA side by side below the numbers and above the risk line. «إعرف أكثر» opens the committee decision with {committee_name}, {decision_ref}, {decision_date}, members and annual report; CMA opens licence details with {licence_no}. Hide the seal and use StatusPill Tone=warning if approval is pending.",
+      "expected_output": "Deal page: one ShariaDisclosure near the summary. Summary and calculator: ComplianceBadge Type=Shariah and Type=CMA side by side below the numbers and above the risk line. «إعرف أكثر» opens the committee decision with {committee_name}, {decision_ref}, {decision_date}, members and annual report; CMA opens licence details with {licence_no}. Hide the seal and use Tag Tone=warning if approval is pending.",
       "expectations": [
         "Uses ShariaDisclosure once on the deal page and ComplianceBadge on summaries",
         "Places ComplianceBadge below the numbers and above the risk line",

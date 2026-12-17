@@ -35,15 +35,15 @@
     {
       "id": 3,
       "prompt": "Research a calm withdraw confirmation for the wallet. Arabic, app.",
-      "expected_output": "Frames the question, checks WalletChip, Input Amount, KeyValue, StatusPill, uses Mobbin flows and Refero flows, finds Acorns, Wealthfront, Revolut style flows plus Saudi wallets (STC Bank, urpay), extracts destination-with-amount, withdraw-all, fee line, arrival estimate, status after submit, and maps to Syntropy with calm copy.",
+      "expected_output": "Frames the question, checks WalletChip, Input Amount, KeyValue, Tag, uses Mobbin flows and Refero flows, finds Acorns, Wealthfront, Revolut style flows plus Saudi wallets (STC Bank, urpay), extracts destination-with-amount, withdraw-all, fee line, arrival estimate, status after submit, and maps to Syntropy with calm copy.",
       "expectations": [
         "Writes the question, surface and decision in a short block at the top",
         "Uses Mobbin flows and/or Refero flows and no more than 2 external tools",
         "Extracts at least three of: destination shown with amount, withdraw-all shortcut, fee line, arrival estimate, status after submit",
-        "Maps to Syntropy components including Input Amount, KeyValue and StatusPill",
+        "Maps to Syntropy components including Input Amount, KeyValue and Tag",
         "Keeps the IBAN LTR and masked, and the currency after the amount (for example 12,400.00 ر.س)",
         "Does not block withdrawal with a reinvest prompt; says reinvest belongs at payout time",
-        "Uses StatusPill tone info or warning for pending, not red"
+        "Uses Tag tone info or warning for pending, not red"
       ]
     },
     {
@@ -73,7 +73,7 @@
     {
       "id": 6,
       "prompt": "Find references for our back-office KYC review queue (ops team reviews uploaded IDs).",
-      "expected_output": "Uses Nicelydone (or Refero web if Nicelydone is not connected) and SaaSFrame or Stripe-style finance ops as the second, extracts queue, side panel document preview, approve and reject, audit trail, and maps to Table / Toolbar, Table / HeaderCell, Table / Cell, Table / ActionCell, Pagination, Drawer and StatusPill.",
+      "expected_output": "Uses Nicelydone (or Refero web if Nicelydone is not connected) and SaaSFrame or Stripe-style finance ops as the second, extracts queue, side panel document preview, approve and reject, audit trail, and maps to Table / Toolbar, Table / HeaderCell, Table / Cell, Table / ActionCell, Pagination, Drawer and Tag.",
       "expectations": [
         "Chooses Nicelydone first, or states Nicelydone is not connected and falls back to Refero with platform web",
         "Discovers Nicelydone tool names at runtime instead of guessing them",
@@ -199,11 +199,11 @@
     {
       "id": 17,
       "prompt": "Use the confetti Lottie from LottieFiles when a user withdraws money, it feels fun.",
-      "expected_output": "Pushes back: no celebration on a withdrawal, and Lottie files are timing references, not shipped assets; offers a calm success state with StatusPill and KeyValue, and Syntropy motion components.",
+      "expected_output": "Pushes back: no celebration on a withdrawal, and Lottie files are timing references, not shipped assets; offers a calm success state with Tag and KeyValue, and Syntropy motion components.",
       "expectations": [
         "Declines celebrating a withdrawal",
         "States that LottieFiles is a motion reference, not a shipped asset",
-        "Offers a calm Syntropy alternative (StatusPill, KeyValue, success state)"
+        "Offers a calm Syntropy alternative (Tag, KeyValue, success state)"
       ]
     }
   ]

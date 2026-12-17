@@ -24,7 +24,7 @@ Give an investor every fact they need to decide on one deal, in the order they a
 |---|---|---|---|
 | 1 | Hero | `Base card` (page 07l HeaderCard) `Platform=Mobile` `State=Expanded` `Direction=RTL`, `Has Subtitle` (developer name), `Has Lable`, `Has meta`, `Has developer` all true. Photo carousel with page counter, back, share, favourite overlays | Full bleed, no side padding. Not published: in another Figma file, copy it from the Syntropy file |
 | 2 | Eligibility / tier badge | `dealTags` inside the hero: `Type=Type7` (qualified only: «فرصة حصرية للمؤهلين») and at most one tier (`Premium` / `Basic`). On light surfaces use `Type=pros` | Max two tags. Show the qualified tag only to qualified investors |
-| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` the live lifecycle state (`Fully Funded`, `Reserved`, `Active`, `Completed`) `Direction=RTL` | Locked copy and palette. Never a free `StatusPill` for lifecycle |
+| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` the live lifecycle state (`Fully Funded`, `Reserved`, `Active`, `Completed`) `Direction=RTL` | Locked copy and palette. Never a free `Tag` or `StatusPill` for lifecycle |
 | 4 | Headline numbers | Row of 2-3 `Stat` `Size=md` `Layout=vertical` `HasDelta=false`: «نسبة العائد المتوقع» `8.5%`, «مدة الاستثمار» `12 شهر`, «الحد الأدنى» `1,000 ر.س`. One `Stat` may be `Size=lg` if it is the focal metric | Padding `space/lg`, gap `space/md`. `HasDelta=false` always (no prior period) |
 | 5 | Funding progress | `ProgressBar` `Size=md` `Tone=brand` `showLabel` true, Label «نسبة التمويل», Value `72%` `Direction=RTL` | Fills from the right. Live value only |
 | 6 | Facts | `Section` `Size=Md` «تفاصيل الصفقة», then a column of `KeyValue` `Layout=horizontal` `Size=md` `Emphasis=default` separated by `Divider` `Tone=subtle`. One row `Emphasis=strong` (the profit rate). Info icon (`HasIcon=true`) only where a `Tooltip` explains the value; copy icon on the deal reference | Container `bg/elevated`, `border/subtle`, `radius/lg`, inner padding `space/lg` |
@@ -91,7 +91,7 @@ Web: same order, `Base card` `Platform=Web`; facts and calculator can sit in two
 - Compliance text at 9px at the very bottom after the footer.
 - A different desktop layout (breadcrumbs, ghost buttons) instead of `Base card` `Platform=Web`.
 - Showing the CTA as enabled for a deal the user cannot invest in.
-- Lifecycle shown with a `StatusPill` instead of `IssuanceStatusBadge (Investor)`.
+- Lifecycle shown with a `Tag` or `StatusPill` instead of `IssuanceStatusBadge (Investor)`.
 - `DealTimeline` with two active stages or amounts on every row.
 
 ## Sources

@@ -11,13 +11,13 @@ Pairs and groups that agents mix up, each with the one question that decides bet
 ## Labels and chips
 | Group | Deciding question | Answer |
 |---|---|---|
-| `Tag` vs `StatusPill` | Is it a category (what kind of thing) or a state or attribute (what condition it is in)? | Category (عقاري, document type, risk level) → `Tag`. State or attribute (Verified, Pending review, KYC complete, Expired) → `StatusPill` |
-| `StatusPill` vs `IssuanceStatusBadge (Investor)` | Is it a stage of the deal or issuance lifecycle? | Yes (Reserved, Funded, Active, Late, Defaulted, Matured) → `IssuanceStatusBadge (Investor)`, locked copy and colours. No → `StatusPill` |
+| `Tag` vs `StatusPill` | Are you placing a label yourself, or is it already inside a component? | Placing it yourself → `Tag`, for a category (عقاري, document type, risk level) and for a state or attribute (Verified, Pending review, KYC complete, Expired); states take `Style=subtle` and a `Tone` by meaning. Already nested (`Stat` delta, `CardDeal` status, `KYCTaskRow`, `NewsCard / Meta`) → leave the `StatusPill` as built, never swap it. Owner decision, December 2026; it overrides the Figma guide text on the StatusPill page |
+| `Tag` vs `IssuanceStatusBadge (Investor)` | Is it a stage of the deal or issuance lifecycle? | Yes (Reserved, Funded, Active, Late, Defaulted, Matured) → `IssuanceStatusBadge (Investor)`, locked copy and colours. No → `Tag` `Style=subtle` |
 | `IssuanceStatusBadge (Investor)` vs `(Developer)` vs `(Internal)` | Who is looking? | Investor app → `(Investor)`; developer portal → `(Developer)`; admin or Monitoring dashboards → `(Internal)`. Never show `Reimbursed` or `PendingDrawdown` to investors |
 | `Tag` vs `Tag Removable` | Can the user remove it? | Yes (applied filter) → `Tag Removable`; no → `Tag` |
 | `Tag Removable` vs `RegionChip` | Is the user removing an applied value or picking an option? | Removing → `Tag Removable`. Picking a Saudi region → `RegionChip` inside `ProvinceSelector` |
 | `Tag` vs `dealTags` | Is it a tier or ribbon on the deal image (مضمونة برهن, فرصة حصرية للمؤهلين, مغلقة بنجاح)? | Yes → `dealTags` (the TierBadge page); no → `Tag` |
-| `Badge Dot` vs `Badge Count` vs `StatusPill` | Does the number matter? Are there words? | No number → `Badge Dot`; a number → `Badge Count`; words → `StatusPill` |
+| `Badge Dot` vs `Badge Count` vs `Tag` | Does the number matter? Are there words? | No number → `Badge Dot`; a number → `Badge Count`; words → `Tag` |
 | `TrendBadge` vs `StatusPill` delta in `Stat` | Is the change beside a tab or table cell, or inside a KPI tile? | Tab, table, KeyValue → `TrendBadge`; inside `Stat` → `HasDelta=true` (nests `StatusPill`) |
 | `Tag` vs `Segment` / `SegmentedControl_N` | Does tapping change a value on this view? | Yes → `SegmentedControl_2..5`. `Tag` is never interactive |
 

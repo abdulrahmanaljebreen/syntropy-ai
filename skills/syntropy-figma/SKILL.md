@@ -23,7 +23,7 @@ Build Safqah screens and components in Figma that are made only of Syntropy: rea
    Why: a raw 16 is not `space/lg`; only bound values survive a token change.
 7. **One font: IBM Plex Sans Arabic for Arabic and English**, bound through Semantic `font/family`. Load every font before editing text, and set `fontName` on empty text nodes as well.
    Why: an unloaded font throws mid-script; empty nodes keep the old font and later block instancing.
-8. **Atoms first.** Build atoms, then molecules, then the organism, each as its own component. Never ship one big inline composition. Chips are always `Tag`, `Badge Dot`, `Badge Count`, `StatusPill` or `dealTags`; never a custom chip.
+8. **Atoms first.** Build atoms, then molecules, then the organism, each as its own component. Never ship one big inline composition. Chips are always `Tag`, `Badge Dot`, `Badge Count` or `dealTags` (`StatusPill` only where already nested); never a custom chip.
    Why: atoms are what make a component reusable, auditable and mappable to code.
 9. **Icons come only from Syntropy Icons** (`Icon / kebab-case-name`, file `DDI9ObV7rOP82XQ3OJzogv`). Never paste Streamline or other SVGs, never `createNodeFromSvg` an icon. For RTL use the mirrored glyph (`Icon / arrow-right` for back in RTL) instead of flipping, and re-tint swapped icons with `icon/*`.
    Why: pasted SVGs are unbound and unpublished; flipped vectors render wrong in code.
@@ -81,7 +81,8 @@ Build Safqah screens and components in Figma that are made only of Syntropy: rea
 | Category or filter label ("عقاري", "Real Estate") | `Tag` (Tone, Size, Style) |
 | Count on an icon or tab | `Badge Count` |
 | Presence dot | `Badge Dot` |
-| Status of a deal, payout, request | `StatusPill` (Tone, Variant subtle or solid) |
+| Deal or issuance lifecycle status | `IssuanceStatusBadge (Investor)` (or `(Developer)`, `(Internal)`) |
+| State of a document, request or account; category | `Tag` (`Tone`, `Style=subtle` for states) |
 | Deal tier or deal marker on a deal card | `dealTags` (Type) |
 
 ### Which Direction value
@@ -101,7 +102,7 @@ Build Safqah screens and components in Figma that are made only of Syntropy: rea
 - [ ] The audit script reports 0 raw, 0 primitive, 0 legacy/remote paints; I quoted the counts.
 - [ ] Radii, padding and gaps are bound to `radius/*` and `space/*`; text uses Syntropy text styles; font is IBM Plex Sans Arabic.
 - [ ] Icons are Syntropy Icons; RTL uses mirrored glyphs; swapped icons are re-tinted with `icon/*`.
-- [ ] Chips are `Tag`, `Badge Dot`, `Badge Count`, `StatusPill` or `dealTags`.
+- [ ] Chips are `Tag`, `Badge Dot`, `Badge Count` or `dealTags` (`StatusPill` only where already nested).
 - [ ] Copy is minimal, Arabic first, Western digits, currency after the amount (`1,250.00 ر.س`), no em dash.
 - [ ] Captions start "This is the screen when the user ..."; no screen numbers.
 - [ ] I compared a screenshot with the reference and reported node ids plus any gaps.

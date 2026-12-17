@@ -28,7 +28,7 @@ Use when:
 - Type=pros on light surfaces
 
 Don't use when:
-- For deal status in lists use StatusPill
+- For deal status in lists use IssuanceStatusBadge (Investor)
 - For neutral labels use Tag
 
 Accessibility: Overlay variants need a dark image behind white text for contrast.

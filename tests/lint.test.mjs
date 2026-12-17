@@ -1,15 +1,16 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { lintSource, RULES, inferKind } from '../lint/index.mjs';
+import { getData } from '../lint/data.mjs';
 
 const only = (findings, rule) => findings.filter((f) => f.rule === rule);
 const lint = (src, filename, kind) => lintSource(src, { filename, kind });
 
 describe('interface', () => {
-  test('RULES lists all 13 rules with id, severity, description, appliesTo', () => {
+  test('RULES lists all 14 rules with id, severity, description, appliesTo', () => {
     const ids = RULES.map((r) => r.id).sort();
     assert.deepEqual(ids, [
-      'contrast', 'currency-position', 'eastern-arabic-numerals', 'fake-urgency', 'no-em-dash',
+      'contrast', 'currency-position', 'eastern-arabic-numerals', 'fake-urgency', 'flat-spacing', 'no-em-dash',
       'no-raw-color', 'no-raw-radius', 'no-raw-spacing', 'off-palette-color', 'percent-label-nisba',
       'physical-direction', 'unknown-component', 'unknown-variant',
     ]);
@@ -280,7 +281,45 @@ describe('percent-label-nisba', () => {
   });
 });
 
+describe('flat-spacing', () => {
+  const css = (gaps) => gaps.map((g, i) => `.r${i} { gap: var(--space-${g}); }`).join('\n');
+  const flat = ['sm', 'sm', 'sm', 'sm', 'sm', 'sm', 'sm', 'lg'];
+
+  test('one step for almost every gap is reported once, as a warning', () => {
+    const f = only(lint(css(flat), 'inbox.css'), 'flat-spacing');
+    assert.equal(f.length, 1);
+    assert.equal(f[0].severity, 'warning');
+    assert.match(f[0].message, /7 of 8 gaps use space\/sm/);
+  });
+
+  test('a file with rhythm, or with few gaps, passes', () => {
+    assert.equal(only(lint(css(['xs', 'sm', 'sm', 'sm', 'sm', 'xs', 'xl', 'xl']), 'a.css'), 'flat-spacing').length, 0);
+    assert.equal(only(lint(css(flat.slice(0, 7)), 'a.css'), 'flat-spacing').length, 0);
+  });
+
+  test('Tailwind and Dart gaps count; padding and horizontal gaps do not', () => {
+    const tw = (c) => `<div className="${c}" />\n`.repeat(8);
+    assert.equal(only(lint(tw('gap-sm'), 'a.tsx'), 'flat-spacing').length, 1);
+    assert.equal(only(lint(tw('space-y-2'), 'a.tsx'), 'flat-spacing').length, 1);
+    assert.equal(only(lint(tw('p-sm gap-x-sm'), 'a.tsx'), 'flat-spacing').length, 0);
+    const dart = 'SizedBox(height: SyntropySpace.spaceSm),\n'.repeat(8);
+    assert.equal(only(lint(dart, 'a.dart'), 'flat-spacing').length, 1);
+  });
+});
+
 describe('unknown-component', () => {
+  test('a typo still wins over a component whose last word is short ("GoalCard" renamed "Goal / Card")', () => {
+    const { components } = getData();
+    const before = components.get('goalcard');
+    components.set('goalcard', { ...components.get('carddeal'), name: 'Goal / Card' });
+    try {
+      assert.equal(only(lint('SafqahCardDael(title: "x")', 'a.dart'), 'unknown-component')[0].fix, 'CardDeal');
+    } finally {
+      if (before) components.set('goalcard', before);
+      else components.delete('goalcard');
+    }
+  });
+
   test('JSX, Dart and spec references not in the manifest', () => {
     const j = only(lint('<Syntropy.Buton label="x" />', 'a.tsx'), 'unknown-component');
     assert.equal(j.length, 1);

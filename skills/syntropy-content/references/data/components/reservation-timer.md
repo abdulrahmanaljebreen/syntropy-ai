@@ -115,7 +115,7 @@ Use when:
 
 Don't use when:
 - For the large multi-unit countdown use Countdown
-- For status labels with no time use StatusPill
+- For status labels with no time use Tag
 
 Accessibility: Keep the readable label and icon; announce remaining time on change at minute granularity.
 

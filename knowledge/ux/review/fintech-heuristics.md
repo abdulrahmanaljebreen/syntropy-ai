@@ -42,7 +42,7 @@ Every transaction has a visible status from a fixed set, with timestamps and the
 | Failed | فشل | reason in plain words, what to do, whether money was taken |
 | Reversed / refunded | مسترد | amount, date, destination |
 
-- Check: `StatusPill` with text and icon (`../accessibility/color-not-alone.md`), date and time «15/10/2026، 2:30 م» in Riyadh time.
+- Check: `Tag` whose label names the state (`../accessibility/color-not-alone.md`), date and time «15/10/2026، 2:30 م» in Riyadh time.
 - Check: payouts show the expected window (maturity plus the payout window) before the date, not only after.
 - Check: push and in-app history agree.
 - Don't: «جارٍ المعالجة» with no time estimate for days.
@@ -108,4 +108,4 @@ For each screen, mark F1 to F12 as Pass, Finding (with severity) or N/A with a r
 - https://www.nngroup.com/articles/ten-usability-heuristics/
 - https://www.w3.org/WAI/WCAG22/quickref/#error-prevention-legal-financial-data
 - https://www.deceptive.design/types
-- knowledge/components/index.json (`ComplianceBadge`, `ShariaDisclosure`, `Guarantees`, `StatusPill`, `KeyValue`, `Checkout`, `BalanceToggle`)
+- knowledge/components/index.json (`ComplianceBadge`, `ShariaDisclosure`, `Guarantees`, `Tag`, `KeyValue`, `Checkout`, `BalanceToggle`)

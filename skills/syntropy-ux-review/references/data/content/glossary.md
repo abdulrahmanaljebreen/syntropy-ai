@@ -182,7 +182,7 @@ Canonical terms for Safqah products, Saudi regulation and Islamic finance (Arabi
 | «الربح المتوقع» / "Expected profit" | «الفائدة المتوقعة» / "Expected interest" |
 | «صكوك مرابحة» / "Murabaha sukuk" | «سندات» / "bonds" |
 | "Verify with Nafath" | "Verify with Nafith" |
-| `StatusPill` «متأخرة» `Tone=warning` | «متأخرة» in error red |
+| `IssuanceStatusBadge (Investor)` `Status=Late` «متأخرة» | «متأخرة» in error red |
 | "Repaid" shown for a reimbursed issuance | "Reimbursed" shown to investors |
 
 ## Sources

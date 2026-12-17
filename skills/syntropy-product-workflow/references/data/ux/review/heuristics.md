@@ -12,7 +12,7 @@ The app always tells investors what is happening, within a reasonable time. In S
 
 | | Example |
 | --- | --- |
-| 1 | Violation: after «تأكيد الدفع» the button just disables for 8 seconds. Fix: `Button State=loading`, then a status screen: `StatusPill Tone=info` «قيد المعالجة» with «عادةً خلال 5 دقائق», then «تم الاستثمار بنجاح». |
+| 1 | Violation: after «تأكيد الدفع» the button just disables for 8 seconds. Fix: `Button State=loading`, then a status screen: `Tag Tone=info` «قيد المعالجة» with «عادةً خلال 5 دقائق», then «تم الاستثمار بنجاح». |
 | 2 | Violation: KYC submitted, home screen looks unchanged for 2 days. Fix: `Banner Tone=info` on home «بياناتك قيد المراجعة · نُبلغك خلال يوم عمل» and `KYCChecklist` showing the step as in review. |
 
 ## H2 Match between system and the real world
@@ -70,6 +70,7 @@ Each screen shows what the decision needs and nothing else: label, control, at m
 | --- | --- |
 | 1 | Violation: deal page stacks 3 `Banner`s, 2 `Alert`s and a promo `Toast`. Fix: one `Banner` for the most important state; the rest move to the relevant `Section`. |
 | 2 | Violation: `CardDeal` shows 9 metrics. Fix: 3 decision metrics (نسبة العائد المتوقع، المدة، نسبة التمويل) on the card; the rest on the deal page. |
+| 3 | Violation: heading to first card and card to card are both 8, groups 16; on the scale but flat, so groups do not read as groups. Fix: heading to content < item to item < group to group, groups at least 1.5 times the item gap. |
 
 ## H9 Help users recognise, diagnose and recover from errors
 Plain-language errors that say what happened and what to do next, without codes or blame, and keep the user's work.

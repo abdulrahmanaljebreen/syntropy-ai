@@ -27,7 +27,7 @@ Where risk appears on Safqah screens, how prominent it is, the standard lines to
 6. Keep each line short (one sentence). Progressive disclosure is fine; omission is not. Why: AGENTS.md minimal copy rule and Syntropy's restraint, without losing the warning.
 
 ### Tone and colour for states
-7. Warnings use the warning tone: `Alert` or `Banner` Tone=warning, `StatusPill` Tone=warning, tokens `bg/warning-subtle`, `text/warning`, `icon/warning`. Why: Safqah colour rule, warnings are yellow.
+7. Warnings use the warning tone: `Alert` or `Banner` Tone=warning, `Tag` Tone=warning, tokens `bg/warning-subtle`, `text/warning`, `icon/warning`. Why: Safqah colour rule, warnings are yellow.
 8. Red (Tone=error, `bg/error-subtle`, `text/error`) is reserved for the critical: Defaulted, Written Off, a failed payment the user must act on. Late, Partially Repaid, Repayment Due use warning. Why: Safqah colour rule; overusing red numbs users to the real emergency.
 9. Never use colour alone; pair it with the status word and an icon. Why: accessibility, WCAG 1.4.1.
 10. Use `IssuanceStatusBadge (Investor)` status values verbatim (Late, Defaulted, Partially Repaid, Written Off, Funding Failed, Cancelled). Do not soften names («متأخرة قليلاً», "slight delay") or invent positive ones. Why: clear, fair and not misleading.
@@ -59,8 +59,8 @@ English lines 1 and 4 follow the verified wording in ROSCO Annex 1(A) and CMI An
 | Do | Don't |
 | --- | --- |
 | R1 directly above `Button` «تأكيد الاستثمار 100,000.00 ر.س», same size as body | Risk in 10 px grey under the fold |
-| `StatusPill` Tone=warning «متأخرة 12 يوماً» | `StatusPill` Tone=error for a 12-day delay |
-| `StatusPill` Tone=error «متعثرة» + «المستلم 40,000.00 ر.س من 100,000.00 ر.س» + recovery step | «قيد المعالجة» for a defaulted deal |
+| `Tag` Tone=warning «متأخرة 12 يوماً» | `Tag` Tone=error for a 12-day delay |
+| `IssuanceStatusBadge (Investor)` `Status=Defaulted` «متعثرة» + «المستلم 40,000.00 ر.س من 100,000.00 ر.س» + recovery step | «قيد المعالجة» for a defaulted deal |
 | "Defaulted · Received 40,000.00 of 100,000.00 SAR · Claim filed 3 Oct 2026" | "Don't worry, your capital is protected" |
 | «سجل المنصة: نسبة التعثر لأكثر من 90 يوماً 2.1% حتى 30 سبتمبر 2026» | Track record that excludes defaulted deals |
 
@@ -72,4 +72,4 @@ English lines 1 and 4 follow the verified wording in ROSCO Annex 1(A) and CMI An
 - SAMA Rulebook, Financial Consumer Protection Principles and Rules, Principle 2, Rule 3: https://rulebook.sama.gov.sa/en/entiresection/1375
 - Deceptive Patterns, "Visual interference": https://deceptive.design/types
 - Safqah colour rule: warnings use the warning yellow tone; red only for defaulted or critical.
-- Syntropy: `knowledge/components/index.json` (`IssuanceStatusBadge (Investor)`, `StatusPill`, `Alert`, `Banner`, `Accordion`, `List`, `Button`); tokens `bg/warning-subtle`, `text/warning`, `icon/warning`, `bg/error-subtle`, `text/error` in `knowledge/tokens/resolved.json`.
+- Syntropy: `knowledge/components/index.json` (`IssuanceStatusBadge (Investor)`, `Tag`, `Alert`, `Banner`, `Accordion`, `List`, `Button`); tokens `bg/warning-subtle`, `text/warning`, `icon/warning`, `bg/error-subtle`, `text/error` in `knowledge/tokens/resolved.json`.

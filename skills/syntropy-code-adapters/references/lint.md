@@ -30,6 +30,7 @@ In CI: `node path/to/syntropy-ai/lint/cli.mjs $(git diff --name-only origin/dev.
 | `no-raw-color` | error | hex, `rgb()`, `hsl()`, Dart `Color(0xFF...)`, `Color.fromARGB` whose value is a token value | the matching token, picked by context (`color` to `text/*`, `background` to `bg/*`, `border` to `border/*`) |
 | `off-palette-color` | error | a color that exists nowhere in Syntropy (for example `#02AD4C`) | the nearest semantic token for the role |
 | `no-raw-spacing` | warning, error off-scale | px padding, margin, gap, inset; Tailwind `p-[13px]`; Dart `EdgeInsets.*`, `SizedBox(height:)` | `space/*` by value; off-scale values name the two nearest steps |
+| `flat-spacing` | warning | one gap value covering 80% or more of the 8+ gaps in a file (CSS `gap`, Tailwind `gap-*` and `space-y-*`, Flutter `SizedBox` and `spacing:`) | heading gap < item gap < group gap; steps in syntropy-foundations, "Spacing rhythm" |
 | `no-raw-radius` | warning | px `border-radius`, Tailwind `rounded-[12px]`, Dart `BorderRadius.circular` | `radius/*` by value (20 is `radius/default`) |
 | `physical-direction` | error | `margin-left`, `text-align: left`, Tailwind `ml-`, `pl-`, `text-left`, Dart `EdgeInsets.only(left:)`, `Alignment.centerLeft`, `Positioned(left:)` | the logical twin: `margin-inline-start`, `ms-`, `ps-`, `text-start`, `EdgeInsetsDirectional`, `AlignmentDirectional`, `PositionedDirectional` |
 | `no-em-dash` | error | the em dash character anywhere, comments included | comma, colon or full stop |
@@ -63,5 +64,5 @@ Brand green as built (white on `bg/brand/primary`, brand green on light surfaces
 In Markdown table rows use an inline comment with a colon so the comment's closing `-->` is not read as a rule name: `<!-- syntropy-lint-disable-line: intentional example -->`.
 
 ## Sources
-- syntropy-ai `lint/README.md`, `lint/rules.mjs` (13 rules)
+- syntropy-ai `lint/README.md`, `lint/rules.mjs` (14 rules)
 - Syntropy Widgetbook plan, section 10 (lint messages name the fix)

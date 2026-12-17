@@ -77,7 +77,7 @@ The rules every Syntropy answer obeys, whatever the mode or medium. Open this wh
 ### 11. One primary action; tone discipline
 - **Rule:** one `Button` `Variant=primary` per screen or sheet; others are secondary, tertiary or links. Warnings use the warning tone (`Tone=warning`); red (`Tone=error`) only for critical, destructive or defaulted.
 - **Why:** one clear next step; red keeps its meaning.
-- **Looks like:** late payment `StatusPill` `Tone=warning`; defaulted `Tone=error`.
+- **Looks like:** late payment in the warning tone, defaulted in the error tone (`IssuanceStatusBadge (Investor)` `Status=Late` / `Defaulted`).
 - **Not:** two green buttons side by side; a red banner for "complete your profile".
 - **Detail:** syntropy-patterns, syntropy-components.
 

@@ -145,7 +145,7 @@ Format: need → use (key variant) · not. Exact names; full reasoning in `refer
 |---|---|---|
 | Category (sector, document type) | `Tag` (np); several `Tag Group` | `StatusPill` |
 | Filter chip the user can remove | `Tag Removable` (np) in `Tag Group` `Layout=wrap` | `Tag` |
-| Attribute or state outside the deal lifecycle (Verified, Pending review) | `StatusPill` | `Tag` |
+| Attribute or state outside the deal lifecycle (Verified, Pending review) | `Tag` (np) `Style=subtle`, `Tone` by meaning | `StatusPill` (nested parts only) |
 | Deal lifecycle status (Raising, Funded, Late, Defaulted) | `IssuanceStatusBadge (Investor)`; developer portal `(Developer)`; admin `(Internal)` | `StatusPill`, `Tag` |
 | Tier or ribbon on a deal image | `dealTags` | `Tag` |
 | Unread dot / count | `Badge Dot` / `Badge Count` (np) | `StatusPill` |
@@ -199,7 +199,7 @@ Format: need → use (key variant) · not. Exact names; full reasoning in `refer
 ### Anti-patterns to refuse or correct
 | Request or habit | Say and do instead |
 |---|---|
-| "Add a `Chip` / `Toggle` / `PrimaryButton` / `FancyCard`" | Not in Syntropy. Map it: chip → `Tag`, `Tag Removable`, `RegionChip` or `StatusPill`; toggle → `Switch`; primary button → `Button` `Variant=primary`; deal card → `CardDeal`. Unknown need → gap check |
+| "Add a `Chip` / `Toggle` / `PrimaryButton` / `FancyCard`" | Not in Syntropy. Map it: chip → `Tag`, `Tag Removable` or `RegionChip`; toggle → `Switch`; primary button → `Button` `Variant=primary`; deal card → `CardDeal`. Unknown need → gap check |
 | `Button(variant: 'brand')`, `Variant=green`, `Size=large` | Values are `primary`, `secondary`, `tertiary`, `destructive`, `error`, `text` and `lg`, `md`, `sm`. Primary already is brand green (`bg/brand/primary`) |
 | `Button(direction: TextDirection.rtl)` | No direction parameter in code; the locale drives layout. Direction exists only as a Figma variant |
 | Red `Tag` saying «متأخرة» on a deal | `IssuanceStatusBadge (Investor)` `Status=Late`: lifecycle copy and colour are locked |
@@ -233,7 +233,7 @@ Code (canonical names: layout, state, showStatus, showRoi; class names as in the
 - [ ] For Figma output in another file, unpublished components have their published route or copy link from `unpublished.md`; no `wip` or hidden component is offered for new work.
 - [ ] Exactly one `Button` `Variant=primary` per screen or sheet; destructive actions sit behind `Dialog` `Tone=destructive`.
 - [ ] Mobile overlays are `BottomSheet`, web overlays `Modal`, one-line confirms `Dialog`.
-- [ ] Lifecycle status uses `IssuanceStatusBadge (Investor)`, attributes `StatusPill`, categories `Tag`.
+- [ ] Lifecycle status uses `IssuanceStatusBadge (Investor)`, every other state, attribute and category `Tag`; `StatusPill` only where a component already nests it.
 - [ ] Every money amount uses `MoneyAmount` or the amount atoms, Western digits, currency after the amount in copy (`1,250.00 ر.س`).
 - [ ] Empty, loading, error, success and disabled states are named with their components (`EmptyState`, Skeleton atoms, `Alert`, `Toast`, `State=disabled`).
 - [ ] Compliance notes on Safqah components are respected (projections «متوقع», net beside gross, real timers, real funded percentages).

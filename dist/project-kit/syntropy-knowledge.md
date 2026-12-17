@@ -264,7 +264,7 @@ Fast answers: what a person asks for, and the exact Syntropy token. Open this fi
 | Success banner background | `bg/success-subtle` |
 | Info banner background | `bg/info-subtle` |
 | Progress / milestone background | `bg/progress-subtle` |
-| Solid status badge | `StatusPill` `Variant=solid` (`bg/error`, `bg/info`...), prefer `Variant=subtle` |
+| Solid status label | `Tag` `Style=filled` (`bg/error`, `bg/info`...), prefer `Style=subtle` |
 | Destructive button | `Button` `Variant=destructive` (uses error family) |
 
 ## Type
@@ -289,7 +289,8 @@ Fast answers: what a person asks for, and the exact Syntropy token. Open this fi
 | List item padding | `space/md` |
 | Component padding / screen side margin | `space/lg` |
 | Card padding | `space/xl` |
-| Gap between sections | `space/2xl` |
+| Heading to its content | `space/sm` (8), less than the gap between its items |
+| Gap between groups or sections | `space/2xl` |
 | Card radius (featured) | `radius/default` |
 | Button / standard card radius | `radius/lg` |
 | Input radius | `radius/md` |
@@ -398,7 +399,7 @@ When to use which:
 - Caution: a muted, earthy tone for notable states that are not warnings (for example a schedule highlight or a deal in recovery). In Figma its descriptions are copied from Success; confirm a new caution meaning with the DS team before using it.
 
 Pairing rules:
-- Subtle background + same-family text + same-family icon. This is the Alert, Banner and StatusPill `Variant=subtle` recipe.
+- Subtle background + same-family text + same-family icon. This is the Alert, Banner and nested StatusPill `Variant=subtle` recipe; `Tag` `Style=subtle` is the same without the icon.
 - Filled background takes `text/on-brand` only where the pair passes: `bg/error` (5.23 Light, 3.12 Dark: large text only), `bg/info`, `bg/caution`, `bg/progress` (large only). Never white on `bg/success` (2.22 / 1.94) or `bg/warning` (2.20 / 1.93). Prefer `Variant=subtle`.
 - `text/progress` and `text/caution` on their own subtle background are large-text only in Light. Use `text/default` for body copy on those surfaces and keep the tone in the icon and title.
 - `icon/warning` on `bg/warning-subtle` is exactly 3.0 in Light; acceptable for an icon beside a label, not as the only signal.
@@ -629,8 +630,8 @@ The `space/*` scale, how to pad components and separate sections, screen margins
    Why: off-scale values cannot be mapped to tokens in Flutter and drift across screens.
 2. The base unit is 4. Everything is a multiple of 4 (with `space/2xs` = 2 as the only hairline exception).
    Why: predictable rhythm on all densities.
-3. Related items sit closer than unrelated ones: label to input `space/xs`, field to field `space/lg`, section to section `space/2xl`.
-   Why: spacing communicates grouping before the user reads.
+3. Space by relationship, not by habit: every step out is clearly bigger than the one inside it (see "Spacing rhythm"). Being on the scale is not enough.
+   Why: spacing communicates grouping before the user reads; one gap used everywhere reads as one flat block.
 4. Mobile screens keep 16 on each side (`space/lg`) and never let content touch the screen edge.
    Why: edge content collides with gesture zones and looks broken.
 5. Use logical (start/end) padding, never left/right. Values never flip in RTL; only the side they apply to does.
@@ -649,13 +650,52 @@ The `space/*` scale, how to pad components and separate sections, screen margins
 | `space/2xs` | 2 | Hairline: between visually tight elements, inside dense controls |
 | `space/xs` | 4 | Icon to its label, status dot to text, label to its input |
 | `space/sm` | 8 | Chip padding, dense list row gap, between tap targets, button to adjacent item |
-| `space/md` | 12 | List item vertical padding, related items, most internal padding. The default when unsure |
+| `space/md` | 12 | List item vertical padding, item to item. Unsure? Use the rhythm table, not this step by default |
 | `space/lg` | 16 | Standard component padding, mobile screen side margin, field to field |
 | `space/xl` | 20 | Card padding, distinct content blocks |
 | `space/2xl` | 24 | Gap between sections on a screen, top padding of a screen body |
 | `space/3xl` | 32 | Major section breaks, padding around heroes |
 | `space/4xl` | 48 | Page-level vertical padding, unrelated sections, onboarding |
 | `space/5xl` | 64 | Hero margins, marketing layouts |
+
+## Spacing rhythm (which step goes where)
+Pick a density row, then use its steps across the whole region. Steps grow by about 1.5 to 2 times, the closest the 4px scale gets to LiftKit's golden ratio (x1.618).
+
+| Density | Inside an item (icon to label, value to caption) | Heading to its content | Item to item | Group to group | Major section break |
+|---|---|---|---|---|---|
+| High (tables, inboxes, feeds, side panels) | `space/2xs` or `space/xs` | `space/xs` | `space/sm` | `space/xl` | `space/3xl` |
+| Medium (default) | `space/xs` | `space/sm` | `space/md` | `space/2xl` | `space/3xl` |
+| Low (onboarding, KYC, payment) | `space/sm` | `space/md` | `space/xl` | `space/3xl` | `space/4xl` |
+
+Rhythm rules:
+1. **Order:** inside an item < heading to its content < item to item < group to group. Never equal, never reversed.
+   Why: a heading as far from its own cards as the cards are from each other belongs to nothing.
+2. **Groups are at least 1.5 times the item gap, normally 2.** A group gap one step above the item gap (8 then 12, 12 then 16) reads as uneven, not as a group.
+   Why: the eye needs a clear jump to see a boundary.
+3. **Padding follows the text size** and is never smaller than the largest gap inside the same box:
+
+   | Largest text in the box | Vertical padding | Horizontal padding |
+   |---|---|---|
+   | 9 to 13 (chip, caption, dense row) | `space/xs` to `space/sm` | `space/sm` to `space/md` |
+   | 14 to 16 (list row, form, default card) | `space/md` to `space/lg` | `space/lg` |
+   | 18 to 22 (title block, summary card) | `space/lg` to `space/xl` | `space/xl` |
+   | 24 and up (hero amount, page header) | `space/2xl` to `space/3xl` | `space/2xl` |
+
+   Why: the same padding looks cramped around a title and loose around a caption.
+4. **Components keep their built-in padding.** These rules set the space between components and inside your own layouts; never override a Syntropy component to fit them.
+5. **Forms** keep their own ladder: label to input `space/xs`, field to field `space/lg`, group to group `space/2xl`.
+
+**Squint test:** blur the screen. If you can still count the groups, the rhythm works. If one value covers most of the gaps, it is flat: move headings one step closer and groups two steps apart.
+
+Example, a back-office inbox with grouped cards (High density):
+
+| Relationship | Flat (wrong) | With rhythm |
+|---|---|---|
+| Title to meta line inside a card | `space/sm` | `space/xs` |
+| Group heading to first card | `space/sm` | `space/xs` |
+| Card to card | `space/sm` | `space/sm` |
+| Group to group | `space/lg` | `space/xl` |
+| Toolbar to the list | `space/sm` | `space/xl` |
 
 Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96 have no semantic token and are reserved for desktop or large marketing surfaces.
 
@@ -667,7 +707,7 @@ Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96
 | Form | label to input `space/xs`, input to helper `space/xs`, field to field `space/lg` |
 | Button row | `space/sm` between buttons, `space/lg` above the row |
 | Screen | `space/lg` side margins, `space/2xl` top padding, `space/2xl` between sections |
-| Section header to its content | `space/md` |
+| Section header to its content | `space/sm` (always less than the gap between the items under it) |
 | Chip / tag | `space/sm` horizontal, `space/xs` vertical |
 | Bottom sheet | `space/lg` sides, `space/2xl` top below the handle, CTA above the home indicator inset |
 | Hero amount block | `space/3xl` around it |
@@ -884,13 +924,14 @@ The full trees behind the tables in SKILL.md, one per need family, with the reas
    | Deal or issuance lifecycle, investor view | `IssuanceStatusBadge (Investor)` | `Status=Reserved`, `Funded`, `Active`, `Late`, `Defaulted`, `Repayment Due`, `Fully Funded`... |
    | Lifecycle, developer portal | `IssuanceStatusBadge (Developer)` | `Status=BookBuilding`, `PendingDrawdown`, `Reimbursed`... |
    | Lifecycle, admin only | `IssuanceStatusBadge (Internal)` | `Status=OnHold`, `Dispute`, `Rejected`... |
-   | Attribute or state outside the lifecycle (Verified, KYC complete, Pending review, Expired) | `StatusPill` | `Tone`, `Variant=subtle` / `solid`, `HasIcon` |
+   | Attribute or state outside the lifecycle (Verified, KYC complete, Pending review, Expired) | `Tag` (np) | `Tone` by meaning, `Style=subtle` |
    | Category or metadata (sector عقاري, document type) | `Tag` (np) | `Tone`, `Style=filled` (max one) / `subtle` |
    | Applied filter the user can remove | `Tag Removable` (np) | always subtle |
    | Tier or ribbon on a deal image (مضمونة برهن, فرصة حصرية للمؤهلين, مغلقة بنجاح) | `dealTags` | `Type=Premium`, `RIO/White`, `RIO/Black`, `Closed`, `ClosedWhite`, `Basic`, `pros` |
    | Unread or presence, no number | `Badge Dot` | |
    | How many need attention | `Badge Count` (np) | |
    | Percentage change | `TrendBadge` | `Tone=positive` / `negative` |
+   - `StatusPill` is not a choice here: it appears only where a component already nests it (`Stat` delta, `CardDeal` status, `KYCTaskRow`, `NewsCard / Meta`).
    - Why: lifecycle copy and colour are locked by the Issuance Status Copy spec; a generic pill drifts from what support and notifications say.
 2. **Numbers**:
    - One headline KPI per tile (total invested, expected return) → `Stat` (`Size=lg` for a hero metric, `HasDelta=true` adds a `StatusPill` delta).
@@ -982,13 +1023,13 @@ Pairs and groups that agents mix up, each with the one question that decides bet
 ## Labels and chips
 | Group | Deciding question | Answer |
 |---|---|---|
-| `Tag` vs `StatusPill` | Is it a category (what kind of thing) or a state or attribute (what condition it is in)? | Category (عقاري, document type, risk level) → `Tag`. State or attribute (Verified, Pending review, KYC complete, Expired) → `StatusPill` |
-| `StatusPill` vs `IssuanceStatusBadge (Investor)` | Is it a stage of the deal or issuance lifecycle? | Yes (Reserved, Funded, Active, Late, Defaulted, Matured) → `IssuanceStatusBadge (Investor)`, locked copy and colours. No → `StatusPill` |
+| `Tag` vs `StatusPill` | Are you placing a label yourself, or is it already inside a component? | Placing it yourself → `Tag`, for a category (عقاري, document type, risk level) and for a state or attribute (Verified, Pending review, KYC complete, Expired); states take `Style=subtle` and a `Tone` by meaning. Already nested (`Stat` delta, `CardDeal` status, `KYCTaskRow`, `NewsCard / Meta`) → leave the `StatusPill` as built, never swap it. Owner decision, December 2026; it overrides the Figma guide text on the StatusPill page |
+| `Tag` vs `IssuanceStatusBadge (Investor)` | Is it a stage of the deal or issuance lifecycle? | Yes (Reserved, Funded, Active, Late, Defaulted, Matured) → `IssuanceStatusBadge (Investor)`, locked copy and colours. No → `Tag` `Style=subtle` |
 | `IssuanceStatusBadge (Investor)` vs `(Developer)` vs `(Internal)` | Who is looking? | Investor app → `(Investor)`; developer portal → `(Developer)`; admin or Monitoring dashboards → `(Internal)`. Never show `Reimbursed` or `PendingDrawdown` to investors |
 | `Tag` vs `Tag Removable` | Can the user remove it? | Yes (applied filter) → `Tag Removable`; no → `Tag` |
 | `Tag Removable` vs `RegionChip` | Is the user removing an applied value or picking an option? | Removing → `Tag Removable`. Picking a Saudi region → `RegionChip` inside `ProvinceSelector` |
 | `Tag` vs `dealTags` | Is it a tier or ribbon on the deal image (مضمونة برهن, فرصة حصرية للمؤهلين, مغلقة بنجاح)? | Yes → `dealTags` (the TierBadge page); no → `Tag` |
-| `Badge Dot` vs `Badge Count` vs `StatusPill` | Does the number matter? Are there words? | No number → `Badge Dot`; a number → `Badge Count`; words → `StatusPill` |
+| `Badge Dot` vs `Badge Count` vs `Tag` | Does the number matter? Are there words? | No number → `Badge Dot`; a number → `Badge Count`; words → `Tag` |
 | `TrendBadge` vs `StatusPill` delta in `Stat` | Is the change beside a tab or table cell, or inside a KPI tile? | Tab, table, KeyValue → `TrendBadge`; inside `Stat` → `HasDelta=true` (nests `StatusPill`) |
 | `Tag` vs `Segment` / `SegmentedControl_N` | Does tapping change a value on this view? | Yes → `SegmentedControl_2..5`. `Tag` is never interactive |
 
@@ -1337,7 +1378,7 @@ Page status: stable · guide `references/data/components/tag.md` · no reference
 
 | Component | Id | Level | Library | Variant properties | Other properties | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Tag` | 1306:63 | atom | **no** | `Tone`=neutral / info / success / warning / error / brand<br>`Size`=lg / md / sm<br>`Style`=filled / subtle<br>`Direction`=ltr / rtl | Label (text) | Small static pill that labels a category or short metadata with one of six semantic tones (sector, investor classification, document type, risk level). It is display-only and never interactive. |
+| `Tag` | 1306:63 | atom | **no** | `Tone`=neutral / info / success / warning / error / brand<br>`Size`=lg / md / sm<br>`Style`=filled / subtle<br>`Direction`=ltr / rtl | Label (text) | Small static label for a category (sector, document type, risk level) or for a state or attribute outside the deal lifecycle (Verified, KYC complete, Pending review), with one of six semantic tones. It is display-only and never interactive. |
 | `Tag Removable` | 1311:63 | molecule | **no** | `Tone`=neutral / info / success / warning / error / brand<br>`Size`=lg / md / sm<br>`Direction`=ltr / rtl | Label (text) | Tag with a built-in close X for dismissible filter chips and applied selections, for example an applied sector filter above the deals list. Always subtle style so the X stays visible. |
 | `Tag Group` | 1313:89 | molecule | yes | `Layout`=inline / wrap / overflow<br>`Direction`=ltr / rtl |  | Layout container that arranges two or more Tags inline, wrapped, or as the first three plus a +N overflow counter. Spacing between tags is fixed by the component. |
 
@@ -1378,7 +1419,7 @@ Page status: stable · guide `references/data/components/status-pill.md` · refe
 
 | Component | Id | Level | Library | Variant properties | Other properties | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `StatusPill` | 1654:178 | atom | yes | `Tone`=neutral / info / success / warning / error / brand<br>`Variant`=subtle / solid<br>`Size`=sm / md<br>`HasIcon`=true / false<br>`Direction`=LTR / RTL | icon (swap) | Read-only pill that labels an attribute or state outside the deal lifecycle (Verified, KYC complete, Pending review, Sharia-certified, Featured) with a semantic tone and optional leading icon. |
+| `StatusPill` | 1654:178 | atom | yes | `Tone`=neutral / info / success / warning / error / brand<br>`Variant`=subtle / solid<br>`Size`=sm / md<br>`HasIcon`=true / false<br>`Direction`=LTR / RTL | icon (swap) | Nested only: delta chip in Stat, status on CardDeal, KYCTaskRow and NewsCard / Meta. A label you place yourself is a `Tag`. |
 
 ### 04f Stat
 
@@ -2547,7 +2588,7 @@ Loading: per card `SkeletonBlock` `Radius=Large` (image), `SkeletonLine` `Size=L
 |---|---|---|---|
 | 1 | Hero | `Base card` (np) `Platform=Mobile` `State=Expanded` `Direction=RTL`, `Has Subtitle`, `Has Lable`, `Has meta`, `Has developer` | Collapses to `State=Collapsed` on scroll |
 | 2 | Badges | `dealTags` inside the hero (`Type=Type7` qualified only; at most one tier `Premium` / `Basic`) | Max two |
-| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` live state `Direction=RTL` | Never a `StatusPill` for lifecycle |
+| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` live state `Direction=RTL` | Never a `Tag` or `StatusPill` for lifecycle |
 | 4 | Headline numbers | 2 or 3 `Stat` `Size=md` `Layout=vertical` `HasDelta=false` | «نسبة العائد المتوقع» starts with نسبة |
 | 5 | Funding | `ProgressBar` `Size=md` `Tone=brand` `showLabel=true` «نسبة التمويل» `72%` `Direction=RTL` | Live value only |
 | 6 | Facts | `Section` `Size=Md` «تفاصيل الصفقة» + `KeyValue` rows with `Divider` `Tone=subtle`; one `Emphasis=strong` | |
@@ -2607,7 +2648,7 @@ Screen 1: `AppBar` (np) `Type=Onboarding` → title text style + one muted line 
 |---|---|---|
 | 1 | Toolbar | `Table / Toolbar` `Mode=Default` (search, filter, sort, applied `Tag Removable`); `Mode=Selection` after rows are selected (count plus bulk actions) |
 | 2 | Header row | `Table / HeaderCell` per column (`Sort=None` / `Asc` / `Desc`, first column `Has select-all=true`), `Density=Default` or `Compact` |
-| 3 | Body | `Table / Cell` one `Type` per column: `Text`, `Numeric` (end-aligned amounts), `Avatar`, `Tag`, `Status` (`IssuanceStatusBadge (Internal)` or `StatusPill`), `Trend`, `Progress`, `Select` |
+| 3 | Body | `Table / Cell` one `Type` per column: `Text`, `Numeric` (end-aligned amounts), `Avatar`, `Tag` (categories and states outside the lifecycle), `Status` (lifecycle, `IssuanceStatusBadge (Internal)`), `Trend`, `Progress`, `Select` |
 | 4 | Row actions | `Table / ActionCell` (cite 3320:262 or 3351:197) with overflow `Menu` |
 | 5 | Footer | `Pagination` `Type=table` (rows per page plus «1-10 من 200») |
 | 6 | Filters panel | `Drawer` `Side=` trailing edge, Content `Sheet Content / Form`, `SheetFooter` `Layout=Row` (Apply, Reset) |
@@ -2980,7 +3021,7 @@ Canonical terms for Safqah products, Saudi regulation and Islamic finance (Arabi
 | «الربح المتوقع» / "Expected profit" | «الفائدة المتوقعة» / "Expected interest" |
 | «صكوك مرابحة» / "Murabaha sukuk" | «سندات» / "bonds" |
 | "Verify with Nafath" | "Verify with Nafith" |
-| `StatusPill` «متأخرة» `Tone=warning` | «متأخرة» in error red |
+| `IssuanceStatusBadge (Investor)` `Status=Late` «متأخرة» | «متأخرة» in error red |
 | "Repaid" shown for a reimbursed issuance | "Reimbursed" shown to investors |
 
 
@@ -3136,7 +3177,7 @@ Each principle keeps its Notion ID. Format: **Why** (the v1 failure it answers),
 - **Why:** v1 product files used raw colours outside the tokens (cyan `#6ab0bb`, deep green `#123d26`) chosen by feel.
 - **Rule:** Every colour is intentional. Brand green (`bg/brand/primary`, `#4daa57`) for brand identity and primary CTAs. Status colours (success / warning / error / info) only for status. Neutrals for everything else. No ad-hoc accents.
 - **Warning vs error:** Warnings use the warning tone (`Tone=warning`, `bg/warning`, `text/warning`; yellow/orange). Red (`Tone=error`, `bg/error`) is reserved for critical or extreme states such as a defaulted deal or a blocking failure.
-- **Looks like:** A success state in `bg/success-subtle` + `text/success`. A primary `Button` in `bg/brand/primary`. A `CardDeal` in neutrals with a `StatusPill` carrying the intent.
+- **Looks like:** A success state in `bg/success-subtle` + `text/success`. A primary `Button` in `bg/brand/primary`. A `CardDeal` in neutrals with its status label carrying the intent.
 - **Doesn't look like:** A cyan accent because "it looks fresh". A brand-green border on something unrelated to the brand. A late payment shown in red.
 - Note: Notion named the v1 family `Color/Label/Green/Main`. Built semantic tokens are `bg/success`, `text/success`, `border/success` etc.
 
@@ -3229,8 +3270,8 @@ Stakeholders review the `Stakeholder Review` page: canonical flows (deal browse,
 |---|---|
 | Fill a card with `bg/surface`, pad with `space/lg` | Fill with `#ffffff`, pad 15px |
 | Add `Size=sm` to `Button` for a compact toolbar | Publish `ButtonSmall` as a new component |
-| `StatusPill` `Tone=warning` for "Late" (متأخرة) | Red `Tone=error` for "Late" |
-| `StatusPill` `Tone=error` for "Defaulted" (متعثرة) | Warning yellow for a defaulted deal |
+| `IssuanceStatusBadge (Investor)` `Status=Late` (متأخرة, warning) | Red `Tone=error` for "Late" |
+| `IssuanceStatusBadge (Investor)` `Status=Defaulted` (متعثرة, error) | Warning yellow for a defaulted deal |
 | Title in `heading / 20 / semibold`, body `body / 14 / regular` | Title as `body / 14 / bold` beside regular body |
 | `Skeleton` while deals load | A spinning brand logo animation |
 | Empty portfolio: one geometric illustration + one line of copy | Mascot plus three paragraphs of explanation |
@@ -3558,7 +3599,7 @@ Every transaction has a visible status from a fixed set, with timestamps and the
 | Failed | فشل | reason in plain words, what to do, whether money was taken |
 | Reversed / refunded | مسترد | amount, date, destination |
 
-- Check: `StatusPill` with text and icon (`../accessibility/color-not-alone.md`), date and time «15/10/2026، 2:30 م» in Riyadh time.
+- Check: `Tag` whose label names the state (`../accessibility/color-not-alone.md`), date and time «15/10/2026، 2:30 م» in Riyadh time.
 - Check: payouts show the expected window (maturity plus the payout window) before the date, not only after.
 - Check: push and in-app history agree.
 - Don't: «جارٍ المعالجة» with no time estimate for days.
@@ -3657,7 +3698,7 @@ Every Safqah screen is designed and built in all the states it can be in, not on
 | First use | feature never used, onboarding to a section | `EmptyState` with a teaching description, `CardInfo`, or `Carousel` intro (no auto-advance) | one clear first action; skippable; not repeated after dismissal |
 | Permission denied (OS) | notifications, camera for KYC, contacts | `BottomSheet` primer before the OS prompt; after denial, `Banner Tone=info` or `CardInfo` with «فتح الإعدادات» | explain the benefit; never block unrelated features |
 | Not eligible / restricted | KYC incomplete, investor type limits, AML restriction | `Alert Tone=info` or `Tone=warning`, `KYCStep` link | what is restricted, why in one line, how to resolve |
-| Closed / expired content | deal fully funded or closed, reservation expired | `StatusPill Tone=neutral` «مغلقة»; `EmptyState` with alternatives | no dead buttons; alternatives offered |
+| Closed / expired content | deal fully funded or closed, reservation expired | `Tag Tone=neutral` «مغلقة»; `EmptyState` with alternatives | no dead buttons; alternatives offered |
 | Maintenance / degraded service | backend partial outage | `Banner Tone=warning` | which feature, until when |
 
 Warnings use the warning tone; red (`Tone=error`) only for real failures or critical states.
@@ -4255,7 +4296,7 @@ Read top to bottom. RTL is the canonical layout: "start" means the right edge in
 | 1. Status bar | OS status bar (no Syntropy component) | sits on the screen background |
 | 2. Top bar | `AppBar` with the `Type` that fits: `main screens` (tabs with wallet), `Inner screens` (back + title), `Small Title` (collapsed sticky), `Deal page` / `Deal page-collapsing` (deal detail), `Close Icon-Black` (modal flows), `Onboarding`. `Direction=RTL` for Arabic. Portfolio home may use `Header` (06a) instead | `bg/base`; `hasDivider` only when content scrolls under it |
 | 3. Optional page message | At most one `Banner` (page level) or one `Alert` (inline) | gap `space/lg` below |
-| 4. Content | Regions stacked vertically, each led by a `Section` (`Size=Lg` for page sections, `Md` for sub-sections) | content area `bg/base` on the `bg/surface` canvas; cards inside it `bg/elevated`; side padding `space/lg`; gap between regions `space/2xl`; gap inside a region `space/md` |
+| 4. Content | Regions stacked vertically, each led by a `Section` (`Size=Lg` for page sections, `Md` for sub-sections) | content area `bg/base` on the `bg/surface` canvas; cards inside it `bg/elevated`; side padding `space/lg`; gap between regions `space/2xl`; `Section` header to its content `space/sm`; item to item inside a region `space/md` |
 | 5. Primary action | One `Button` `Variant=primary` `Size=lg`, full width, in a sticky footer for task screens | footer padding `space/lg` sides and top, plus the device safe-area inset at the bottom; surface `bg/base` with a `Scroll shadow` `Position=bottom` when content scrolls under it |
 | 6. Bottom navigation | `TabBar` (4 tabs) or `TabBar (3-tab)` on top-level screens only; never together with a sticky CTA | the bar already reserves the home-indicator inset |
 
@@ -4272,8 +4313,8 @@ Elevation ladder, back to front: `bg/surface` → `bg/base` → `bg/elevated`. E
 ### Rules
 1. One `Button` `Variant=primary` per screen. The escape action is `Variant=secondary` or `Variant=text`, same `Size`.
    Why: two primaries make the user read both labels; many pick neither.
-2. Side padding is `space/lg`; sections are `space/2xl` apart; never hand-pick pixel values.
-   Why: one rhythm across every screen; values live in `resolved.json`.
+2. Side padding is `space/lg`; sections are `space/2xl` apart; a header sits closer to its content than the items sit to each other; never hand-pick pixel values.
+   Why: one rhythm across every screen, and groups read as groups; values live in `resolved.json`.
 3. The sticky CTA sits above the safe-area inset and never covers the last content row: add bottom padding equal to the footer height to the scroll content.
    Why: the last fee or disclosure line must stay readable.
 4. Every screen ships five states: loading (`SkeletonLine`, `SkeletonBlock`, `SkeletonAvatar` matching the real layout), empty (`EmptyState`), error, success, disabled. Show skeletons only after 200ms.
@@ -4352,7 +4393,7 @@ Let an operator get from "thousands of records" to "the right few" quickly, unde
 | 9 | Selection mode | `Table / Toolbar` `Mode=Selection`: «تم تحديد 12» + bulk `Button`s (`Variant=secondary` `Size=sm`; destructive as `Variant=destructive`) + «إلغاء التحديد» | Replaces the default toolbar |
 | 10 | Detail | `Drawer` `Side=left` in RTL (end edge) `showHeader` `showFooter`, `KeyValue` rows, `DealTimeline` / `TimelineRow`, actions in the footer | Or a full page with `Breadcrumb` |
 
-Choose `Density=Compact` for dense operational queues; keep `Default` for review screens where reading matters. Two sets are named `Table / ActionCell` in the manifest (3320:262 and 3351:197): use 3320:262 and flag the duplicate.
+Choose `Density=Compact` for dense operational queues; keep `Default` for review screens where reading matters. Grouped cards, inboxes and feeds use the High density rhythm: heading to its cards `space/xs`, card to card `space/sm`, group to group `space/xl`. Two sets are named `Table / ActionCell` in the manifest (3320:262 and 3351:197): use 3320:262 and flag the duplicate.
 
 Numbers: Western digits everywhere, including `Pagination` (the pagination guide mentions Arabic-Indic numerals for RTL; Safqah's numbers rule overrides it). Amounts end-aligned with currency after the amount, two decimals.
 
@@ -4421,7 +4462,7 @@ Make one quantitative point obvious and honest: the shape matches the data, the 
 
 ## When to use
 - Portfolio allocation and returns over time (app), deal funding and repayment analytics (web), operational dashboards (back-office).
-- Not for: a single number (use `Stat`), a lookup fact (use `KeyValue`), a categorical status (use `StatusPill` / `IssuanceStatusBadge (Investor)`).
+- Not for: a single number (use `Stat`), a lookup fact (use `KeyValue`), a categorical status (use `Tag` / `IssuanceStatusBadge (Investor)`).
 
 ## Picking the chart
 
@@ -4644,7 +4685,7 @@ Give an investor every fact they need to decide on one deal, in the order they a
 |---|---|---|---|
 | 1 | Hero | `Base card` (page 07l HeaderCard) `Platform=Mobile` `State=Expanded` `Direction=RTL`, `Has Subtitle` (developer name), `Has Lable`, `Has meta`, `Has developer` all true. Photo carousel with page counter, back, share, favourite overlays | Full bleed, no side padding. Not published: in another Figma file, copy it from the Syntropy file |
 | 2 | Eligibility / tier badge | `dealTags` inside the hero: `Type=Type7` (qualified only: «فرصة حصرية للمؤهلين») and at most one tier (`Premium` / `Basic`). On light surfaces use `Type=pros` | Max two tags. Show the qualified tag only to qualified investors |
-| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` the live lifecycle state (`Fully Funded`, `Reserved`, `Active`, `Completed`) `Direction=RTL` | Locked copy and palette. Never a free `StatusPill` for lifecycle |
+| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` the live lifecycle state (`Fully Funded`, `Reserved`, `Active`, `Completed`) `Direction=RTL` | Locked copy and palette. Never a free `Tag` or `StatusPill` for lifecycle |
 | 4 | Headline numbers | Row of 2-3 `Stat` `Size=md` `Layout=vertical` `HasDelta=false`: «نسبة العائد المتوقع» `8.5%`, «مدة الاستثمار» `12 شهر`, «الحد الأدنى» `1,000 ر.س`. One `Stat` may be `Size=lg` if it is the focal metric | Padding `space/lg`, gap `space/md`. `HasDelta=false` always (no prior period) |
 | 5 | Funding progress | `ProgressBar` `Size=md` `Tone=brand` `showLabel` true, Label «نسبة التمويل», Value `72%` `Direction=RTL` | Fills from the right. Live value only |
 | 6 | Facts | `Section` `Size=Md` «تفاصيل الصفقة», then a column of `KeyValue` `Layout=horizontal` `Size=md` `Emphasis=default` separated by `Divider` `Tone=subtle`. One row `Emphasis=strong` (the profit rate). Info icon (`HasIcon=true`) only where a `Tooltip` explains the value; copy icon on the deal reference | Container `bg/elevated`, `border/subtle`, `radius/lg`, inner padding `space/lg` |
@@ -4711,7 +4752,7 @@ Web: same order, `Base card` `Platform=Web`; facts and calculator can sit in two
 - Compliance text at 9px at the very bottom after the footer.
 - A different desktop layout (breadcrumbs, ghost buttons) instead of `Base card` `Platform=Web`.
 - Showing the CTA as enabled for a deal the user cannot invest in.
-- Lifecycle shown with a `StatusPill` instead of `IssuanceStatusBadge (Investor)`.
+- Lifecycle shown with a `Tag` or `StatusPill` instead of `IssuanceStatusBadge (Investor)`.
 - `DealTimeline` with two active stages or amounts on every row.
 
 
@@ -5925,7 +5966,7 @@ Let investors find and change anything about their account in two taps, see what
 | # | Slot | Component + key props | Tokens and notes |
 |---|---|---|---|
 | 1 | Top bar | `AppBar` `Type="main screens"` or `Inner screens` `Direction=RTL`, title «الإعدادات» | |
-| 2 | Identity | `ListItem` `Has leading=true` (`Avatar` `Type=Initials` `Size=lg` `Shape=Circle`), title = full name, description = masked phone, `Has label=true` with `StatusPill` `Tone=success` «موثّق» (or `Tone=warning` «مطلوب إجراء»), `Has chevron=true` | Qualified investors: `dealTags` qualified badge or `StatusPill` `Tone=brand` «مستثمر مؤهل» |
+| 2 | Identity | `ListItem` `Has leading=true` (`Avatar` `Type=Initials` `Size=lg` `Shape=Circle`), title = full name, description = masked phone, `Has label=true` with `Tag` `Tone=success` «موثّق» (or `Tone=warning` «مطلوب إجراء»), `Has chevron=true` | Qualified investors: `dealTags` qualified badge or `Tag` `Tone=brand` «مستثمر مؤهل» |
 | 3 | Action needed (conditional) | `Banner` `Tone=warning` `Style=Outlined` `showButton=true` «انتهت صلاحية الهوية» / «تحديث» | One banner |
 | 4 | Relationship manager (qualified) | `CardInfo` `Type=Avatar` `Tone=Neutral` with the RM name and «تواصل» | Qualified only |
 | 5 | Group: account | `Section` `Size=Sm` «الحساب» + `ActionList` `Style=Grouped`: «البيانات الشخصية», «الملف الاستثماري», «الحسابات البنكية», «المستندات» (`ListItem` `Has leading` icon, `Has chevron`) | Gap `space/2xl` between groups |
@@ -6038,7 +6079,7 @@ Show what money is available and where it sits, let the investor move it to thei
 | 2 | Balance | `Stat` `Size=lg` `Layout=vertical` label «الرصيد المتاح» with the value from `MoneyAmount` `Size=lg` `Tone=default`; `BalanceToggle` `State=Show/Hide` beside it | Padding `space/lg`. Masked shows ••••• |
 | 3 | Breakdown | `KeyValue` `Layout=horizontal` `Size=md`: «محجوز لاستثمارات قيد التنفيذ», «قيد التحويل إلى البنك» | Only rows with a value |
 | 4 | Actions | `ButtonGroup` `Orientation=horizontal` `Spacing=default`: «سحب» (`Variant=secondary`) and «إيداع» (`Variant=primary`) | One primary |
-| 5 | Bank account | `Section` `Size=Md` «الحساب البنكي» + `ActionList` `Style=Grouped` with one `ListItem` (`Has leading` bank icon, title = bank name, description = masked IBAN `SA•• •••• 7519`, `Has label` with `StatusPill` `Tone=success` «موثّق», `Has chevron`) | |
+| 5 | Bank account | `Section` `Size=Md` «الحساب البنكي» + `ActionList` `Style=Grouped` with one `ListItem` (`Has leading` bank icon, title = bank name, description = masked IBAN `SA•• •••• 7519`, `Has label` with `Tag` `Tone=success` «موثّق», `Has chevron`) | |
 | 6 | Activity | `Section` `Size=Md` «العمليات» `Has action` «عرض الكل» + `List` `Style=Divided` of `ListItem` rows (title, date, `Has value` amount with sign: `+1,250.00 ر.س` / `-5,000.00 ر.س`) | Sign plus colour, never colour alone |
 
 ## Layout recipe: withdraw
@@ -6059,7 +6100,7 @@ Review: `BottomSheet` with `Sheet Content / Summary` (`KeyValue` «المبلغ�
 
 | Slot | Component + key props | Notes |
 |---|---|---|
-| Status on the account row | `ListItem` with `StatusPill` `Tone=warning` «مطلوب إجراء» | Warning, not error |
+| Status on the account row | `ListItem` with `Tag` `Tone=warning` «مطلوب إجراء» | Warning, not error |
 | Explanation | `Alert` `Tone=warning` `Style=Filled` «اسم صاحب الحساب لا يطابق اسمك في الهوية» + `showButton` «حل المشكلة» | One alert on the wallet screen |
 | Fix screen | `Section` `Size=Lg` «أرفق شهادة الآيبان» `Has description`; `Upload Button` with formats hint; `File Item with Progress` states; `Divider`; `Button` `Variant=text` «استخدام حساب آخر باسمك» | Two real options |
 | Waiting | `KYCTaskRow`-style status or `Alert` `Tone=info` «نراجع الشهادة خلال يومي عمل» | Resumable from the wallet |

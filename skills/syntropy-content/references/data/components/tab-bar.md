@@ -34,7 +34,7 @@ Use when:
 - Next to a Stat or KeyValue value to show change since last period
 
 Don't use when:
-- Status of a deal or issuance: use StatusPill or IssuanceStatusBadge (Investor)
+- Status of a deal or issuance: use IssuanceStatusBadge (Investor)
 - Category labels: use Tag
 
 Accessibility: Do not rely on colour: keep the sign and arrow, and expose text such as 'up 7.6%'; keep the numeric run bidi-isolated in RTL.

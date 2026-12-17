@@ -90,7 +90,7 @@ When to use which:
 - Caution: a muted, earthy tone for notable states that are not warnings (for example a schedule highlight or a deal in recovery). In Figma its descriptions are copied from Success; confirm a new caution meaning with the DS team before using it.
 
 Pairing rules:
-- Subtle background + same-family text + same-family icon. This is the Alert, Banner and StatusPill `Variant=subtle` recipe.
+- Subtle background + same-family text + same-family icon. This is the Alert, Banner and nested StatusPill `Variant=subtle` recipe; `Tag` `Style=subtle` is the same without the icon.
 - Filled background takes `text/on-brand` only where the pair passes: `bg/error` (5.23 Light, 3.12 Dark: large text only), `bg/info`, `bg/caution`, `bg/progress` (large only). Never white on `bg/success` (2.22 / 1.94) or `bg/warning` (2.20 / 1.93). Prefer `Variant=subtle`.
 - `text/progress` and `text/caution` on their own subtle background are large-text only in Light. Use `text/default` for body copy on those surfaces and keep the tone in the icon and title.
 - `icon/warning` on `bg/warning-subtle` is exactly 3.0 in Light; acceptable for an icon beside a label, not as the only signal.

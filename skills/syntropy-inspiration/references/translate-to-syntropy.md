@@ -44,7 +44,7 @@ How to turn a screen or flow from another product into a Safqah design built onl
 | Row with icon, label, chevron | `ListItem` with leading and chevron slots |
 | Toggle row | `ListItem` with the toggle slot (uses `Switch`) |
 | Big number with change | `Stat`, or `PortfolioHeader` parts (`MoneyAmount`, `ReturnsDisplay`) |
-| Status chip ("Pending", "Paid") | `StatusPill` with a `Tone` (`neutral`, `info`, `success`, `warning`, `error`, `brand`) |
+| Status chip ("Pending", "Paid") | `Tag` with a `Tone` (`neutral`, `info`, `success`, `warning`, `error`, `brand`) |
 | Category or filter chip | `Tag` (static) or `Segment` and `SegmentedControl_*` (selectable) |
 | Inline message box | `Alert` (in content) or `Banner` (page or top level) |
 | Snackbar | `Toast` |
@@ -110,7 +110,7 @@ Pattern: "from and to visible with the amount, withdraw-all shortcut, status aft
 | "Withdraw entire balance" | `Link` `Variant=primary` | `text/brand/primary` | «سحب كامل الرصيد» |
 | Revolut quick amounts | `Keypad / Presets` | `bg/surface` | `500`, `1,000`, `5,000` |
 | Review button | `Button` `Variant=primary` `Size=lg` | | «مراجعة السحب» |
-| "Initiated" chip on success | `StatusPill` `Tone=info` `Variant=subtle` | `bg/info-subtle`, `text/info` | «قيد التنفيذ» |
+| "Initiated" chip on success | `Tag` `Tone=info` `Style=subtle` | `bg/info-subtle`, `text/info` | «قيد التنفيذ» |
 | Arrival estimate | `KeyValue` | | «يصل خلال يومي عمل» |
 
 Dropped: Revolut dark theme and flag icons, Wealthfront purple. Safqah rule applied: reinvesting is suggested at payout time, never as a blocker on this screen.

@@ -20,7 +20,7 @@ Every Level A and AA success criterion (SC) that applies to the Safqah Flutter a
 | 1.3.3 Sensory Characteristics | A | copy never says "the green button" or "on the left" | refer by label: «اضغط على متابعة» | search copy for أخضر، يسار، يمين، الدائرة |
 | 1.3.4 Orientation | AA | portrait and landscape, foldables, tablets | never lock orientation (KYC camera may suggest portrait) | rotate on every screen |
 | 1.3.5 Identify Input Purpose | AA | name, phone, email, OTP autofill | Flutter `autofillHints`; web `autocomplete="tel"`, `one-time-code` on `Input`, `Input Phone`, `OTP Input` | autofill offers values |
-| 1.4.1 Use of Color | A | status, gain or loss, errors, selection never colour-only | `StatusPill HasIcon=true` + label; `TrendBadge` sign and arrow; `SelectRow` border + check; `Input State=error` + text | grayscale screenshot |
+| 1.4.1 Use of Color | A | status, gain or loss, errors, selection never colour-only | `Tag` whose label names the state; `TrendBadge` sign and arrow; `SelectRow` border + check; `Input State=error` + text | grayscale screenshot |
 | 1.4.2 Audio Control | A | no autoplay sound | mute control in the media frame | open screen: silence |
 | 1.4.3 Contrast (Minimum) | AA | 4.5:1 body, 3:1 large, both modes | recommended pairs (`contrast.md`); known risks flagged | `scripts/contrast.mjs`; `textContrastGuideline`; axe `color-contrast` |
 | 1.4.4 Resize Text | AA | 200% text, nothing lost | no fixed heights, no `TextScaler.noScaling` (`dynamic-type.md`) | iOS Larger Text max; web zoom 200% |

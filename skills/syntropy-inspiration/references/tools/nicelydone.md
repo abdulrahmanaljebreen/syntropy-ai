@@ -48,7 +48,7 @@ Call shape once discovered (replace with the real tool name):
 
 ## Translate findings
 - Table chrome stays Syntropy: `Table / Toolbar` on top, `Table / HeaderCell` with sort, `Table / Cell` types, `Pagination` below.
-- Status always via `StatusPill` (or `IssuanceStatusBadge (Internal)`), Syntropy tones; warnings use the warning tone, red only for critical.
+- Status always via `Tag` (or `IssuanceStatusBadge (Internal)`), Syntropy tones; warnings use the warning tone, red only for critical.
 - Back-office is often Arabic too: mirror column order; keep numbers and IBANs LTR inside cells.
 - Copy minimal: column labels and at most one hint, no explanatory paragraphs.
 - Navigation: `NavigationRail` or `AppSidebar (shadcn-style)`, never the source product's sidebar brand or color.

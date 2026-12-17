@@ -3,6 +3,8 @@
 
 > Agent note: this guide mirrors the Figma doc page. Where it conflicts with the Syntropy rules (Western digits, currency after the amount, direction never a code parameter, semantic tokens only), the rules win.
 
+> **Owner decision (December 2026):** a label you place yourself is always a Tag, for states as well as categories. StatusPill appears only where a component already nests it (Stat delta, CardDeal, KYCTaskRow, NewsCard / Meta). Where the Figma text below says otherwise, this wins.
+
 # StatusPill
 
 Figma: [04e. StatusPill](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=69-915) · Family: 04 Data Display · Status: stable · Version 2.0.0 · Updated 2026-06-02
@@ -19,19 +21,17 @@ Reference image (every variant, labelled): `knowledge/examples/components/status
 
 ### StatusPill
 
-Read-only pill that labels an attribute or state outside the deal lifecycle (Verified, KYC complete, Pending review, Sharia-certified, Featured) with a semantic tone and optional leading icon. It also serves as the delta chip inside Stat.
+Read-only pill nested inside other components: the delta chip in Stat, the status on CardDeal and the state on KYCTaskRow and NewsCard / Meta. Six semantic tones and an optional leading icon. Do not place it on its own: a standalone state or attribute label is a Tag.
 
 Level: atom · Part of: Stat, CardDeal
 
 Use when:
-- Investor profile attributes: KYC complete, Qualified investor, Verified
-- Document or request states: Draft, Pending, Approved, Rejected, Expired
-- Compliance markers on a deal: Sharia-certified, CMA-regulated
 - KPI delta inside Stat (↑ 12% success, ↓ 3% error)
+- Status already nested in CardDeal, KYCTaskRow or NewsCard / Meta: set its tone and text, keep the component
 
 Don't use when:
+- Any label you place yourself, state or category (Verified, Pending review, sector): use Tag
 - Deal or issuance lifecycle statuses (Raising, Funded, Late, Defaulted): use IssuanceStatusBadge (Investor)
-- Plain categories like sector or document type: use Tag
 - Anything removable or toggleable: use Tag Removable
 - Deal tier ribbons (Premium, Basic): use dealTags
 - A field validation message: use Form Field Helper

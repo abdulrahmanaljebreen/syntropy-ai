@@ -76,11 +76,11 @@
     {
       "id": 7,
       "prompt": "Review this screenshot of our deal list (image attached): cards show 9 metrics each, an orange dot for late deals, and no empty state.",
-      "expected_output": "Marks token and binding findings as visual estimates; H8 finding (reduce CardDeal to 3 decision metrics), colour-only status (StatusPill Tone=warning Variant=subtle HasIcon=true «متأخرة»), missing empty state (EmptyState Tone=default with one action) and asks for the Figma link or code to confirm tokens.",
+      "expected_output": "Marks token and binding findings as visual estimates; H8 finding (reduce CardDeal to 3 decision metrics), colour-only status (Tag Tone=warning Style=subtle «متأخرة»), missing empty state (EmptyState Tone=default with one action) and asks for the Figma link or code to confirm tokens.",
       "expectations": [
         "States that a screenshot cannot prove token binding (visual estimate)",
         "Recommends reducing CardDeal metrics citing H8 or minimalism",
-        "Replaces the colour-only dot with StatusPill text and icon in warning tone",
+        "Replaces the colour-only dot with a text label in the warning tone (IssuanceStatusBadge (Investor) Status=Late, or Tag outside the lifecycle)",
         "Flags the missing empty state with EmptyState",
         "Asks for the Figma link or code to confirm"
       ]

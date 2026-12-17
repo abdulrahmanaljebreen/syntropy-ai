@@ -38,7 +38,7 @@ Direction follows the locale; never set it by hand in code. Compose these compon
 ### "Learn more" destination
 5. Every «إعرف أكثر» opens a real destination. Shariah: the committee's decision or certificate for this deal (or the platform-wide decision if that is what exists), the members, and the latest annual report. CMA: the licence details. Why: Art. 3(5), 3(7), 8(6); 08i doc.
 6. The disclosure view names the committee, decision reference and date, and the scope approved ("the structure and contracts of this issuance"). Use `{committee_name}`, `{decision_ref}`, `{decision_date}` until Compliance supplies them. Why: verifiable; never invent references.
-7. Approval pending, withdrawn or limited: show it plainly with `StatusPill` Tone=warning and hide the seal. Why: clear, fair, not misleading.
+7. Approval pending, withdrawn or limited: show it plainly with `Tag` Tone=warning and hide the seal. Why: clear, fair, not misleading.
 
 ### Wording
 8. Use the approved 08i strings verbatim. New Sharia copy goes to Compliance and the Sharia function before release. Why: "Compliance copy and seals are legal claims".
@@ -65,7 +65,7 @@ Direction follows the locale; never set it by hand in code. Compose these compon
 | "Sharia compliant" + "Learn more" to the committee decision | "Halal and risk-free" |
 | «هيكل الصفقة وعقودها معتمدة من اللجنة الشرعية» | «معتمد من كبار العلماء» (unverifiable) |
 | «نسبة الربح المتوقعة 16.0% سنوياً» | «نسبة الفائدة 16%» |
-| Seal hidden + `StatusPill` Tone=warning «بانتظار اعتماد اللجنة الشرعية» | Seal on a pending deal |
+| Seal hidden + `Tag` Tone=warning «بانتظار اعتماد اللجنة الشرعية» | Seal on a pending deal |
 | One `ShariaDisclosure` under the deal summary | A seal on every card, button and sheet |
 
 ## Sources

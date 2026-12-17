@@ -71,4 +71,4 @@ Full term list: `glossary.md`.
 ## Sources
 - Notion: Stage 1-3 Principles, section 2 "Tone of voice", `3501a53e-1a6b-802c-92b6-c0b2381d4215` (primary) and `3501a53e-1a6b-8190-ba9e-ce891190bef9` (identical tone section).
 - Notion: Safqah Business Glossary, `collection://94edbecc-48d1-4ba1-8ae4-bfa500eee94f` (usage notes: never "loan", "interest", "bonds", "borrower"; Qualified Investor; Three Guarantees).
-- Built components: `ShariaDisclosure` (3681:2658), `StatusPill`, `Alert`, `Toast` `Tone` values in `knowledge/components/index.json`.
+- Built components: `ShariaDisclosure` (3681:2658), `Tag`, `Alert`, `Toast` `Tone` values in `knowledge/components/index.json`.

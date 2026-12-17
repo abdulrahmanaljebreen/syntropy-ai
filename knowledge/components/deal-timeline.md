@@ -28,7 +28,7 @@ Use when:
 - Money moments with amounts and expected dates
 
 Don't use when:
-- For paid/late status of individual payouts use Payouts cell or StatusPill
+- For paid/late status of individual payouts use Payouts cell or Tag
 - For process steps the user completes use Stepper
 
 Accessibility: Ordered list; announce completed/active/upcoming state per stage.

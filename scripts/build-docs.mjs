@@ -24,6 +24,11 @@ const HEADER = [
   '',
   '> Agent note: this guide mirrors the Figma doc page. Where it conflicts with the Syntropy rules (Western digits, currency after the amount, direction never a code parameter, semantic tokens only), the rules win.',
 ].join('\n');
+// Owner decisions that override the text on a Figma doc page, until Figma is updated.
+const OVERRIDES = {
+  'status-pill': '> **Owner decision (December 2026):** a label you place yourself is always a Tag, for states as well as categories. StatusPill appears only where a component already nests it (Stat delta, CardDeal, KYCTaskRow, NewsCard / Meta). Where the Figma text below says otherwise, this wins.',
+  tag: '> **Owner decision (December 2026):** Tag covers categories and also states or attributes outside the deal lifecycle (Verified, Pending review), with `Style=subtle`. Deal lifecycle statuses stay IssuanceStatusBadge. Where the Figma text below says otherwise, this wins.',
+};
 const DOC_FRAME = /\bdoc(umentation)?\b|· documentation|documentation/i;
 // Private pages are never mentioned in generated knowledge. Their names are not in this
 // public repo: they come from SYNTROPY_PRIVATE_NAMES (comma-separated; a GitHub secret in CI)
@@ -71,7 +76,7 @@ async function buildComponentPage(p) {
   const docs = page ? docFrames(page).map(docToMarkdown) : [];
   const meta = docs[0]?.meta || {};
   const ref = examples.find((e) => e.page === p.slug && e.kind === 'reference' && e.path);
-  const out = [HEADER, '', `# ${p.name}`, ''];
+  const out = [HEADER, '', ...(OVERRIDES[p.slug] ? [OVERRIDES[p.slug], ''] : []), `# ${p.name}`, ''];
   out.push(`Figma: [${p.code}. ${p.name}](${figmaLink(p.id)}) · Family: ${p.family} · Status: ${meta.status || p.status}${meta.version ? ` · Version ${meta.version}` : ''}${meta.updated ? ` · Updated ${meta.updated}` : ''}`, '');
   if (meta.summary) out.push(meta.summary, '');
   if (ref) out.push(`Reference image (every variant, labelled): \`${ref.path}\``, '');

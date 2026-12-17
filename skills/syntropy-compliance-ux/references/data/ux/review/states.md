@@ -30,7 +30,7 @@ Every Safqah screen is designed and built in all the states it can be in, not on
 | First use | feature never used, onboarding to a section | `EmptyState` with a teaching description, `CardInfo`, or `Carousel` intro (no auto-advance) | one clear first action; skippable; not repeated after dismissal |
 | Permission denied (OS) | notifications, camera for KYC, contacts | `BottomSheet` primer before the OS prompt; after denial, `Banner Tone=info` or `CardInfo` with «فتح الإعدادات» | explain the benefit; never block unrelated features |
 | Not eligible / restricted | KYC incomplete, investor type limits, AML restriction | `Alert Tone=info` or `Tone=warning`, `KYCStep` link | what is restricted, why in one line, how to resolve |
-| Closed / expired content | deal fully funded or closed, reservation expired | `StatusPill Tone=neutral` «مغلقة»; `EmptyState` with alternatives | no dead buttons; alternatives offered |
+| Closed / expired content | deal fully funded or closed, reservation expired | `Tag Tone=neutral` «مغلقة»; `EmptyState` with alternatives | no dead buttons; alternatives offered |
 | Maintenance / degraded service | backend partial outage | `Banner Tone=warning` | which feature, until when |
 
 Warnings use the warning tone; red (`Tone=error`) only for real failures or critical states.

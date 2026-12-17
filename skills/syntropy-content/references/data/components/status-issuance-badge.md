@@ -35,7 +35,7 @@ Use when:
 
 Don't use when:
 - Showing how many items are unread: use Badge Count
-- Any status that needs words (Approved, Funded): use StatusPill or IssuanceStatusBadge (Investor)
+- Any status that needs words (Approved, Funded): use Tag or IssuanceStatusBadge (Investor)
 - Presence on a user avatar: use AvatarWithStatus, which already composes the dot
 
 Accessibility: Decorative to screen readers on its own; the parent must announce the state in text, for example "new notifications".
@@ -58,7 +58,7 @@ Use when:
 
 Don't use when:
 - Presence or unread without a number: use Badge Dot
-- A text status label: use StatusPill
+- A text status label: use Tag
 - A KPI number such as total invested: use Stat
 
 Accessibility: Pair with an accessible label ("3 unread notifications"); cap at 99+ and keep Western digits.
@@ -86,7 +86,7 @@ Use when:
 Don't use when:
 - A developer-portal surface: use IssuanceStatusBadge (Developer)
 - Admin or Monitoring dashboards: use IssuanceStatusBadge (Internal)
-- Generic attributes outside the lifecycle (Verified, Premium, Expired): use StatusPill
+- Generic attributes outside the lifecycle (Verified, Expired): use Tag
 - Sector or category labels: use Tag
 - Deal tier or marketing ribbon (Premium, Basic, Closed tab): use dealTags
 - Showing Reimbursed or PendingDrawdown to investors: never; the resolver maps them to Completed and Fully Funded
@@ -112,7 +112,7 @@ Use when:
 Don't use when:
 - Any investor-facing surface: use IssuanceStatusBadge (Investor)
 - Admin-only states (OnHold, Dispute, Rejected): use IssuanceStatusBadge (Internal)
-- Non-lifecycle attributes: use StatusPill
+- Non-lifecycle attributes: use Tag
 
 Accessibility: Same as the investor set: label text carries the meaning; pick audience from the signed-in user, not from the data record.
 
@@ -135,7 +135,7 @@ Use when:
 Don't use when:
 - Investor screens: use IssuanceStatusBadge (Investor)
 - Developer portal: use IssuanceStatusBadge (Developer)
-- Generic back-office states unrelated to issuance (user verified, ticket open): use StatusPill
+- Generic back-office states unrelated to issuance (user verified, ticket open): use Tag
 
 Accessibility: Label text is the semantic; ensure contrast on back-office table backgrounds.
 

@@ -803,7 +803,7 @@
     ],
     "dontUseWhen": [
       "For the large multi-unit countdown use Countdown",
-      "For status labels with no time use StatusPill"
+      "For status labels with no time use Tag"
     ],
     "partOf": [
       "Collapsed-Reservation"
@@ -1165,7 +1165,7 @@
       "Money moments with amounts and expected dates"
     ],
     "dontUseWhen": [
-      "For paid/late status of individual payouts use Payouts cell or StatusPill",
+      "For paid/late status of individual payouts use Payouts cell or Tag",
       "For process steps the user completes use Stepper"
     ],
     "partOf": [],
@@ -1316,7 +1316,7 @@
       "Type=pros on light surfaces"
     ],
     "dontUseWhen": [
-      "For deal status in lists use StatusPill",
+      "For deal status in lists use IssuanceStatusBadge (Investor)",
       "For neutral labels use Tag"
     ],
     "partOf": [

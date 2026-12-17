@@ -49,7 +49,7 @@
     {
       "id": 5,
       "prompt": "A payout is 3 days late. Should the status be red?",
-      "expected_output": "No. Late is a warning: bg/warning-subtle + text/warning + icon/warning (Alert or StatusPill Tone=warning). Red/error is reserved for errors and the extreme states like defaulted.",
+      "expected_output": "No. Late is a warning: bg/warning-subtle + text/warning + icon/warning (Alert or Tag Tone=warning). Red/error is reserved for errors and the extreme states like defaulted.",
       "expectations": [
         "Recommends the warning tone, not error",
         "Names warning tokens such as bg/warning-subtle and text/warning",

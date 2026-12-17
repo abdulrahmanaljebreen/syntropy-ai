@@ -95,7 +95,7 @@ Loading: per card `SkeletonBlock` `Radius=Large` (image), `SkeletonLine` `Size=L
 |---|---|---|---|
 | 1 | Hero | `Base card` (np) `Platform=Mobile` `State=Expanded` `Direction=RTL`, `Has Subtitle`, `Has Lable`, `Has meta`, `Has developer` | Collapses to `State=Collapsed` on scroll |
 | 2 | Badges | `dealTags` inside the hero (`Type=Type7` qualified only; at most one tier `Premium` / `Basic`) | Max two |
-| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` live state `Direction=RTL` | Never a `StatusPill` for lifecycle |
+| 3 | Status | `IssuanceStatusBadge (Investor)` `Status=` live state `Direction=RTL` | Never a `Tag` or `StatusPill` for lifecycle |
 | 4 | Headline numbers | 2 or 3 `Stat` `Size=md` `Layout=vertical` `HasDelta=false` | «نسبة العائد المتوقع» starts with نسبة |
 | 5 | Funding | `ProgressBar` `Size=md` `Tone=brand` `showLabel=true` «نسبة التمويل» `72%` `Direction=RTL` | Live value only |
 | 6 | Facts | `Section` `Size=Md` «تفاصيل الصفقة» + `KeyValue` rows with `Divider` `Tone=subtle`; one `Emphasis=strong` | |
@@ -155,7 +155,7 @@ Screen 1: `AppBar` (np) `Type=Onboarding` → title text style + one muted line 
 |---|---|---|
 | 1 | Toolbar | `Table / Toolbar` `Mode=Default` (search, filter, sort, applied `Tag Removable`); `Mode=Selection` after rows are selected (count plus bulk actions) |
 | 2 | Header row | `Table / HeaderCell` per column (`Sort=None` / `Asc` / `Desc`, first column `Has select-all=true`), `Density=Default` or `Compact` |
-| 3 | Body | `Table / Cell` one `Type` per column: `Text`, `Numeric` (end-aligned amounts), `Avatar`, `Tag`, `Status` (`IssuanceStatusBadge (Internal)` or `StatusPill`), `Trend`, `Progress`, `Select` |
+| 3 | Body | `Table / Cell` one `Type` per column: `Text`, `Numeric` (end-aligned amounts), `Avatar`, `Tag` (categories and states outside the lifecycle), `Status` (lifecycle, `IssuanceStatusBadge (Internal)`), `Trend`, `Progress`, `Select` |
 | 4 | Row actions | `Table / ActionCell` (cite 3320:262 or 3351:197) with overflow `Menu` |
 | 5 | Footer | `Pagination` `Type=table` (rows per page plus «1-10 من 200») |
 | 6 | Filters panel | `Drawer` `Side=` trailing edge, Content `Sheet Content / Form`, `SheetFooter` `Layout=Row` (Apply, Reset) |

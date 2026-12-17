@@ -72,7 +72,7 @@
       "Next to a Stat or KeyValue value to show change since last period"
     ],
     "dontUseWhen": [
-      "Status of a deal or issuance: use StatusPill or IssuanceStatusBadge (Investor)",
+      "Status of a deal or issuance: use IssuanceStatusBadge (Investor)",
       "Category labels: use Tag"
     ],
     "partOf": ["SegmentedTabItem", "Table / Cell"],

@@ -21,7 +21,7 @@ How an agent makes a Safqah screen (Flutter app, web, back-office) meet WCAG 2.2
 | `forms.md` | any input, OTP, amount, KYC step | label, hint, error formula, redundant entry |
 | `motion.md` | animation, Spinner*, carousels, countdowns | reduced motion, no flashing, pause controls |
 | `dynamic-type.md` | text styles, layouts that must grow | 200% text, Arabic line height 1.5, no money truncation |
-| `color-not-alone.md` | status, charts, validation, selection | second cue rules for StatusPill, Tag, charts |
+| `color-not-alone.md` | status, charts, validation, selection | second cue rules for Tag, status badges, charts |
 | `testing.md` | before hand-off, in CI | Flutter guideline tests, axe-core tags, manual Arabic VoiceOver/TalkBack scripts |
 
 ## Quick path for a new screen

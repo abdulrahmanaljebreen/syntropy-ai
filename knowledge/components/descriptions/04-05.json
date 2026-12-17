@@ -3,16 +3,16 @@
     "name": "Tag",
     "page": "tag",
     "level": "atom",
-    "description": "Small static pill that labels a category or short metadata with one of six semantic tones (sector, investor classification, document type, risk level). It is display-only and never interactive.",
+    "description": "Small static label for a category (sector, document type, risk level) or for a state or attribute outside the deal lifecycle (Verified, KYC complete, Pending review), with one of six semantic tones. It is display-only and never interactive.",
     "useWhen": [
       "Sector or asset-class label on a CardDeal, such as عقاري",
+      "State or attribute outside the deal lifecycle (Verified, KYC complete, Pending, Approved, Expired), Style=subtle with the Tone by meaning",
       "Investor classification or document type in a list row or Table / Cell",
       "Risk level or short metadata next to a deal title",
       "Up to one Style=filled primary tag plus subtle secondary tags on a card"
     ],
     "dontUseWhen": [
       "A deal or issuance lifecycle status (Raising, Funded, Late, Defaulted): use IssuanceStatusBadge (Investor)",
-      "An attribute label such as Verified, KYC complete or Sharia-certified with an optional icon: use StatusPill",
       "A filter or selection the user can remove: use Tag Removable",
       "A deal tier or marketing ribbon (Premium, Basic, Closed): use dealTags",
       "Anything tappable that navigates: use Button or Link"
@@ -38,7 +38,7 @@
     ],
     "dontUseWhen": [
       "A static label the user cannot remove: use Tag",
-      "A status or attribute label: use StatusPill",
+      "A status or attribute label: use Tag",
       "Selecting a Saudi region chip in a selector: use RegionChip inside ProvinceSelector",
       "A toggle between options: use SegmentedControl_2 (or _3/_4/_5)"
     ],
@@ -90,7 +90,7 @@
     ],
     "dontUseWhen": [
       "Showing how many items are unread: use Badge Count",
-      "Any status that needs words (Approved, Funded): use StatusPill or IssuanceStatusBadge (Investor)",
+      "Any status that needs words (Approved, Funded): use Tag or IssuanceStatusBadge (Investor)",
       "Presence on a user avatar: use AvatarWithStatus, which already composes the dot"
     ],
     "partOf": [
@@ -113,7 +113,7 @@
     ],
     "dontUseWhen": [
       "Presence or unread without a number: use Badge Dot",
-      "A text status label: use StatusPill",
+      "A text status label: use Tag",
       "A KPI number such as total invested: use Stat"
     ],
     "partOf": [
@@ -137,7 +137,7 @@
     "dontUseWhen": [
       "A developer-portal surface: use IssuanceStatusBadge (Developer)",
       "Admin or Monitoring dashboards: use IssuanceStatusBadge (Internal)",
-      "Generic attributes outside the lifecycle (Verified, Premium, Expired): use StatusPill",
+      "Generic attributes outside the lifecycle (Verified, Expired): use Tag",
       "Sector or category labels: use Tag",
       "Deal tier or marketing ribbon (Premium, Basic, Closed tab): use dealTags",
       "Showing Reimbursed or PendingDrawdown to investors: never; the resolver maps them to Completed and Fully Funded"
@@ -167,7 +167,7 @@
     "dontUseWhen": [
       "Any investor-facing surface: use IssuanceStatusBadge (Investor)",
       "Admin-only states (OnHold, Dispute, Rejected): use IssuanceStatusBadge (Internal)",
-      "Non-lifecycle attributes: use StatusPill"
+      "Non-lifecycle attributes: use Tag"
     ],
     "partOf": [],
     "contains": [],
@@ -188,7 +188,7 @@
     "dontUseWhen": [
       "Investor screens: use IssuanceStatusBadge (Investor)",
       "Developer portal: use IssuanceStatusBadge (Developer)",
-      "Generic back-office states unrelated to issuance (user verified, ticket open): use StatusPill"
+      "Generic back-office states unrelated to issuance (user verified, ticket open): use Tag"
     ],
     "partOf": [
       "Table / Cell"
@@ -326,16 +326,14 @@
     "name": "StatusPill",
     "page": "status-pill",
     "level": "atom",
-    "description": "Read-only pill that labels an attribute or state outside the deal lifecycle (Verified, KYC complete, Pending review, Sharia-certified, Featured) with a semantic tone and optional leading icon. It also serves as the delta chip inside Stat.",
+    "description": "Read-only pill nested inside other components: the delta chip in Stat, the status on CardDeal and the state on KYCTaskRow and NewsCard / Meta. Six semantic tones and an optional leading icon. Do not place it on its own: a standalone state or attribute label is a Tag.",
     "useWhen": [
-      "Investor profile attributes: KYC complete, Qualified investor, Verified",
-      "Document or request states: Draft, Pending, Approved, Rejected, Expired",
-      "Compliance markers on a deal: Sharia-certified, CMA-regulated",
-      "KPI delta inside Stat (↑ 12% success, ↓ 3% error)"
+      "KPI delta inside Stat (↑ 12% success, ↓ 3% error)",
+      "Status already nested in CardDeal, KYCTaskRow or NewsCard / Meta: set its tone and text, keep the component"
     ],
     "dontUseWhen": [
+      "Any label you place yourself, state or category (Verified, Pending review, sector): use Tag",
       "Deal or issuance lifecycle statuses (Raising, Funded, Late, Defaulted): use IssuanceStatusBadge (Investor)",
-      "Plain categories like sector or document type: use Tag",
       "Anything removable or toggleable: use Tag Removable",
       "Deal tier ribbons (Premium, Basic): use dealTags",
       "A field validation message: use Form Field Helper"
@@ -363,7 +361,7 @@
     "dontUseWhen": [
       "Lookup details in a list (issuance ID, maturity, profit rate): use KeyValue",
       "A value over time: use Chart / Line or Chart / KPI strip",
-      "A categorical status: use StatusPill",
+      "A categorical status: use Tag",
       "Funding progress toward a target: use ProgressBar",
       "The portfolio balance header with hide toggle: use PortfolioHeader"
     ],

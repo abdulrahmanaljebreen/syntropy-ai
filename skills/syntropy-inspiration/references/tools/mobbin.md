@@ -94,7 +94,7 @@ Screens, `KYC identity document upload screen with photo capture instructions` (
 Flows, `withdraw money from investment account to bank` (ios, 3): Acorns (5 screens), Wealthfront (6), Revolut (5).
 - All three: amount first, destination bank on the same screen, review, then processing with an estimated arrival date.
 - Wealthfront adds "Withdraw entire balance" and an `INITIATED` chip on success.
-- Syntropy: `Input Amount` + `WalletChip` or `ListItem` (bank row) + `Link` + `Button`; success with `StatusPill` and `KeyValue`.
+- Syntropy: `Input Amount` + `WalletChip` or `ListItem` (bank row) + `Link` + `Button`; success with `Tag` and `KeyValue`.
 
 Screens, `investment portfolio dashboard with total balance, returns and holdings list` (ios, 4): Copilot, Public, Perplexity, Lloyds.
 - Lloyds: donut with total in the center, grouped lists below. Maps to `Chart / Donut · Mobile` + `ActionList`.

@@ -11,7 +11,7 @@ Jakob Nielsen's 10 usability heuristics for a Saudi, Sharia-compliant investment
 ## H1 Visibility of system status
 Look for: feedback on every tap within 100ms, pending and processing states for money in motion (payments, reservations, payouts, KYC review), time estimates.
 - Violation: after «تأكيد الدفع» the button just greys out for 8 seconds.
-- Fix: `Button State=loading`, then a status view with `StatusPill Tone=info` «قيد المعالجة» and «عادةً خلال 5 دقائق», then «تم الاستثمار بنجاح».
+- Fix: `Button State=loading`, then a status view with `Tag Tone=info` «قيد المعالجة» and «عادةً خلال 5 دقائق», then «تم الاستثمار بنجاح».
 - Violation: KYC submitted, home looks unchanged for 2 days. Fix: `Banner Tone=info` «بياناتك قيد المراجعة · نُبلغك خلال يوم عمل» and `KYCChecklist` showing the step in review.
 
 ## H2 Match between system and the real world
@@ -45,9 +45,10 @@ Look for: shortcuts for repeat investors and operators that still end in a revie
 - Violation: operators click 3 menus to find an investor. Fix: `Command palette` (Ctrl/Cmd+K) and `Search Input`.
 
 ## H8 Aesthetic and minimalist design
-Look for: label, control, at most one short hint; at most one `Banner` or `Alert` per screen; three decision metrics on cards.
+Look for: label, control, at most one short hint; at most one `Banner` or `Alert` per screen; three decision metrics on cards; spacing rhythm: heading to content < item to item < group to group, groups at least 1.5 times the item gap (measure the rendered gaps, not only the tokens).
 - Violation: 3 `Banner`s, 2 `Alert`s and a promo `Toast` on the deal page. Fix: one `Banner` for the most important state; the rest move into their `Section`.
 - Violation: `CardDeal` shows 9 metrics. Fix: نسبة العائد المتوقع، المدة، نسبة التمويل on the card; the rest on the deal page.
+- Violation: toolbar, heading to first card, and card to card are all 8, groups 16; every value is on the scale and the groups still do not read as groups. Fix (High density): heading `space/xs`, cards `space/sm`, groups `space/xl`.
 
 ## H9 Help users recognise, diagnose and recover from errors
 Look for: plain language, what happened + what to do, no codes or blame, input kept, whether money moved.

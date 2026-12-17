@@ -4,7 +4,7 @@ How to verify that a design or build uses real Syntropy components with exact va
 
 ## Rules
 1. Every component in the work exists in `data/components-index.json` under `components[].name`, spelled exactly (case and spaces matter: `Sheet Content / Summary`, `Table / ActionCell`, `SpinnerRing`). Why: invented components cannot be built or maintained.
-2. Every variant value is one of that component's `props[].options` (type `VARIANT`), with the exact case of the index (`Button Variant=primary`, `Size=lg`, `State=loading`; `StatusPill Tone=warning Variant=subtle`). Booleans use the listed prop names (`showClose`, `HasIcon`, `Has icon leading`). Why: wrong values do not map to Figma or code.
+2. Every variant value is one of that component's `props[].options` (type `VARIANT`), with the exact case of the index (`Button Variant=primary`, `Size=lg`, `State=loading`; `Tag Tone=warning Style=subtle`). Booleans use the listed prop names (`showClose`, `HasIcon`, `Has icon leading`). Why: wrong values do not map to Figma or code.
 3. In Figma, components are library instances, not detached frames or local copies. A detached instance or a look-alike frame is a `DS` finding. Why: detached copies stop receiving fixes.
 4. Colours, spacing, radius and type are bound to semantic tokens: `bg/*`, `text/*`, `border/*`, `icon/*`, `space/*`, `radius/*`, the built text styles. Primitives (`Color/Primary/LightGreen/500`) and raw values (`#4daa57`, `15px`) are findings. Why: P1 and P7; raw values break theming and Dark mode.
 5. A component marked `hidden: true`, or on a page with `status: wip`, is not used in product work without saying so. Why: not yet stable.
@@ -15,7 +15,7 @@ How to verify that a design or build uses real Syntropy components with exact va
 
 ```bash
 # Does a component exist? Closest names if not.
-node -e 'const c=require("./references/data/components-index.json").components;const q=process.argv[1].toLowerCase();const hit=c.find(x=>x.name.toLowerCase()===q);console.log(hit?`${hit.name} (${hit.id}) page=${hit.page} status=${hit.status} hidden=${hit.hidden}`:"NOT FOUND. Similar: "+c.filter(x=>x.name.toLowerCase().includes(q.split(" ")[0])).map(x=>x.name).slice(0,8).join(", "))' "StatusPill"
+node -e 'const c=require("./references/data/components-index.json").components;const q=process.argv[1].toLowerCase();const hit=c.find(x=>x.name.toLowerCase()===q);console.log(hit?`${hit.name} (${hit.id}) page=${hit.page} status=${hit.status} hidden=${hit.hidden}`:"NOT FOUND. Similar: "+c.filter(x=>x.name.toLowerCase().includes(q.split(" ")[0])).map(x=>x.name).slice(0,8).join(", "))' "Tag"
 
 # Variant options of a component
 node -e 'const c=require("./references/data/components-index.json").components.find(x=>x.name===process.argv[1]);for(const p of c.props)console.log(p.type.padEnd(14),p.name,(p.options||[]).join(" / ")||`default=${p.default}`)' "Button"
@@ -62,16 +62,16 @@ node -e 'const T=require("./references/data/tokens-resolved.json").tokens;const 
 | URL | read the DOM and CSS (browser tools): class names, CSS variables (`var(--bg-elevated)`) | computed styles: raw colours and px values vs token variables |
 | Code | component imports and usage (`<Syntropy.Button variant=...>`, Dart `SafqahButton(...)`) | lint: `no-raw-color`, `off-palette-color`, `no-raw-spacing`, `no-raw-radius`, `unknown-component`, `unknown-variant` |
 
-## Lint rules (13)
-`no-raw-color` · `off-palette-color` · `no-raw-spacing` · `no-raw-radius` · `physical-direction` · `no-em-dash` · `eastern-arabic-numerals` · `currency-position` · `percent-label-nisba` · `unknown-component` · `unknown-variant` · `fake-urgency` · `contrast`.
+## Lint rules (14)
+`no-raw-color` · `off-palette-color` · `no-raw-spacing` · `flat-spacing` · `no-raw-radius` · `physical-direction` · `no-em-dash` · `eastern-arabic-numerals` · `currency-position` · `percent-label-nisba` · `unknown-component` · `unknown-variant` · `fake-urgency` · `contrast`.
 Errors exit 1; report each as `LINT:<rule>` with the line and the fix the lint names. Suppression comments in product code (`syntropy-lint-disable`) are themselves a finding unless the line is a documented "Don't" example.
 
 ## Examples
-- Do: «`StatusPill Tone=warning Variant=subtle HasIcon=true` exists (04e, stable)». Don't: «use a `Badge` with orange background» when the index has no such variant.
+- Do: «`Tag Tone=warning Style=subtle` exists (04a, stable)». Don't: «use a `Badge` with orange background» when the index has no such variant.
 - Do: «card fill `#F4F6F2` equals `bg/elevated` Light; bind the variable». Don't: «colour looks fine».
 - Do: «`Loader` is not a Syntropy component; use `SkeletonBlock` for first load or `Button State=loading` for actions».
 
 ## Sources
 - `data/components-index.json`, `data/tokens-resolved.json`
 - `data/ux/principles.md` (P1, P2, P7, V1 to V3)
-- Syntropy lint README (13 rules) in the Syntropy repo
+- Syntropy lint README (14 rules) in the Syntropy repo

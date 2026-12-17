@@ -23,7 +23,7 @@ Make every Safqah surface (Flutter app, web, back-office) meet WCAG 2.2 Level A 
    - `border/strong` in Light: 2.01 on `bg/base` (1.85 to 2.01 on neutrals).
    - `text/default` on `bg/brand/yellow` (1.02) and on `bg/warning` (1.67) in Dark.
    Why: these are token-level defects; local patches fork the system and hide the problem from the DS team.
-6. For anything new, use the safe alternative: `StatusPill Variant=subtle`, `bg/brand/yellow-subtle` + `text/default`, `bg/warning-subtle` + `text/warning`, and a second cue (label, fill, check) wherever `border/strong` or `border/brand/primary` would be the only edge.
+6. For anything new, use the safe alternative: `Tag Style=subtle`, `bg/brand/yellow-subtle` + `text/default`, `bg/warning-subtle` + `text/warning`, and a second cue (label, fill, check) wherever `border/strong` or `border/brand/primary` would be the only edge.
    Why: these pass in both modes today.
 7. Every tappable element has a 48x48 dp hit area in the app (one number for iOS and Android) and at least 24x24 CSS px on web (44 on touch breakpoints). Grow the hit area, not the visual.
    Why: SC 2.5.8 and platform guidelines; mis-taps on money screens cost money.
@@ -65,7 +65,7 @@ Make every Safqah surface (Flutter app, web, back-office) meet WCAG 2.2 Level A 
 | Secondary, helper, caption | `text/muted` | `text/subtle` |
 | Placeholder | `text/subtle` with a persistent label | placeholder as label; light grey hex |
 | Link or green text | `text/brand/darkest` or `text/default` underlined | `text/brand/primary` at body size |
-| Status label | `StatusPill Variant=subtle` (+ `HasIcon=true` when it warns) | `Variant=solid` on success or warning |
+| Status label | `Tag Style=subtle`, label names the state (+ `Alert` when the person must act) | `Style=filled` on success or warning |
 | Warning surface | `bg/warning-subtle` + `text/warning` | `text/default` on `bg/warning` |
 | Yellow highlight | `bg/brand/yellow-subtle` + `text/default` | `text/default` on `bg/brand/yellow` |
 | Meaningful icon | `icon/default`, `icon/muted` | `icon/subtle` |
@@ -126,7 +126,7 @@ Make every Safqah surface (Flutter app, web, back-office) meet WCAG 2.2 Level A 
 
 ### Do and Don't
 - Do: «الحد الأدنى 1,000.00 ر.س» helper in `text/muted` on `bg/elevated` (6.28 Light / 8.42 Dark). Don't: `text/subtle` (2.94 Light).
-- Do: `StatusPill Tone=warning Variant=subtle HasIcon=true` «بانتظار الدفع». Don't: white text on `bg/warning`.
+- Do: `Tag Tone=warning Style=subtle` «بانتظار الدفع». Don't: white text on `bg/warning`.
 - Do: `IconButton` share labelled «مشاركة الفرصة», 48x48 hit area. Don't: a 24px unlabelled icon.
 - Do: ship `Button Variant=primary` exactly as built, with no contrast finding (brand green as built). Don't: a hand-made `#2a5d2f` button or a bigger, bolder label.
 

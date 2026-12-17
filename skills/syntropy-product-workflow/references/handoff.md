@@ -133,7 +133,7 @@ New components or variants:
 |---|---|---|
 | States | "Wallet Offline: cached balance + one `Banner` warning tone «لا يوجد اتصال بالإنترنت.»" | "Handle offline" |
 | RTL | "`ProgressBar` fills right to left in Arabic; label at the start (right)" | "Mirror" |
-| Components | "`StatusPill` warning tone for «متأخرة» (Late); error tone only for «متعثرة» (Defaulted)" | "Yellow pill" |
+| Components | "`IssuanceStatusBadge (Investor)` `Status=Late` «متأخرة»; `Status=Defaulted` «متعثرة»" | "Yellow pill" |
 | Tokens | "Card `bg/surface`, `border/subtle`, `radius/lg`, padding `space/lg`" | "#FFFFFF, 15px" |
 | Copy | «لا توجد صفقات مفتوحة حالياً.» / "No open deals right now." | Lorem ipsum in the Arabic frame |
 | Tracking | "`deal_viewed` with `deal_id`, `deal_status`, `source`, `layout_direction`" | "Events after launch" |

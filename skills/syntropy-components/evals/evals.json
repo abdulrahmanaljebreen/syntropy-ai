@@ -30,9 +30,9 @@
     {
       "id": 3,
       "prompt": "What's the difference between StatusPill and Tag? When do I use each?",
-      "expected_output": "Tag labels a category or metadata (sector, document type, risk), display only, Tone x Size x Style; StatusPill labels a state or attribute outside the deal lifecycle (Verified, KYC complete, Pending review), Tone x Variant subtle/solid x Size sm/md x HasIcon, and is the delta chip in Stat; deal lifecycle statuses use IssuanceStatusBadge (Investor), removable chips Tag Removable, tier ribbons dealTags; Tag is unpublished.",
+      "expected_output": "Tag is the label you place yourself, for categories (sector, document type, risk) and for states or attributes outside the deal lifecycle (Verified, KYC complete, Pending review, Style=subtle), display only, Tone x Size x Style; StatusPill appears only where a component nests it (Stat delta, CardDeal status, KYCTaskRow, NewsCard / Meta), Tone x Variant subtle/solid x Size sm/md x HasIcon; deal lifecycle statuses use IssuanceStatusBadge (Investor), removable chips Tag Removable, tier ribbons dealTags; Tag is unpublished.",
       "expectations": [
-        "Deciding question: category (Tag) vs state or attribute (StatusPill)",
+        "Deciding question: placed yourself (Tag, for categories and states) vs already nested in a component (StatusPill)",
         "Says deal lifecycle statuses (Late, Funded, Defaulted) use IssuanceStatusBadge (Investor), not either",
         "Mentions Tag Removable for removable chips and dealTags for deal image ribbons",
         "Gives the correct variant properties for each (Tag: Tone, Size, Style filled/subtle; StatusPill: Tone, Variant subtle/solid, Size sm/md, HasIcon)",

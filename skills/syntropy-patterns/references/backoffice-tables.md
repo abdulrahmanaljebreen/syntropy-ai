@@ -34,7 +34,7 @@ Let an operator get from "thousands of records" to "the right few" quickly, unde
 | 9 | Selection mode | `Table / Toolbar` `Mode=Selection`: «تم تحديد 12» + bulk `Button`s (`Variant=secondary` `Size=sm`; destructive as `Variant=destructive`) + «إلغاء التحديد» | Replaces the default toolbar |
 | 10 | Detail | `Drawer` `Side=left` in RTL (end edge) `showHeader` `showFooter`, `KeyValue` rows, `DealTimeline` / `TimelineRow`, actions in the footer | Or a full page with `Breadcrumb` |
 
-Choose `Density=Compact` for dense operational queues; keep `Default` for review screens where reading matters. Two sets are named `Table / ActionCell` in the manifest (3320:262 and 3351:197): use 3320:262 and flag the duplicate.
+Choose `Density=Compact` for dense operational queues; keep `Default` for review screens where reading matters. Grouped cards, inboxes and feeds use the High density rhythm: heading to its cards `space/xs`, card to card `space/sm`, group to group `space/xl`. Two sets are named `Table / ActionCell` in the manifest (3320:262 and 3351:197): use 3320:262 and flag the duplicate.
 
 Numbers: Western digits everywhere, including `Pagination` (the pagination guide mentions Arabic-Indic numerals for RTL; Safqah's numbers rule overrides it). Amounts end-aligned with currency after the amount, two decimals.
 

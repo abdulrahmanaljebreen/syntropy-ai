@@ -153,13 +153,14 @@ The full trees behind the tables in SKILL.md, one per need family, with the reas
    | Deal or issuance lifecycle, investor view | `IssuanceStatusBadge (Investor)` | `Status=Reserved`, `Funded`, `Active`, `Late`, `Defaulted`, `Repayment Due`, `Fully Funded`... |
    | Lifecycle, developer portal | `IssuanceStatusBadge (Developer)` | `Status=BookBuilding`, `PendingDrawdown`, `Reimbursed`... |
    | Lifecycle, admin only | `IssuanceStatusBadge (Internal)` | `Status=OnHold`, `Dispute`, `Rejected`... |
-   | Attribute or state outside the lifecycle (Verified, KYC complete, Pending review, Expired) | `StatusPill` | `Tone`, `Variant=subtle` / `solid`, `HasIcon` |
+   | Attribute or state outside the lifecycle (Verified, KYC complete, Pending review, Expired) | `Tag` (np) | `Tone` by meaning, `Style=subtle` |
    | Category or metadata (sector عقاري, document type) | `Tag` (np) | `Tone`, `Style=filled` (max one) / `subtle` |
    | Applied filter the user can remove | `Tag Removable` (np) | always subtle |
    | Tier or ribbon on a deal image (مضمونة برهن, فرصة حصرية للمؤهلين, مغلقة بنجاح) | `dealTags` | `Type=Premium`, `RIO/White`, `RIO/Black`, `Closed`, `ClosedWhite`, `Basic`, `pros` |
    | Unread or presence, no number | `Badge Dot` | |
    | How many need attention | `Badge Count` (np) | |
    | Percentage change | `TrendBadge` | `Tone=positive` / `negative` |
+   - `StatusPill` is not a choice here: it appears only where a component already nests it (`Stat` delta, `CardDeal` status, `KYCTaskRow`, `NewsCard / Meta`).
    - Why: lifecycle copy and colour are locked by the Issuance Status Copy spec; a generic pill drifts from what support and notifications say.
 2. **Numbers**:
    - One headline KPI per tile (total invested, expected return) → `Stat` (`Size=lg` for a hero metric, `HasDelta=true` adds a `StatusPill` delta).

@@ -7,7 +7,7 @@ Make one quantitative point obvious and honest: the shape matches the data, the 
 
 ## When to use
 - Portfolio allocation and returns over time (app), deal funding and repayment analytics (web), operational dashboards (back-office).
-- Not for: a single number (use `Stat`), a lookup fact (use `KeyValue`), a categorical status (use `StatusPill` / `IssuanceStatusBadge (Investor)`).
+- Not for: a single number (use `Stat`), a lookup fact (use `KeyValue`), a categorical status (use `Tag` / `IssuanceStatusBadge (Investor)`).
 
 ## Picking the chart
 

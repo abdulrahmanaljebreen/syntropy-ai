@@ -3,6 +3,8 @@
 
 > Agent note: this guide mirrors the Figma doc page. Where it conflicts with the Syntropy rules (Western digits, currency after the amount, direction never a code parameter, semantic tokens only), the rules win.
 
+> **Owner decision (December 2026):** Tag covers categories and also states or attributes outside the deal lifecycle (Verified, Pending review), with `Style=subtle`. Deal lifecycle statuses stay IssuanceStatusBadge. Where the Figma text below says otherwise, this wins.
+
 # Tag
 
 Figma: [04a. Tag](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=69-911) · Family: 04 Data Display · Status: stable · Version 2.0.0 · Updated 2026-05-26
@@ -19,19 +21,19 @@ Small pill-shaped indicators for displaying status, category, classification, or
 
 ### Tag
 
-Small static pill that labels a category or short metadata with one of six semantic tones (sector, investor classification, document type, risk level). It is display-only and never interactive.
+Small static label for a category (sector, document type, risk level) or for a state or attribute outside the deal lifecycle (Verified, KYC complete, Pending review), with one of six semantic tones. It is display-only and never interactive.
 
 Level: atom · Part of: Tag Group, CardDeal
 
 Use when:
 - Sector or asset-class label on a CardDeal, such as عقاري
+- State or attribute outside the deal lifecycle (Verified, KYC complete, Pending, Approved, Expired), Style=subtle with the Tone by meaning
 - Investor classification or document type in a list row or Table / Cell
 - Risk level or short metadata next to a deal title
 - Up to one Style=filled primary tag plus subtle secondary tags on a card
 
 Don't use when:
 - A deal or issuance lifecycle status (Raising, Funded, Late, Defaulted): use IssuanceStatusBadge (Investor)
-- An attribute label such as Verified, KYC complete or Sharia-certified with an optional icon: use StatusPill
 - A filter or selection the user can remove: use Tag Removable
 - A deal tier or marketing ribbon (Premium, Basic, Closed): use dealTags
 - Anything tappable that navigates: use Button or Link
@@ -61,7 +63,7 @@ Use when:
 
 Don't use when:
 - A static label the user cannot remove: use Tag
-- A status or attribute label: use StatusPill
+- A status or attribute label: use Tag
 - Selecting a Saudi region chip in a selector: use RegionChip inside ProvinceSelector
 - A toggle between options: use SegmentedControl_2 (or _3/_4/_5)
 

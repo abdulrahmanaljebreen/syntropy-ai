@@ -10,6 +10,7 @@ One rule set for Syntropy output. AI agents run it on what they just wrote; CI r
 | `no-raw-color` | error | css, html, js, dart | hex, `rgb()`, `hsl()`, Dart `Color(0xFF...)`, `Color.fromARGB`, `Color.fromRGBO` whose value IS a token value | the matching token, semantic first, picked by context (`color` → `text/*`, `background` → `bg/*`, `border` → `border/*`, Flutter `TextStyle` → `text/*`, `Container`/`BoxDecoration` → `bg/*`) |
 | `off-palette-color` | error | css, html, js, dart | a color that exists nowhere in the token set (any mode) | nearest semantic token by color distance |
 | `no-raw-spacing` | warning, error when off-scale | css, html, js, dart | px in `padding`, `margin`, `gap`, `inset`, `top/bottom/left/right`; JS style objects; Tailwind `p-[13px]`; Dart `EdgeInsets.*`, `SizedBox(height:)` | `space/*` by value (`none 0, 2xs 2, xs 4, sm 8, md 12, lg 16, xl 20, 2xl 24, 3xl 32, 4xl 48, 5xl 64`); off-scale values name the two nearest steps |
+| `flat-spacing` | warning | css, html, js, dart | one value covering 80% or more of the gaps in a file with 8 or more: CSS `gap` / `row-gap`, Tailwind `gap-*` / `space-y-*`, Dart `SizedBox(height:)` / `spacing:`. Reported once, at the first gap | heading to content < item to item < group to group, steps from the spacing rhythm table |
 | `no-raw-radius` | warning | css, html, js, dart | px `border-radius`, `borderRadius`, Tailwind `rounded-[12px]`, Dart `BorderRadius.circular`, `Radius.circular` | `radius/*` by value (20 → `radius/default`) |
 | `physical-direction` | error | css, html, js, dart | `margin-left`, `padding-right`, `left:`, `border-left`, `border-top-left-radius`, `text-align: left`, `float: right`; JS `marginLeft`, `textAlign: 'right'`; Tailwind `ml- mr- pl- pr- left- right- text-left text-right rounded-l- rounded-tr- border-l- float-left`; Dart `EdgeInsets.only(left:)`, `EdgeInsets.fromLTRB`, `Alignment.centerLeft`, `Positioned(left:)`, `TextAlign.left`, `BorderRadius.only(topLeft:)`, `Border(left:)` | logical twin: `margin-inline-start`, `ms-`, `ps-`, `text-start`, `rounded-s-`, `EdgeInsetsDirectional.only(start:)`, `EdgeInsetsDirectional.fromSTEB`, `AlignmentDirectional.centerStart`, `PositionedDirectional`, `TextAlign.start` |
 | `no-em-dash` | error | all | U+2014 anywhere | comma, colon or full stop |
@@ -108,7 +109,7 @@ Clean: `نسبة صافي العائد 13.75% · 1,250.00 ر.س` and `.card { co
 | file | role |
 |---|---|
 | `index.mjs` | `lintSource`, `RULES`, kind inference, Markdown fences, suppressions |
-| `rules.mjs` | the 13 rules |
+| `rules.mjs` | the 14 rules |
 | `data.mjs` | loads tokens and the component manifest, builds indexes |
 | `color.mjs` | color parsing, WCAG contrast, color distance |
 | `util.mjs` | comment masking, offsets to line/column, bracket matching, edit distance |

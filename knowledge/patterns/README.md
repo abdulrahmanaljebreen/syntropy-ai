@@ -33,7 +33,7 @@ Read top to bottom. RTL is the canonical layout: "start" means the right edge in
 | 1. Status bar | OS status bar (no Syntropy component) | sits on the screen background |
 | 2. Top bar | `AppBar` with the `Type` that fits: `main screens` (tabs with wallet), `Inner screens` (back + title), `Small Title` (collapsed sticky), `Deal page` / `Deal page-collapsing` (deal detail), `Close Icon-Black` (modal flows), `Onboarding`. `Direction=RTL` for Arabic. Portfolio home may use `Header` (06a) instead | `bg/base`; `hasDivider` only when content scrolls under it |
 | 3. Optional page message | At most one `Banner` (page level) or one `Alert` (inline) | gap `space/lg` below |
-| 4. Content | Regions stacked vertically, each led by a `Section` (`Size=Lg` for page sections, `Md` for sub-sections) | content area `bg/base` on the `bg/surface` canvas; cards inside it `bg/elevated`; side padding `space/lg`; gap between regions `space/2xl`; gap inside a region `space/md` |
+| 4. Content | Regions stacked vertically, each led by a `Section` (`Size=Lg` for page sections, `Md` for sub-sections) | content area `bg/base` on the `bg/surface` canvas; cards inside it `bg/elevated`; side padding `space/lg`; gap between regions `space/2xl`; `Section` header to its content `space/sm`; item to item inside a region `space/md` |
 | 5. Primary action | One `Button` `Variant=primary` `Size=lg`, full width, in a sticky footer for task screens | footer padding `space/lg` sides and top, plus the device safe-area inset at the bottom; surface `bg/base` with a `Scroll shadow` `Position=bottom` when content scrolls under it |
 | 6. Bottom navigation | `TabBar` (4 tabs) or `TabBar (3-tab)` on top-level screens only; never together with a sticky CTA | the bar already reserves the home-indicator inset |
 
@@ -50,8 +50,8 @@ Elevation ladder, back to front: `bg/surface` → `bg/base` → `bg/elevated`. E
 ### Rules
 1. One `Button` `Variant=primary` per screen. The escape action is `Variant=secondary` or `Variant=text`, same `Size`.
    Why: two primaries make the user read both labels; many pick neither.
-2. Side padding is `space/lg`; sections are `space/2xl` apart; never hand-pick pixel values.
-   Why: one rhythm across every screen; values live in `resolved.json`.
+2. Side padding is `space/lg`; sections are `space/2xl` apart; a header sits closer to its content than the items sit to each other; never hand-pick pixel values.
+   Why: one rhythm across every screen, and groups read as groups; values live in `resolved.json`.
 3. The sticky CTA sits above the safe-area inset and never covers the last content row: add bottom padding equal to the footer height to the scroll content.
    Why: the last fee or disclosure line must stay readable.
 4. Every screen ships five states: loading (`SkeletonLine`, `SkeletonBlock`, `SkeletonAvatar` matching the real layout), empty (`EmptyState`), error, success, disabled. Show skeletons only after 200ms.

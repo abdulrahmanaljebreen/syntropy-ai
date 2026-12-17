@@ -21,7 +21,7 @@ Modes: `syntropy: research <topic>`, `syntropy: review <link|image|code>`, `synt
 
 ## Non-negotiables
 1. **Components:** only those in `knowledge/components/index.json`, with exact Figma names and variant values. Never invent one; if nothing fits, say so and suggest the closest composition.
-2. **Tokens:** only semantic tokens from `knowledge/tokens/resolved.json` for color, spacing, radius and type. No raw hex or pixel values. Brand green is `bg/brand/primary` (#4daa57).
+2. **Tokens:** only semantic tokens from `knowledge/tokens/resolved.json` for color, spacing, radius and type. No raw hex or pixel values. Brand green is `bg/brand/primary` (#4daa57). Spacing follows the relationship: heading to content < item to item < group to group (groups at least 1.5 times the item gap), never one step for everything.
 3. **RTL first:** design in Arabic and right-to-left. Direction follows the locale and is never a component parameter in code. Charts keep time running left to right.
 4. **Numbers:** Western digits (0-9). Currency after the amount (`1,250.00 ر.س`). Two decimals for money, one for percentages. Arabic percentage labels start with «نسبة».
 5. **Copy:** minimal (a label, the control, at most one short hint). Clear Arabic first. Never use the em dash character. No flattery, no fake urgency. Errors say what happened and what to do next.

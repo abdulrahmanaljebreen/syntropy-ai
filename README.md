@@ -45,6 +45,7 @@ For the skills in Cursor, Codex, Copilot and Gemini CLI: `npx skills add abdulra
 | `/syntropy research KYC document upload` | References from Lazyweb, Refero, Mobbin, mapped to Syntropy |
 | `/syntropy review <Figma link, image, URL or file>` | Heuristics, states, accessibility, copy, compliance, lint |
 | `/syntropy explain CardDeal` | What it is, when to use it, variants, tokens, example |
+| `/syntropy feedback` | Reports a mistake or idea to the [feedback list](https://app.notion.com/p/521333af0f8046cb89a6692368be729c) |
 
 In agents without slash commands, write `syntropy:` instead of `/syntropy`.
 
@@ -59,7 +60,7 @@ In agents without slash commands, write `syntropy:` instead of `/syntropy`.
 | `knowledge/research/`, `knowledge/links/` | Research tool guides and 181 verified links |
 | `knowledge/examples/` | 422 reference images |
 | `mcp/` | Syntropy MCP server (10 tools) |
-| `lint/` | syntropy-lint (13 rules): `node lint/cli.mjs <files>` |
+| `lint/` | syntropy-lint (14 rules): `node lint/cli.mjs <files>` |
 | `dist/` | Claude.ai skill zips, project kit, Figma Make guidelines, product-repo snippet |
 | `docs/reviews/` | Open findings and decisions for the design system team |
 

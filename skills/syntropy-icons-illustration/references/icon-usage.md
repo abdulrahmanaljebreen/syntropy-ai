@@ -1,6 +1,6 @@
 # Icon usage
 
-How to size, colour, label and mirror Syntropy icons. Open this whenever you place an icon in a Safqah screen, a component slot (`Button` `Icon leading`, `IconButton` `Icon`, `StatusPill` `icon`, `CardInfo` `Icon`) or code.
+How to size, colour, label and mirror Syntropy icons. Open this whenever you place an icon in a Safqah screen, a component slot (`Button` `Icon leading`, `IconButton` `Icon`, `Alert` icon, `CardInfo` `Icon`) or code.
 
 ## Rules
 1. Use icons from the Syntropy Icons library only: Streamline Sharp Line, named `Icon / kebab-case-slug` (`Icon / wallet`, `Icon / money-out`). All 636 are usable; in another Figma file, copy unpublished ones (344) from the Icons file.
@@ -46,7 +46,7 @@ How to size, colour, label and mirror Syntropy icons. Open this whenever you pla
 | On `Button` `Variant=primary` | `icon/on-brand` (the component sets it) |
 | On `bg/inverse` (tooltip, dark block) | `icon/inverse` |
 | Brand accent (selected option check) | `icon/brand/primary` |
-| Status (Alert, StatusPill, toast) | `icon/success`, `icon/warning`, `icon/error`, `icon/info`, `icon/progress` |
+| Status (Alert, Banner, toast) | `icon/success`, `icon/warning`, `icon/error`, `icon/info`, `icon/progress` |
 
 Status icon choice: success `check-circle`, warning `alert-triangle`, error `alert-circle` (or `dangerous` for blocking failures), info `info`, defaulted deal `defaulted`, help `help-circle`.
 

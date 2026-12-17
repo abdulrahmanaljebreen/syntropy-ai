@@ -31,7 +31,7 @@ Every Safqah screen is designed and built in all the states it can be in, not on
 | 15 | First use | feature never used | `EmptyState` with a teaching line, `CardInfo`, or `Carousel` intro (no auto-advance) | one first action; skippable; not repeated after dismissal |
 | 16 | Permission denied (OS) | notifications, camera for KYC | `BottomSheet` primer before the OS prompt; after denial `Banner Tone=info` or `CardInfo` «فتح الإعدادات» | benefit explained; unrelated features never blocked |
 | 17 | Not eligible or restricted | KYC incomplete, classification limits, AML restriction | `Alert Tone=info` or `Tone=warning`, link to `KYCStep` | what is restricted, why in one line, how to resolve |
-| 18 | Closed or expired | deal funded or closed, reservation expired | `StatusPill Tone=neutral` «مغلقة»; `EmptyState` with alternatives | no dead buttons; alternatives offered |
+| 18 | Closed or expired | deal funded or closed, reservation expired | `Tag Tone=neutral` «مغلقة»; `EmptyState` with alternatives | no dead buttons; alternatives offered |
 | 19 | Maintenance or degraded | partial outage | `Banner Tone=warning` | which feature, until when |
 
 Warnings use the warning tone; red (`Tone=error`) only for real failures or critical states.
@@ -58,7 +58,7 @@ Warnings use the warning tone; red (`Tone=error`) only for real failures or crit
 | 15 | First use | | | EmptyState / CardInfo | |
 | 16 | Permission denied | | | BottomSheet primer / Banner | |
 | 17 | Not eligible | | | Alert + KYCStep | |
-| 18 | Closed / expired | | | StatusPill Tone=neutral | |
+| 18 | Closed / expired | | | Tag Tone=neutral | |
 | 19 | Maintenance | | | Banner Tone=warning | |
 ```
 

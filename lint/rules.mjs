@@ -359,6 +359,72 @@ const noRawSpacing = {
   },
 };
 
+// Gaps between siblings, vertical or both axes. Padding and horizontal-only
+// gaps say nothing about grouping, so they are left out.
+const GAP_MIN = 8;
+const GAP_SHARE = 0.8;
+
+function gapValues(ctx) {
+  const scale = ctx.data.space;
+  const byPx = (px) => scale.find((t) => t.px === px)?.name ?? `${px}px`;
+  const byKey = (key) => scale.find((t) => t.name === `space/${key.toLowerCase()}`)?.name;
+  const read = (v) => {
+    const tok = v.match(/space[-/]([a-z0-9]+)/i);
+    if (tok) return byKey(tok[1]);
+    const px = v.match(/^['"]?(\d+(?:\.\d+)?)(?:px)?['"]?$/);
+    return px ? byPx(parseFloat(px[1])) : null;
+  };
+  const out = [];
+  const add = (offset, name) => {
+    if (name && name !== 'space/none' && name !== '0px') out.push({ offset, name });
+  };
+  if (ctx.kind === 'css' || ctx.kind === 'html' || ctx.kind === 'js') {
+    const re = /(?<![\w.#$-])(?:gap|row-gap|rowGap)\s*:\s*([^;,{}\n]+)/g;
+    for (const r of cssRegions(ctx)) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(r.text))) add(r.base + m.index, read(m[1].trim().split(/\s+/)[0]));
+    }
+    for (const t of classTokens(ctx)) {
+      const m = splitVariant(t.cls).base.match(/^(?:gap|gap-y|space-y)-(?:\[(\d+(?:\.\d+)?)px\]|([a-z0-9.]+))$/);
+      if (!m) continue;
+      // Syntropy preset keys first (gap-md), then default Tailwind numbers (gap-3 = 12px).
+      const name = m[1] ? byPx(parseFloat(m[1])) : byKey(m[2]) ?? (/^\d/.test(m[2]) ? byPx(parseFloat(m[2]) * 4) : null);
+      add(t.offset, name);
+    }
+  }
+  if (ctx.kind === 'dart') {
+    const re = /\bSizedBox\(\s*height\s*:\s*([\w.]+)\s*,?\s*\)|\b(?:spacing|mainAxisSpacing|runSpacing)\s*:\s*([\w.]+)/g;
+    let m;
+    while ((m = re.exec(ctx.code))) {
+      const v = m[1] ?? m[2];
+      const tok = v.match(/space([A-Z0-9]\w*)$/);
+      add(m.index, tok ? byKey(tok[1]) : /^\d+(?:\.\d+)?$/.test(v) ? byPx(parseFloat(v)) : null);
+    }
+  }
+  return out;
+}
+
+const flatSpacing = {
+  id: 'flat-spacing',
+  severity: 'warning',
+  description: 'One gap value covers most of the gaps in a file, so groups do not read as groups.',
+  appliesTo: CODE,
+  check(ctx) {
+    if (isTokenFile(ctx.filename)) return;
+    const gaps = gapValues(ctx);
+    if (gaps.length < GAP_MIN) return;
+    const count = new Map();
+    for (const g of gaps) count.set(g.name, (count.get(g.name) || 0) + 1);
+    const [name, n] = [...count].sort((a, b) => b[1] - a[1])[0];
+    if (n / gaps.length < GAP_SHARE) return;
+    ctx.report(
+      Math.min(...gaps.filter((g) => g.name === name).map((g) => g.offset)),
+      `flat spacing: ${n} of ${gaps.length} gaps use ${name}, so groups do not read as groups. Keep heading to content < item to item < group to group, with groups at least 1.5 times the item gap (syntropy-foundations, Spacing rhythm)`,
+    );
+  },
+};
+
 const noRawRadius = {
   id: 'no-raw-radius',
   severity: 'warning',
@@ -649,7 +715,9 @@ function* componentRefs(ctx) {
 
 // Closest manifest name: exact last segment ("RecommendationRow" ->
 // "Reinvest / RecommendationRow"), otherwise edit distance with a bonus when
-// one name contains the other ("RadioOption" -> "Radio").
+// one name contains the other ("RadioOption" -> "Radio"). The bonus never beats
+// a one or two letter typo, so "CardDael" stays CardDeal even when Figma has a
+// component that ends in a short common word ("Goal / Card").
 function suggestComponent(data, name) {
   const t = normalizeName(name);
   let best = null;
@@ -658,7 +726,7 @@ function suggestComponent(data, name) {
     const last = normalizeName(c.name.split('/').pop());
     let score = Math.min(levenshtein(t, key), levenshtein(t, last));
     if (last === t) score = -1;
-    else if ((last.length >= 4 && (t.includes(last) || last.includes(t))) || (t.length >= 4 && key.includes(t))) score -= 3;
+    else if ((last.length >= 4 && (t.includes(last) || last.includes(t))) || (t.length >= 4 && key.includes(t))) score = Math.min(score, Math.max(score - 3, 2.5));
     if (score < bestScore) {
       bestScore = score;
       best = c.name;
@@ -879,6 +947,7 @@ const contrast = {
 export const RULE_IMPLS = [
   noRawColor,
   noRawSpacing,
+  flatSpacing,
   noRawRadius,
   offPalette,
   physicalDirection,

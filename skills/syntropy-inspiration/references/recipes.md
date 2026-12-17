@@ -37,7 +37,7 @@ Every recipe starts the same way: write the question in one sentence, then check
 - Tools: Nicelydone (or Refero web), SaaSFrame (browser).
 - Queries: `admin data table with filters, status badges and bulk actions`; `record detail side panel with activity log`.
 - Extract: default columns, sort, filters, bulk actions, row action placement, detail view (drawer vs page), empty and loading states.
-- Lands in: `Table / Toolbar`, `Table / HeaderCell`, `Table / Cell`, `Table / ActionCell`, `Pagination`, `Filter menu`, `Drawer`, `StatusPill`, `SkeletonLine`.
+- Lands in: `Table / Toolbar`, `Table / HeaderCell`, `Table / Cell`, `Table / ActionCell`, `Pagination`, `Filter menu`, `Drawer`, `Tag`, `SkeletonLine`.
 
 ## 6. Arabic RTL check of a pattern
 - Question: "Does this pattern survive mirroring and Arabic text?"
@@ -92,7 +92,7 @@ Every recipe starts the same way: write the question in one sentence, then check
 - Tools: Mobbin flows, Refero flows.
 - Queries: `withdraw money from investment account to bank`; `withdraw money to bank account with review and estimated arrival`.
 - Extract: destination shown with the amount, withdraw-all shortcut, fee line, arrival estimate, status after submit.
-- Lands in: `Input Amount`, `WalletChip`, `ListItem` (bank row), `Link`, `KeyValue`, `StatusPill`, `Toast`. Suggest reinvesting at payout time, never as a blocker on the withdraw screen.
+- Lands in: `Input Amount`, `WalletChip`, `ListItem` (bank row), `Link`, `KeyValue`, `Tag`, `Toast`. Suggest reinvesting at payout time, never as a blocker on the withdraw screen.
 
 ## 14. Notifications and permission
 - Question: "When and how do we ask for push permission, and how do users control it?"
@@ -120,13 +120,13 @@ Every recipe starts the same way: write the question in one sentence, then check
 - Tools: Mobbin screens, Refero screens.
 - Queries: `transaction history list grouped by month with incoming payments`; `dividend payout history list with dates and amounts`.
 - Extract: grouping, status per payout, upcoming vs paid, totals.
-- Lands in: `Payouts cell`, `Distribution-schedule`, `Section`, `StatusPill`, `Reinvest / MaturityRecap`.
+- Lands in: `Payouts cell`, `Distribution-schedule`, `Section`, `Tag`, `Reinvest / MaturityRecap`.
 
 ## Funded percentage (worked mini recipe)
 - Question: «كيف تعرض منصات الاستثمار السعودية نسبة التمويل للفرصة؟» / "How do Saudi investing platforms show funded percentage?"
 - Tools: browser (Stake, Manafa, Raqamyah, Sukuk, Lendo public opportunity pages), Mobbin screens (`crowdfunding deal card with funding progress bar and percent funded`).
 - Extract: bar vs number, percent vs amount raised, investor count, closed state, what happens at 100%.
-- Lands in: `ProgressBar` or `MilestoneProgress` inside `CardDeal`, label «نسبة التمويل» with `65.0%`, `StatusPill` for closed. No fake scarcity ("only 2 shares left") unless it is the real backend number.
+- Lands in: `ProgressBar` or `MilestoneProgress` inside `CardDeal`, label «نسبة التمويل» with `65.0%`, `Tag` for closed. No fake scarcity ("only 2 shares left") unless it is the real backend number.
 
 ## Sources
 - Research guides and real queries, 2026-10-15 (Refero, Mobbin, Lazyweb)

@@ -32,7 +32,7 @@ Use when:
 Don't use when:
 - Lookup details in a list (issuance ID, maturity, profit rate): use KeyValue
 - A value over time: use Chart / Line or Chart / KPI strip
-- A categorical status: use StatusPill
+- A categorical status: use Tag
 - Funding progress toward a target: use ProgressBar
 - The portfolio balance header with hide toggle: use PortfolioHeader
 

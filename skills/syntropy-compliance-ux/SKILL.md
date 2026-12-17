@@ -33,7 +33,7 @@ Make every Safqah screen that touches money, personal data or a regulated claim 
     Why: PDPL Art. 25; SAMA Advertising Art. 11.
 11. **OS permission prompts sit behind a primer.** A primer (`BottomSheet` or screen) at the moment of need, with what it enables, a concrete benefit and equal «السماح» / «ليس الآن». Never on first launch, never a repeat in the same session, at most one later re-ask.
     Why: informed consent (PDPL Art. 13); "Nagging".
-12. **Sharia seal only on approved deals; «إعرف أكثر» opens the decision.** `ShariaDisclosure` once on the deal page; `ComplianceBadge` Type=Shariah and Type=CMA on summaries. Every «إعرف أكثر» opens the committee decision (`{committee_name}`, `{decision_ref}`, `{decision_date}`) or the licence (`{licence_no}`). Pending, withdrawn or draft deal: seal hidden, `StatusPill` Tone=warning. Approved strings verbatim.
+12. **Sharia seal only on approved deals; «إعرف أكثر» opens the decision.** `ShariaDisclosure` once on the deal page; `ComplianceBadge` Type=Shariah and Type=CMA on summaries. Every «إعرف أكثر» opens the committee decision (`{committee_name}`, `{decision_ref}`, `{decision_date}`) or the licence (`{licence_no}`). Pending, withdrawn or draft deal: seal hidden, `Tag` Tone=warning. Approved strings verbatim.
     Why: CMA Shariah Governance Instructions Art. 2(c)(1), 3, 8; a seal is a legal claim.
 13. **No interest wording.** Never «فائدة», "interest", "APR", "loan", "borrower", "lender", "bond", and no «حلال» as a marketing adjective. Use «نسبة الربح», «العائد المتوقع», «صكوك», «مرابحة», «مستثمر».
     Why: glossary rule 2; conventional-lending words imply riba and undermine the Sharia claim.
@@ -80,7 +80,7 @@ Make every Safqah screen that touches money, personal data or a regulated claim 
 | --- | --- | --- |
 | Sharia statement on the deal page | `ShariaDisclosure` once, near the summary | A seal on every card, button and sheet |
 | Sharia and CMA status on a summary or calculator | `ComplianceBadge` Type=Shariah + Type=CMA side by side, below the numbers, above R1 | `ShariaDisclosure` squeezed into a sheet; a redrawn seal |
-| Deal with pending or withdrawn Sharia approval | Seal hidden + `StatusPill` Tone=warning «بانتظار اعتماد اللجنة الشرعية» | Seal shown "because the platform is Sharia compliant" |
+| Deal with pending or withdrawn Sharia approval | Seal hidden + `Tag` Tone=warning «بانتظار اعتماد اللجنة الشرعية» | Seal shown "because the platform is Sharia compliant" |
 | Confirm an investment on mobile | `BottomSheet` + `Sheet Content / Summary` with `KeyValue` rows, fees, net, R1 above one primary `Button` | `Dialog` with two primaries; fees on the next screen |
 | Show the money breakdown | `KeyValue` (Emphasis=strong on net rows) or `Calculator / Results card` (check library availability) | One large gross number |
 | Show a deal's risks | «المخاطر» section with `Accordion` or `List`, one line each, link to full text | One collapsed "Disclaimer" at the bottom; `Tooltip` |

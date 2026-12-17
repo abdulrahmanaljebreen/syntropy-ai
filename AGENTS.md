@@ -21,7 +21,7 @@ Modes: `syntropy: research <topic>`, `syntropy: review <link|image|code>`, `synt
 
 ## Non-negotiables
 1. **Components:** only those in `knowledge/components/index.json`, with exact Figma names and variant values. Never invent one; if nothing fits, say so and suggest the closest composition.
-2. **Tokens:** only semantic tokens from `knowledge/tokens/resolved.json` for color, spacing, radius and type. No raw hex or pixel values. Brand green is `bg/brand/primary` (#4daa57).
+2. **Tokens:** only semantic tokens from `knowledge/tokens/resolved.json` for color, spacing, radius and type. No raw hex or pixel values. Brand green is `bg/brand/primary` (#4daa57). Spacing follows the relationship: heading to content < item to item < group to group (groups at least 1.5 times the item gap), never one step for everything.
 3. **RTL first:** design in Arabic and right-to-left. Direction follows the locale and is never a component parameter in code. Charts keep time running left to right.
 4. **Numbers:** Western digits (0-9). Currency after the amount (`1,250.00 ر.س`). Two decimals for money, one for percentages. Arabic percentage labels start with «نسبة».
 5. **Copy:** minimal (a label, the control, at most one short hint). Clear Arabic first. Never use the em dash character. No flattery, no fake urgency. Errors say what happened and what to do next.
@@ -48,7 +48,7 @@ Skills with the full detail are in `skills/` (start with `skills/syntropy/SKILL.
 
 ## Tools
 - **Syntropy MCP server** (if connected): `start_intake`, `search_components`, `get_component`, `find_tokens`, `search_icons`, `get_pattern`, `get_guideline`, `find_links`, `research_plan`, `lint_ui`. Setup: `mcp/README.md`.
-- **Lint** before handing over code or copy: `node lint/cli.mjs <files>` (13 rules: raw colors, off-scale spacing, physical left/right, em dash, Eastern digits, currency position, unknown components, fake urgency, contrast and more).
+- **Lint** before handing over code or copy: `node lint/cli.mjs <files>` (14 rules: raw colors, off-scale and flat spacing, physical left/right, em dash, Eastern digits, currency position, unknown components, fake urgency, contrast and more).
 - **Figma**: the Syntropy design system file `a7Z956YZy9n6f9uz5DK16Y` and Icons file `DDI9ObV7rOP82XQ3OJzogv`. This repo reads both every night, published and unpublished components alike, so `knowledge/` is current; open the files directly only for something newer. Read design system pages only. A component that is not published is still used by its exact name; only in another Figma file does it need its published route or a copy from the Syntropy file (`skills/syntropy-components/references/unpublished.md`).
 
 ## Working in a Safqah code repo

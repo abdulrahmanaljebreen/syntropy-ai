@@ -98,7 +98,7 @@ Fast answers: what a person asks for, and the exact Syntropy token. Open this fi
 | Success banner background | `bg/success-subtle` |
 | Info banner background | `bg/info-subtle` |
 | Progress / milestone background | `bg/progress-subtle` |
-| Solid status badge | `StatusPill` `Variant=solid` (`bg/error`, `bg/info`...), prefer `Variant=subtle` |
+| Solid status label | `Tag` `Style=filled` (`bg/error`, `bg/info`...), prefer `Style=subtle` |
 | Destructive button | `Button` `Variant=destructive` (uses error family) |
 
 ## Type
@@ -123,7 +123,8 @@ Fast answers: what a person asks for, and the exact Syntropy token. Open this fi
 | List item padding | `space/md` |
 | Component padding / screen side margin | `space/lg` |
 | Card padding | `space/xl` |
-| Gap between sections | `space/2xl` |
+| Heading to its content | `space/sm` (8), less than the gap between its items |
+| Gap between groups or sections | `space/2xl` |
 | Card radius (featured) | `radius/default` |
 | Button / standard card radius | `radius/lg` |
 | Input radius | `radius/md` |

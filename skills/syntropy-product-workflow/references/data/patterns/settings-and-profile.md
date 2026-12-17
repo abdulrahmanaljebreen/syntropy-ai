@@ -22,7 +22,7 @@ Let investors find and change anything about their account in two taps, see what
 | # | Slot | Component + key props | Tokens and notes |
 |---|---|---|---|
 | 1 | Top bar | `AppBar` `Type="main screens"` or `Inner screens` `Direction=RTL`, title «الإعدادات» | |
-| 2 | Identity | `ListItem` `Has leading=true` (`Avatar` `Type=Initials` `Size=lg` `Shape=Circle`), title = full name, description = masked phone, `Has label=true` with `StatusPill` `Tone=success` «موثّق» (or `Tone=warning` «مطلوب إجراء»), `Has chevron=true` | Qualified investors: `dealTags` qualified badge or `StatusPill` `Tone=brand` «مستثمر مؤهل» |
+| 2 | Identity | `ListItem` `Has leading=true` (`Avatar` `Type=Initials` `Size=lg` `Shape=Circle`), title = full name, description = masked phone, `Has label=true` with `Tag` `Tone=success` «موثّق» (or `Tone=warning` «مطلوب إجراء»), `Has chevron=true` | Qualified investors: `dealTags` qualified badge or `Tag` `Tone=brand` «مستثمر مؤهل» |
 | 3 | Action needed (conditional) | `Banner` `Tone=warning` `Style=Outlined` `showButton=true` «انتهت صلاحية الهوية» / «تحديث» | One banner |
 | 4 | Relationship manager (qualified) | `CardInfo` `Type=Avatar` `Tone=Neutral` with the RM name and «تواصل» | Qualified only |
 | 5 | Group: account | `Section` `Size=Sm` «الحساب» + `ActionList` `Style=Grouped`: «البيانات الشخصية», «الملف الاستثماري», «الحسابات البنكية», «المستندات» (`ListItem` `Has leading` icon, `Has chevron`) | Gap `space/2xl` between groups |

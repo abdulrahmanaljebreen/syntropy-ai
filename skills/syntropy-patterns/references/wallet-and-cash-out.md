@@ -32,7 +32,7 @@ Show what money is available and where it sits, let the investor move it to thei
 | 2 | Balance | `Stat` `Size=lg` `Layout=vertical` label «الرصيد المتاح» with the value from `MoneyAmount` `Size=lg` `Tone=default`; `BalanceToggle` `State=Show/Hide` beside it | Padding `space/lg`. Masked shows ••••• |
 | 3 | Breakdown | `KeyValue` `Layout=horizontal` `Size=md`: «محجوز لاستثمارات قيد التنفيذ», «قيد التحويل إلى البنك» | Only rows with a value |
 | 4 | Actions | `ButtonGroup` `Orientation=horizontal` `Spacing=default`: «سحب» (`Variant=secondary`) and «إيداع» (`Variant=primary`) | One primary |
-| 5 | Bank account | `Section` `Size=Md` «الحساب البنكي» + `ActionList` `Style=Grouped` with one `ListItem` (`Has leading` bank icon, title = bank name, description = masked IBAN `SA•• •••• 7519`, `Has label` with `StatusPill` `Tone=success` «موثّق», `Has chevron`) | |
+| 5 | Bank account | `Section` `Size=Md` «الحساب البنكي» + `ActionList` `Style=Grouped` with one `ListItem` (`Has leading` bank icon, title = bank name, description = masked IBAN `SA•• •••• 7519`, `Has label` with `Tag` `Tone=success` «موثّق», `Has chevron`) | |
 | 6 | Activity | `Section` `Size=Md` «العمليات» `Has action` «عرض الكل» + `List` `Style=Divided` of `ListItem` rows (title, date, `Has value` amount with sign: `+1,250.00 ر.س` / `-5,000.00 ر.س`) | Sign plus colour, never colour alone |
 
 ## Layout recipe: withdraw
@@ -53,7 +53,7 @@ Review: `BottomSheet` with `Sheet Content / Summary` (`KeyValue` «المبلغ�
 
 | Slot | Component + key props | Notes |
 |---|---|---|
-| Status on the account row | `ListItem` with `StatusPill` `Tone=warning` «مطلوب إجراء» | Warning, not error |
+| Status on the account row | `ListItem` with `Tag` `Tone=warning` «مطلوب إجراء» | Warning, not error |
 | Explanation | `Alert` `Tone=warning` `Style=Filled` «اسم صاحب الحساب لا يطابق اسمك في الهوية» + `showButton` «حل المشكلة» | One alert on the wallet screen |
 | Fix screen | `Section` `Size=Lg` «أرفق شهادة الآيبان» `Has description`; `Upload Button` with formats hint; `File Item with Progress` states; `Divider`; `Button` `Variant=text` «استخدام حساب آخر باسمك» | Two real options |
 | Waiting | `KYCTaskRow`-style status or `Alert` `Tone=info` «نراجع الشهادة خلال يومي عمل» | Resumable from the wallet |

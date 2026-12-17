@@ -118,10 +118,14 @@ Dark mode: `bg/surface` and `bg/base` are the same (#121614). Only `bg/elevated`
 | List item padding, related items | `space/md` (12) |
 | Component padding, screen side margin (mobile) | `space/lg` (16) |
 | Card padding | `space/xl` (20) |
-| Gap between sections | `space/2xl` (24) |
+| Heading to its content | `space/sm` (8), always less than the gap between its items |
+| Gap between groups or sections | `space/2xl` (24), at least 1.5 times the item gap |
 | Major section break | `space/3xl` (32) |
 
+Rhythm: inside an item < heading to content < item to item < group to group. One step used for everything is flat, even when it is on the scale. Steps by density and padding by text size: `references/spacing-layout.md`, "Spacing rhythm".
+
 ## Self-check before answering
+- [ ] Spacing has rhythm: headings closer to their content than items are to each other, groups at least 1.5 times the item gap.
 - [ ] Every colour, size, space, radius and shadow is a named Syntropy token or text style, backticked, spelled exactly as in the data.
 - [ ] No primitive names, no raw hex or px in the recommendation (hex only when explaining a value).
 - [ ] No `#02AD4C`, `#0E849E` or any other non-token green.

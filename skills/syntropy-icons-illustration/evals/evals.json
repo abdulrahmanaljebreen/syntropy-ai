@@ -157,7 +157,7 @@
     {
       "id": 15,
       "prompt": "Which tone and icon for a late distribution status pill?",
-      "expected_output": "StatusPill Tone=warning, Variant=subtle, HasIcon=true with Icon / alert-triangle (or clock-important), icon/warning, label «متأخرة». Not error/red.",
+      "expected_output": "IssuanceStatusBadge (Investor) Status=Late (locked colour and copy, no icon added); if an icon is needed, Alert Tone=warning with Icon / alert-triangle, icon/warning. Not error/red.",
       "expectations": [
         "Uses the warning tone, not error",
         "Suggests Icon / alert-triangle or Icon / clock-important",

@@ -39,7 +39,7 @@ Elevation ladder, back to front: `bg/surface` → `bg/base` → `bg/elevated`. E
 ## Rules
 1. One `Button` `Variant=primary` per screen. The escape action is `Variant=secondary` or `Variant=text`, same `Size`.
    Why: two primaries make the user read both labels; many pick neither.
-2. Side padding is `space/lg`; sections are `space/2xl` apart; a header sits closer to its content than the items sit to each other; never hand-pick pixel values. Dense lists and low-density flows use their own row in syntropy-foundations, "Spacing rhythm".
+2. Side padding is `space/lg`; sections are `space/2xl` apart; a header sits closer to its content than the items sit to each other; buttons inside the content sit `space/lg` under the text or field above them; never hand-pick pixel values. Dense lists and low-density flows use their own row in syntropy-foundations, "Spacing rhythm".
    Why: one rhythm across every screen, and groups read as groups; values live in the token file.
 3. The sticky CTA sits above the safe-area inset and never covers the last content row: add bottom padding equal to the footer height to the scroll content.
    Why: the last fee or disclosure line must stay readable.

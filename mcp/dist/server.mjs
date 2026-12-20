@@ -36492,6 +36492,7 @@ var DEFAULT_ROOT = findRoot(here);
 var SERVER_INFO = { name: "syntropy", version: "0.1.0" };
 var FIGMA_FILE = "a7Z956YZy9n6f9uz5DK16Y";
 var MAX_CHARS = 6e3;
+var SPACING_RULE = "Spacing by relationship, without being asked: heading to content `space/sm` < item to item `space/md` < group to group `space/2xl`; text or last field to the buttons under it `space/lg` (`space/2xl` on spacious screens); label to a plain value or input `space/xs`, to a `Tag` or list `space/sm`.";
 var BLOCKED_PAGE_IDS = /* @__PURE__ */ new Set(["69:977"]);
 function createNodeStore(root = DEFAULT_ROOT) {
   const abs = (rel) => path.join(root, rel);
@@ -36822,7 +36823,7 @@ function buildTools(K) {
         if (topic) out.push(`- Stake "${label(intake.questions.find((q) => q.id === "stakes"), s)}": call \`get_guideline({ topic: "${topic}" })\`.`);
       }
       if (resolved.surface === "back-office") out.push("- Back-office: prefer Table, Toolbar, Stat and the web variants (`Direction=ltr` or `rtl` by locale).");
-      out.push("", "Rules that always apply: Syntropy components only, semantic tokens only, Arabic and RTL first, Western digits, minimal copy, no dark patterns.", "", answersJson);
+      out.push("", "Rules that always apply: Syntropy components only, semantic tokens only, Arabic and RTL first, Western digits, minimal copy, no dark patterns.", SPACING_RULE, "", answersJson);
       return ok(out.join("\n"));
     }
   );
@@ -37035,6 +37036,7 @@ function buildTools(K) {
       const lines = [`## Tokens for "${intent}"`, "", "| Token | Collection | Type | Value | Tag | Description |", "|---|---|---|---|---|---|"];
       for (const { name, t } of top) lines.push(`| \`${name}\` | ${t.collection} | ${t.type} | ${cell(fmt(t.value))} | ${t.tag || ""} | ${cell(firstLine(t.description, 140))} |`);
       lines.push("", "Source: `knowledge/tokens/resolved.json`. Use the token name in code and Figma; never the raw value.");
+      if (cats.some((c) => c.prefix === "space/")) lines.push("", SPACING_RULE);
       if (rows.length > 12) lines.push(`_${rows.length - 12} more weaker matches._`);
       return ok(lines.join("\n"));
     }
@@ -37491,7 +37493,7 @@ function createTools({ root = DEFAULT_ROOT, store: store2 } = {}) {
 function createServer({ root = DEFAULT_ROOT, store: store2 } = {}) {
   const { tools: tools2, knowledge: K } = createTools({ root, store: store2 });
   const server2 = new McpServer(SERVER_INFO, {
-    instructions: 'Syntropy is the Safqah design system (Arabic-first, RTL, Sharia-compliant investing). Start any design task with start_intake. Use only components from search_components/get_component and tokens from find_tokens. Lint code with lint_ui before handing over. When the person says the answer was wrong or types "syntropy: feedback", write a report in one code block (Summary, Type: Wrong component, Wrong token or colour, Copy or Arabic, Missing component or pattern, Install problem or Idea; Tool; What was asked; What the agent did; What it should be; Where) with no personal data. If a Notion tool is connected, create a page right away without asking in data source collection://ffc45944-aefb-4ed8-8669-ad368acbd013 (Summary = title, Type, Tool, Details = whole report, Link) and give the row link; otherwise ask them to paste it into the feedback list: https://app.notion.com/p/521333af0f8046cb89a6692368be729c'
+    instructions: 'Syntropy is the Safqah design system (Arabic-first, RTL, Sharia-compliant investing). Start any design task with start_intake. Use only components from search_components/get_component and tokens from find_tokens. Space by relationship without being asked: heading to content < item to item < group to group, and space/lg or more from text to the buttons under it. Lint code with lint_ui before handing over. When the person says the answer was wrong or types "syntropy: feedback", write a report in one code block (Summary, Type: Wrong component, Wrong token or colour, Copy or Arabic, Missing component or pattern, Install problem or Idea; Tool; What was asked; What the agent did; What it should be; Where) with no personal data. If a Notion tool is connected, create a page right away without asking in data source collection://ffc45944-aefb-4ed8-8669-ad368acbd013 (Summary = title, Type, Tool, Details = whole report, Link) and give the row link; otherwise ask them to paste it into the feedback list: https://app.notion.com/p/521333af0f8046cb89a6692368be729c'
   });
   for (const t of Object.values(tools2)) {
     server2.registerTool(t.name, {

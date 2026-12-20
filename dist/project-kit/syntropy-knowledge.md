@@ -21,7 +21,7 @@ Full map, regulators and glossary highlights: `references/safqah-context.md`.
 ## Hard rules: the 15 non-negotiables
 Each rule with why, looks like and does not look like: `references/non-negotiables.md`.
 1. **Components:** only Syntropy components, with exact Figma names and variant values (`Button`, `Variant=primary`, `Size=lg`). Never invent one; if nothing fits, say so and propose the closest composition. Why: the library is the contract between design and Flutter.
-2. **Tokens:** only semantic tokens for color, spacing, radius, type and shadow (`text/muted`, `space/lg`, `radius/default`). No raw hex or pixel values in output. Why: tokens carry Light and Dark and survive rebrands.
+2. **Tokens:** only semantic tokens for color, spacing, radius, type and shadow (`text/muted`, `space/lg`, `radius/default`). No raw hex or pixel values in output. Spacing follows the relationship without being asked: heading to content < item to item < group to group. Text to the buttons under it is `space/lg` or more; a label to the `Tag` or list under it is `space/sm`. Why: tokens carry Light and Dark and survive rebrands.
 3. **Brand green** is `#4daa57`, used only through `bg/brand/primary` (and its semantic siblings). Never introduce another brand color, gradient or hue, and never use the old greens `#02AD4C` or `#0E849E`. Why: one brand, one green.
 4. **RTL first:** design in Arabic, right-to-left, then the English LTR twin. Direction follows the locale (never a parameter in code); use start and end, not left and right; mirror directional icons only; charts keep time running left to right. Why: most users read Arabic.
 5. **Numbers:** Western digits 0-9 in both languages; currency after the amount (`1,250.00 ر.س`, `1,250.00 SAR`); two decimals for money, one for percentages; Arabic percentage labels start with «نسبة» (not for SAR amounts, not IRR «معدل»). Why: one unambiguous way to read money.
@@ -649,9 +649,9 @@ The `space/*` scale, how to pad components and separate sections, screen margins
 | `space/none` | 0 | Joined elements: segmented controls, toolbars, ButtonGroup seams |
 | `space/2xs` | 2 | Hairline: between visually tight elements, inside dense controls |
 | `space/xs` | 4 | Icon to its label, status dot to text, label to its input |
-| `space/sm` | 8 | Chip padding, dense list row gap, between tap targets, button to adjacent item |
+| `space/sm` | 8 | Chip padding, dense list row gap, button to button, between tap targets, label to the `Tag` under it |
 | `space/md` | 12 | List item vertical padding, item to item. Unsure? Use the rhythm table, not this step by default |
-| `space/lg` | 16 | Standard component padding, mobile screen side margin, field to field |
+| `space/lg` | 16 | Standard component padding, mobile screen side margin, field to field, text to the buttons under it |
 | `space/xl` | 20 | Card padding, distinct content blocks |
 | `space/2xl` | 24 | Gap between sections on a screen, top padding of a screen body |
 | `space/3xl` | 32 | Major section breaks, padding around heroes |
@@ -684,6 +684,12 @@ Rhythm rules:
    Why: the same padding looks cramped around a title and loose around a caption.
 4. **Components keep their built-in padding.** These rules set the space between components and inside your own layouts; never override a Syntropy component to fit them.
 5. **Forms** keep their own ladder: label to input `space/xs`, field to field `space/lg`, group to group `space/2xl`.
+6. **Text to its action:** the gap from the last line of text (or the last field) to the buttons under it is `space/lg`, or `space/2xl` at Low density. It is never smaller than the gap between the title and the text above it.
+   Why: a button has its own box, so a small gap looks glued to the sentence; the pause also says "read, then decide".
+7. **Label to what sits under it:** plain text value `space/xs`; a `Tag` or badge `space/sm`; a list `space/sm`, with the list items `space/md` apart (High density: `space/xs`, then `space/sm`).
+   Why: a tag starts at its border, not at its text, so it needs one step more than plain text to look equally close. Form inputs keep `space/xs` (rule 5).
+
+Set these gaps without being asked. Nobody should have to request space between text and a button.
 
 **Squint test:** blur the screen. If you can still count the groups, the rhythm works. If one value covers most of the gaps, it is flat: move headings one step closer and groups two steps apart.
 
@@ -697,6 +703,18 @@ Example, a back-office inbox with grouped cards (High density):
 | Group to group | `space/lg` | `space/xl` |
 | Toolbar to the list | `space/sm` | `space/xl` |
 
+Example, a back-office review card (Medium density): a title, one sentence, then Accept and Reject, with a details card under it:
+
+| Relationship | Wrong | Right |
+|---|---|---|
+| Card title to the sentence | `space/2xl` | `space/sm` |
+| Sentence to Accept and Reject | `space/xs` | `space/lg` |
+| Accept to Reject | `space/sm` | `space/sm` |
+| "Approval status" label to its `Tag` | `space/none` | `space/sm` |
+| "Risk factors" label to its list | `space/xs` | `space/sm` |
+| Risk factor to risk factor | `space/xs` | `space/md` |
+| Details row to the "Risk factors" group | `space/md` | `space/2xl` |
+
 Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96 have no semantic token and are reserved for desktop or large marketing surfaces.
 
 ## Common recipes
@@ -705,7 +723,8 @@ Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96
 | Card | `space/xl` padding (or `space/lg` on dense lists), `space/md` between rows inside |
 | List row | `space/md` vertical, `space/lg` horizontal, `space/md` between leading icon and text |
 | Form | label to input `space/xs`, input to helper `space/xs`, field to field `space/lg` |
-| Button row | `space/sm` between buttons, `space/lg` above the row |
+| Button row | `space/sm` between buttons, `space/lg` above the row (`space/2xl` at Low density), whatever is above it: text, field or list |
+| Label and value | text value `space/xs`, `Tag` `space/sm`, list `space/sm` |
 | Screen | `space/lg` side margins, `space/2xl` top padding, `space/2xl` between sections |
 | Section header to its content | `space/sm` (always less than the gap between the items under it) |
 | Chip / tag | `space/sm` horizontal, `space/xs` vertical |
@@ -4313,7 +4332,7 @@ Elevation ladder, back to front: `bg/surface` → `bg/base` → `bg/elevated`. E
 ### Rules
 1. One `Button` `Variant=primary` per screen. The escape action is `Variant=secondary` or `Variant=text`, same `Size`.
    Why: two primaries make the user read both labels; many pick neither.
-2. Side padding is `space/lg`; sections are `space/2xl` apart; a header sits closer to its content than the items sit to each other; never hand-pick pixel values.
+2. Side padding is `space/lg`; sections are `space/2xl` apart; a header sits closer to its content than the items sit to each other; buttons inside the content sit `space/lg` under the text or field above them; never hand-pick pixel values.
    Why: one rhythm across every screen, and groups read as groups; values live in `resolved.json`.
 3. The sticky CTA sits above the safe-area inset and never covers the last content row: add bottom padding equal to the footer height to the scroll content.
    Why: the last fee or disclosure line must stay readable.
@@ -4393,7 +4412,7 @@ Let an operator get from "thousands of records" to "the right few" quickly, unde
 | 9 | Selection mode | `Table / Toolbar` `Mode=Selection`: «تم تحديد 12» + bulk `Button`s (`Variant=secondary` `Size=sm`; destructive as `Variant=destructive`) + «إلغاء التحديد» | Replaces the default toolbar |
 | 10 | Detail | `Drawer` `Side=left` in RTL (end edge) `showHeader` `showFooter`, `KeyValue` rows, `DealTimeline` / `TimelineRow`, actions in the footer | Or a full page with `Breadcrumb` |
 
-Choose `Density=Compact` for dense operational queues; keep `Default` for review screens where reading matters. Grouped cards, inboxes and feeds use the High density rhythm: heading to its cards `space/xs`, card to card `space/sm`, group to group `space/xl`. Two sets are named `Table / ActionCell` in the manifest (3320:262 and 3351:197): use 3320:262 and flag the duplicate.
+Choose `Density=Compact` for dense operational queues; keep `Default` for review screens where reading matters. Grouped cards, inboxes and feeds use the High density rhythm: heading to its cards `space/xs`, card to card `space/sm`, group to group `space/xl`. Review and approval cards use Medium: title to text `space/sm`, text to Accept and Reject `space/lg`, label to its `Tag` `space/sm`. Two sets are named `Table / ActionCell` in the manifest (3320:262 and 3351:197): use 3320:262 and flag the duplicate.
 
 Numbers: Western digits everywhere, including `Pagination` (the pagination guide mentions Arabic-Indic numerals for RTL; Safqah's numbers rule overrides it). Amounts end-aligned with currency after the amount, two decimals.
 

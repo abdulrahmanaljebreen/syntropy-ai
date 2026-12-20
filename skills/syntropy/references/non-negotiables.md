@@ -13,7 +13,7 @@ The rules every Syntropy answer obeys, whatever the mode or medium. Open this wh
 - **Detail:** syntropy-components.
 
 ### 2. Tokens: semantic only
-- **Rule:** color, spacing, radius, type and shadow come from semantic tokens (`text/muted`, `bg/elevated`, `space/lg`, `radius/default`, text styles like `body / 14 / regular`). No raw hex, rgb or px in output; never restate a value unless explaining it.
+- **Rule:** color, spacing, radius, type and shadow come from semantic tokens (`text/muted`, `bg/elevated`, `space/lg`, `radius/default`, text styles like `body / 14 / regular`). No raw hex, rgb or px in output; never restate a value unless explaining it. Set the gaps by relationship without being asked: heading to content < item to item < group to group, and `space/lg` or more from text to the buttons under it.
 - **Why:** semantic tokens carry Light and Dark and let values change without renaming.
 - **Looks like:** "Helper text: `text/muted`. Gap between rows: `space/md`."
 - **Not:** "#535d58", "padding: 13px", "use Primitive `Color/Neutral/600` directly".

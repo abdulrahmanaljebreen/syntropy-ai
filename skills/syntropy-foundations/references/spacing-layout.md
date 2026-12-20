@@ -26,9 +26,9 @@ The `space/*` scale, how to pad components and separate sections, screen margins
 | `space/none` | 0 | Joined elements: segmented controls, toolbars, ButtonGroup seams |
 | `space/2xs` | 2 | Hairline: between visually tight elements, inside dense controls |
 | `space/xs` | 4 | Icon to its label, status dot to text, label to its input |
-| `space/sm` | 8 | Chip padding, dense list row gap, between tap targets, button to adjacent item |
+| `space/sm` | 8 | Chip padding, dense list row gap, button to button, between tap targets, label to the `Tag` under it |
 | `space/md` | 12 | List item vertical padding, item to item. Unsure? Use the rhythm table, not this step by default |
-| `space/lg` | 16 | Standard component padding, mobile screen side margin, field to field |
+| `space/lg` | 16 | Standard component padding, mobile screen side margin, field to field, text to the buttons under it |
 | `space/xl` | 20 | Card padding, distinct content blocks |
 | `space/2xl` | 24 | Gap between sections on a screen, top padding of a screen body |
 | `space/3xl` | 32 | Major section breaks, padding around heroes |
@@ -61,6 +61,12 @@ Rhythm rules:
    Why: the same padding looks cramped around a title and loose around a caption.
 4. **Components keep their built-in padding.** These rules set the space between components and inside your own layouts; never override a Syntropy component to fit them.
 5. **Forms** keep their own ladder: label to input `space/xs`, field to field `space/lg`, group to group `space/2xl`.
+6. **Text to its action:** the gap from the last line of text (or the last field) to the buttons under it is `space/lg`, or `space/2xl` at Low density. It is never smaller than the gap between the title and the text above it.
+   Why: a button has its own box, so a small gap looks glued to the sentence; the pause also says "read, then decide".
+7. **Label to what sits under it:** plain text value `space/xs`; a `Tag` or badge `space/sm`; a list `space/sm`, with the list items `space/md` apart (High density: `space/xs`, then `space/sm`).
+   Why: a tag starts at its border, not at its text, so it needs one step more than plain text to look equally close. Form inputs keep `space/xs` (rule 5).
+
+Set these gaps without being asked. Nobody should have to request space between text and a button.
 
 **Squint test:** blur the screen. If you can still count the groups, the rhythm works. If one value covers most of the gaps, it is flat: move headings one step closer and groups two steps apart.
 
@@ -74,6 +80,18 @@ Example, a back-office inbox with grouped cards (High density):
 | Group to group | `space/lg` | `space/xl` |
 | Toolbar to the list | `space/sm` | `space/xl` |
 
+Example, a back-office review card (Medium density): a title, one sentence, then Accept and Reject, with a details card under it:
+
+| Relationship | Wrong | Right |
+|---|---|---|
+| Card title to the sentence | `space/2xl` | `space/sm` |
+| Sentence to Accept and Reject | `space/xs` | `space/lg` |
+| Accept to Reject | `space/sm` | `space/sm` |
+| "Approval status" label to its `Tag` | `space/none` | `space/sm` |
+| "Risk factors" label to its list | `space/xs` | `space/sm` |
+| Risk factor to risk factor | `space/xs` | `space/md` |
+| Details row to the "Risk factors" group | `space/md` | `space/2xl` |
+
 Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96 have no semantic token and are reserved for desktop or large marketing surfaces.
 
 ## Common recipes
@@ -82,7 +100,8 @@ Primitive mirror (never reference in UI): `Spacing/0` to `Spacing/96`. 80 and 96
 | Card | `space/xl` padding (or `space/lg` on dense lists), `space/md` between rows inside |
 | List row | `space/md` vertical, `space/lg` horizontal, `space/md` between leading icon and text |
 | Form | label to input `space/xs`, input to helper `space/xs`, field to field `space/lg` |
-| Button row | `space/sm` between buttons, `space/lg` above the row |
+| Button row | `space/sm` between buttons, `space/lg` above the row (`space/2xl` at Low density), whatever is above it: text, field or list |
+| Label and value | text value `space/xs`, `Tag` `space/sm`, list `space/sm` |
 | Screen | `space/lg` side margins, `space/2xl` top padding, `space/2xl` between sections |
 | Section header to its content | `space/sm` (always less than the gap between the items under it) |
 | Chip / tag | `space/sm` horizontal, `space/xs` vertical |

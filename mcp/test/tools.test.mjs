@@ -51,6 +51,8 @@ test('find_tokens understands common intents', async () => {
   assert.match((await text('find_tokens', { intent: 'muted text' })).split('\n').find((l) => l.startsWith('| `')), /text\/muted/);
   assert.match((await text('find_tokens', { intent: 'error border' })).split('\n').find((l) => l.startsWith('| `')), /border\/error/);
   assert.match(await text('find_tokens', { intent: 'spacing between sections' }), /space\/2xl/);
+  assert.match(await text('find_tokens', { intent: 'gap between text and button' }), /text or last field to the buttons under it `space\/lg`/);
+  assert.doesNotMatch(await text('find_tokens', { intent: 'muted text' }), /Spacing by relationship/);
   assert.doesNotMatch(await text('find_tokens', { intent: 'brand background' }), /Color\/Primary/);
 });
 

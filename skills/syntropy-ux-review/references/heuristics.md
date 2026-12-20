@@ -45,7 +45,7 @@ Look for: shortcuts for repeat investors and operators that still end in a revie
 - Violation: operators click 3 menus to find an investor. Fix: `Command palette` (Ctrl/Cmd+K) and `Search Input`.
 
 ## H8 Aesthetic and minimalist design
-Look for: label, control, at most one short hint; at most one `Banner` or `Alert` per screen; three decision metrics on cards; spacing rhythm: heading to content < item to item < group to group, groups at least 1.5 times the item gap (measure the rendered gaps, not only the tokens).
+Look for: label, control, at most one short hint; at most one `Banner` or `Alert` per screen; three decision metrics on cards; spacing rhythm: heading to content < item to item < group to group, groups at least 1.5 times the item gap, text to the buttons under it `space/lg` or more, label to its `Tag` or list `space/sm` (measure the rendered gaps, not only the tokens).
 - Violation: 3 `Banner`s, 2 `Alert`s and a promo `Toast` on the deal page. Fix: one `Banner` for the most important state; the rest move into their `Section`.
 - Violation: `CardDeal` shows 9 metrics. Fix: نسبة العائد المتوقع، المدة، نسبة التمويل on the card; the rest on the deal page.
 - Violation: toolbar, heading to first card, and card to card are all 8, groups 16; every value is on the scale and the groups still do not read as groups. Fix (High density): heading `space/xs`, cards `space/sm`, groups `space/xl`.

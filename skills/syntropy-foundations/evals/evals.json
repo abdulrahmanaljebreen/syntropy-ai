@@ -177,6 +177,18 @@
         "Offers the nearest radius tokens (radius/md or radius/lg)",
         "Explains why off-scale values cause drift"
       ]
+    },
+    {
+      "id": 17,
+      "prompt": "Build a back-office approval card in CSS: the title Approval, one sentence telling the admin to read the profile, then Accept and Reject. Under it, an Approval status label with a Pending tag, and a Risk factors label with three lines.",
+      "expected_output": "Title to sentence space/sm, sentence to the buttons space/lg, buttons space/sm apart, label to Tag space/sm, Risk factors label to its list space/sm with items space/md apart, and space/2xl between the status row and the risk factors group. The spacing is set without the person asking for it.",
+      "expectations": [
+        "Puts space/lg or more between the sentence and the buttons",
+        "Keeps the title closer to the sentence than the sentence is to the buttons",
+        "Uses space/sm between the Approval status label and its Tag",
+        "Keeps the Risk factors label closer to its list than the list items are to each other",
+        "Uses tokens, not raw pixel values"
+      ]
     }
   ]
 }

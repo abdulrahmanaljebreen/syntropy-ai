@@ -37314,6 +37314,13 @@ _Related: ${others.join(", ")}_` : ""}`, `Full file at \`${best.f}\`.`);
           if (s1 > 10) cands.push({ f, i, secs, s: s1, heading: s.heading, title: mdTitle(md, f) });
         });
       }
+      const spacing = /\b(space|spacing|gaps?|padding|margins?|rhythm)\b|مساف/i.test(topic) && !/\b(letter|word|line)\b/i.test(topic);
+      const lead = spacing ? `${SPACING_RULE} Where the section below differs, this rule wins.
+
+` : "";
+      if (!cands.length && lead) return ok(`${SPACING_RULE}
+
+More: \`knowledge/foundations/figma/layout.md\`. Where it differs, this rule wins.`);
       if (!cands.length) {
         return ok(`No guideline matches "${topic}". Available files:
 
@@ -37331,7 +37338,7 @@ ${files.map((f) => `- \`${f}\``).join("\n")}`);
         more.push(`- \`${c.f}\` \u203A ${c.heading}`);
         if (more.length >= 5) break;
       }
-      return ok(`_Source: \`${best.f}\` \u203A ${best.heading}_
+      return ok(`${lead}_Source: \`${best.f}\` \u203A ${best.heading}_
 
 ${body}${more.length ? `
 

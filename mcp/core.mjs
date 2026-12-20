@@ -690,6 +690,10 @@ function buildTools(K) {
           if (s1 > 10) cands.push({ f, i, secs, s: s1, heading: s.heading, title: mdTitle(md, f) });
         });
       }
+      // The Figma layout page still has the older, looser wording, so the rule goes first.
+      const spacing = /\b(space|spacing|gaps?|padding|margins?|rhythm)\b|مساف/i.test(topic) && !/\b(letter|word|line)\b/i.test(topic);
+      const lead = spacing ? `${SPACING_RULE} Where the section below differs, this rule wins.\n\n` : '';
+      if (!cands.length && lead) return ok(`${SPACING_RULE}\n\nMore: \`knowledge/foundations/figma/layout.md\`. Where it differs, this rule wins.`);
       if (!cands.length) {
         return ok(`No guideline matches "${topic}". Available files:\n\n${files.map((f) => `- \`${f}\``).join('\n')}`);
       }
@@ -705,7 +709,7 @@ function buildTools(K) {
         more.push(`- \`${c.f}\` › ${c.heading}`);
         if (more.length >= 5) break;
       }
-      return ok(`_Source: \`${best.f}\` › ${best.heading}_\n\n${body}${more.length ? `\n\n## Also relevant\n\n${more.join('\n')}` : ''}`, `Read the full file \`${best.f}\` for the rest.`);
+      return ok(`${lead}_Source: \`${best.f}\` › ${best.heading}_\n\n${body}${more.length ? `\n\n## Also relevant\n\n${more.join('\n')}` : ''}`, `Read the full file \`${best.f}\` for the rest.`);
     });
 
   // 8. find_links --------------------------------------------------------

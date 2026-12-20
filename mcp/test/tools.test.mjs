@@ -103,6 +103,10 @@ test('research_plan lists tools with queries and KSA benchmarks', async () => {
 });
 
 test('get_guideline and get_pattern answer or degrade cleanly', async () => {
+  for (const topic of ['spacing', 'space between text and button', 'المسافات بين النص والزر']) {
+    assert.match(await text('get_guideline', { topic }), /^Spacing by relationship/, topic);
+  }
+  assert.doesNotMatch(await text('get_guideline', { topic: 'letter spacing' }), /Spacing by relationship/);
   const g = await text('get_guideline', { topic: 'contrast' });
   assert.ok(g.length > 20);
   const p = await text('get_pattern', {});

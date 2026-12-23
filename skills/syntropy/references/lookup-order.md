@@ -16,7 +16,8 @@ Where to find a fact (component, token, icon, pattern, guideline, link, rule) an
 
 | Need | MCP tool | Example call |
 |---|---|---|
-| Start the interview | `start_intake` | request text; returns the next question and, at the end, the brief and next steps |
+| Start any design work | `start_intake` | request text; sizes the work: quick returns a brief with guesses, full returns the next question and, at the end, the brief |
+| Many facts for one job | `lookup` | arrays of components, token intents, icons, guideline topics, patterns; one call instead of many |
 | Find a component | `search_components` | "deal card", "bottom sheet", "amount input" |
 | Component detail | `get_component` | "CardDeal" (props, variants, Figma link, example images, guide) |
 | Token by intent | `find_tokens` | "muted text", "card surface", "error border" |

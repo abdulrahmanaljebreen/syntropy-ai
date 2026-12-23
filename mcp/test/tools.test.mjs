@@ -10,10 +10,10 @@ const text = async (name, args) => {
   return r.content[0].text;
 };
 
-test('exposes the 10 tools', () => {
+test('exposes the 11 tools', () => {
   assert.deepEqual(Object.keys(tools).sort(), [
     'find_links', 'find_tokens', 'get_component', 'get_guideline', 'get_pattern',
-    'lint_ui', 'research_plan', 'search_components', 'search_icons', 'start_intake',
+    'lint_ui', 'lookup', 'research_plan', 'search_components', 'search_icons', 'start_intake',
   ]);
 });
 
@@ -87,6 +87,68 @@ test('start_intake with all answers returns a brief', async () => {
   assert.match(out, /Syntropy brief/);
   assert.match(out, /research_plan/);
   assert.match(out, /search_components/);
+});
+
+test('start_intake: a small request is quick, with guesses and no question', async () => {
+  for (const request of [
+    'design a back-office approval card where a compliance officer accepts or rejects a PEP investor, with the list of risk factors',
+    'design the empty state of the portfolio tab in the app',
+    'صمم حالة التحميل لقائمة الصفقات في الويب',
+  ]) {
+    const out = await text('start_intake', { request });
+    assert.match(out, /Syntropy brief: quick/, request);
+    assert.match(out, /Say "full" for the full process/);
+    assert.match(out, /lookup/);
+    assert.doesNotMatch(out, /question \d of 6/);
+  }
+});
+
+test('start_intake: money, returns, fees, personal data, disclosure and flows are always full', async () => {
+  for (const request of [
+    'design the withdraw to bank screen in the app',
+    'design a deal card showing the expected return',
+    'a fees summary row for the back-office',
+    'a Nafath identity check screen',
+    'the Sharia disclosure section of the deal page',
+    'the onboarding flow',
+    'design 5 screens for goals',
+    'شاشة سحب الأرباح',
+  ]) {
+    const out = await text('start_intake', { request, size: 'quick' });
+    assert.doesNotMatch(out, /Syntropy brief: quick/, request);
+    assert.match(out, /question \d of 6/, request);
+    assert.match(out, /Quick is not available here/, request);
+  }
+});
+
+test('start_intake: size full runs the interview even for small work', async () => {
+  const out = await text('start_intake', { request: 'design the empty state of the portfolio tab in the app', size: 'full' });
+  assert.match(out, /question \d of 6/);
+  assert.doesNotMatch(out, /Syntropy brief: quick/);
+  assert.match(out, /Full process \(asked for\)/);
+});
+
+test('get_component shows the written guidance, never [object Object]', async () => {
+  const out = await text('get_component', { name: 'Tag' });
+  assert.doesNotMatch(out, /\[object Object\]/);
+  assert.match(out, /\*\*Use when:\*\*/);
+  assert.match(out, /IssuanceStatusBadge/);
+  const s = await text('search_components', { query: 'tag' });
+  assert.doesNotMatch(s, /\[object Object\]/);
+});
+
+test('lookup answers a whole job in one call', async () => {
+  const out = await text('lookup', {
+    components: ['Button', 'Tag'], tokens: ['muted text', 'gap between text and buttons'], icons: ['close'], guidelines: ['empty states'],
+  });
+  assert.match(out, /# Button/);
+  assert.match(out, /# Tag/);
+  assert.match(out, /text\/muted/);
+  assert.match(out, /Spacing by relationship/);
+  assert.match(out, /Icons for "close"/);
+  assert.doesNotMatch(out, /## Guide \(/);
+  assert.ok(out.length < 32500);
+  assert.match(await text('lookup', {}), /Pass at least one/);
 });
 
 test('find_links groups by category', async () => {

@@ -1,6 +1,16 @@
 # Intake interview
 
-How to run the `/syntropy` interview: six questions, one per message, skipping anything the request already answers, then a five-line brief the person confirms. Open this whenever new work starts (a screen, a flow, a change) and the Syntropy MCP `start_intake` tool is not available, or to check its output.
+How to size new work and, for full work, run the `/syntropy` interview: six questions, one per message, skipping anything the request already answers, then a five-line brief the person confirms. Open this whenever new work starts (a screen, a flow, a change) and the Syntropy MCP `start_intake` tool is not available, or to check its output.
+
+## Quick or full, first
+| Size | When | What happens |
+|---|---|---|
+| Full | A new flow; more than three screens; money moves; returns, profit, fees, VAT or zakah are shown; personal data or consent; regulated disclosure (risk warning, Sharia, CMA, terms); or the person says "full" | The interview below, the brief and its confirmation, research, options, design, self-review, full handoff |
+| Quick | Anything else: a card, a section, a fix, one simple screen, states, back-office cards and tables | No questions. One line states the guesses, then design at once. Same components, tokens, rules, states, lint and self-review. Short handoff |
+
+Quick opener, in the person's language: *"Quick design: empty portfolio state for retail investors, app. No money, personal data or disclosure. Say 'full' for the full process."* «تصميم سريع: حالة المحفظة الفارغة للمستثمر الفرد في التطبيق. لا يوجد تحويل أموال أو بيانات شخصية أو إفصاح. قل «كامل» للعملية الكاملة.»
+
+Quick is never allowed for full cases, even when asked. Why: these are the cases where a wrong guess costs money or breaks a rule. Guesses for quick when the request says nothing: a new screen, retail investor, app compact, no stakes.
 
 ## Rules
 1. Ask **one question per message**, never two. Why: batched questions get half-answered and feel like a form.
@@ -8,7 +18,7 @@ How to run the `/syntropy` interview: six questions, one per message, skipping a
 3. Offer **numbered choices** for questions 1, 2, 3 and 6 and accept a number, the word, or Arabic. Why: one tap or one digit is the fastest answer.
 4. Ask in the person's language. If they write Arabic, ask in Arabic. Why: the interview is part of the experience.
 5. Confirm inferences silently in the brief, not with extra questions ("Surface: app, compact (assumed from 'app')"). Why: the brief is where the person corrects you.
-6. If the person says "skip", "just design it" or «بدون أسئلة», stop the interview, ask only a truly blocking question if one remains (usually the surface), assume the rest and list assumptions in the brief. Why: respect their time without guessing what cannot be guessed.
+6. In full work, if the person says "skip", "just design it" or «بدون أسئلة», stop the interview, ask only a truly blocking question if one remains (usually the surface), assume the rest and list assumptions in the brief. Why: respect their time without guessing what cannot be guessed.
 7. Never skip the brief confirmation for money movement, personal data or regulated disclosure. Why: these are the cases where a wrong assumption costs the most.
 8. Keep each question to one line plus choices. No preamble, no praise. Why: minimal copy applies to the agent too.
 
@@ -46,7 +56,7 @@ Choice 4 or 5 in question 1 switches mode: a review goes to review mode, an expl
 | 5 | Answered | figma.com link, linear.app link, `SAF-123`, screenshot, .png, .jpg, ticket, لقطة, تذكرة |
 | 6 | Money movement | payment, pay, invest, withdraw, cash-out, deposit, transfer, payout, wallet, refund, zakah payment, دفع, سحب, إيداع, تحويل, محفظة, استثمار |
 | 6 | Personal data | kyc, identity, national id, iban, phone number, address, nafath, نفاذ, هوية, آيبان, بيانات شخصية |
-| 6 | Regulated disclosure | disclosure, cma, sharia, risk, prospectus, offering, terms, إفصاح, هيئة السوق, شرعي, مخاطر, نشرة |
+| 6 | Regulated disclosure | disclosure, cma, sharia, risk warning, risk disclosure, risk level, prospectus, offering, terms and conditions, إفصاح, هيئة السوق, شرعي, تحذير المخاطر, إفصاح المخاطر, نشرة (not «risk factors» on a back-office review card) |
 | 6 | Deadline | deadline, urgent, asap, by Friday, this week, موعد, عاجل |
 
 ### Inference by product (use with care, confirm in the brief)

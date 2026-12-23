@@ -7,13 +7,13 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
 const serverPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../server.mjs');
 
-test('stdio server lists 10 tools, resources and the syntropy prompt', async () => {
+test('stdio server lists 11 tools, resources and the syntropy prompt', async () => {
   const transport = new StdioClientTransport({ command: process.execPath, args: [serverPath], stderr: 'ignore', env: { ...process.env, SYNTROPY_AUTO_UPDATE: '0' } });
   const client = new Client({ name: 'syntropy-test', version: '0.0.0' });
   await client.connect(transport);
   try {
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 10);
+    assert.equal(tools.length, 11);
     assert.ok(tools.find((t) => t.name === 'search_components').inputSchema.properties.query);
 
     const r = await client.callTool({ name: 'search_components', arguments: { query: 'button' } });
@@ -43,7 +43,7 @@ test('HTTP server answers tools/list statelessly', async () => {
     const client = new Client({ name: 'syntropy-http-test', version: '0.0.0' });
     await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${port}/mcp`)));
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 10);
+    assert.equal(tools.length, 11);
     await client.close();
   } finally {
     srv.close();

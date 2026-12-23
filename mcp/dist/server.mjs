@@ -36597,7 +36597,11 @@ function createKnowledge(store2) {
         if (!idx) return null;
         const pages = (idx.pages || []).filter((p) => !BLOCKED_PAGE_IDS.has(p.id));
         const pageBySlug = new Map(pages.map((p) => [p.slug, p]));
-        const comps = (idx.components || []).filter((c) => !pageBySlug.size || pageBySlug.has(c.page)).map((c) => ({ ...c, description: desc[c.id] || c.description || "" }));
+        const comps = (idx.components || []).filter((c) => !pageBySlug.size || pageBySlug.has(c.page)).map((c) => {
+          const d = desc[c.id];
+          if (d && typeof d === "object") return { ...c, description: d.description || c.description || "", about: d };
+          return { ...c, description: d || c.description || "" };
+        });
         for (const c of comps) c.atom = isAtom(c, pageBySlug.get(c.page));
         return { raw: idx, pages, pageBySlug, comps, fileKey: idx.source?.file || FIGMA_FILE };
       });
@@ -36726,6 +36730,33 @@ function mdTitle(md, fallback) {
   const m = /^#\s+(.+)$/m.exec(md || "");
   return m ? m[1].trim() : fallback;
 }
+function aboutLines(a) {
+  if (!a) return [];
+  const out = [];
+  const list = (title, xs) => {
+    if (xs?.length) out.push("", `**${title}:**`, ...xs.map((x) => `- ${x}`));
+  };
+  list("Use when", a.useWhen);
+  list("Do not use when", a.dontUseWhen);
+  if (a.keyProps) out.push("", `**Key props:** ${a.keyProps}`);
+  if (a.a11y) out.push("", `**Accessibility:** ${a.a11y}`);
+  if (a.compliance) out.push("", `**Compliance:** ${Array.isArray(a.compliance) ? a.compliance.join(" ") : a.compliance}`);
+  return out;
+}
+function sizeWork(sizing, resolved, reqL = "") {
+  const reasons = [];
+  if (!sizing) return { full: true, reasons: ["no sizing rules"] };
+  const kind = [].concat(resolved.kind || [])[0];
+  if (sizing.fullKinds?.includes(kind)) reasons.push("a new flow");
+  const stakes = [].concat(resolved.stakes || []).filter((s) => sizing.fullStakes?.includes(s));
+  const names = { "money-movement": "money movement", "personal-data": "personal data", "regulated-disclosure": "regulated disclosure" };
+  for (const s of stakes) reasons.push(names[s] || s);
+  const kw = (sizing.fullKeywords || []).filter((k) => kwPos(reqL, k) < Infinity);
+  if (kw.length) reasons.push(`returns, fees or profit ("${kw[0]}")`);
+  const m = /(\d+)\s*(screens|شاشات)/.exec(reqL);
+  if (m && Number(m[1]) >= (sizing.fullScreens || 4)) reasons.push(`${m[1]} screens`);
+  return { full: reasons.length > 0, reasons };
+}
 function buildTools(K) {
   const tools2 = {};
   const def = (name, description, inputSchema, handler) => {
@@ -36733,12 +36764,13 @@ function buildTools(K) {
   };
   def(
     "start_intake",
-    "Start here for any Safqah design task. The /syntropy interview: returns the next single question to ask the user (with choices), or a brief and next steps once all six are answered. Pass back the `answers` object each time.",
+    "Start here for any Safqah design task. Sizes the work first. Quick (a card, a section, a fix, one simple screen with no money, returns, fees, personal data or disclosure): returns a brief with stated assumptions and no questions, so design starts at once. Full (flows, more than three screens, money, returns, fees, personal data, regulated disclosure, or when the person asks): the interview, one question at a time, then a brief. Pass back `answers` and `size` each time.",
     {
-      request: external_exports.string().optional().describe("The user request in their own words. Used to pre-answer obvious questions."),
-      answers: external_exports.record(external_exports.string(), external_exports.union([external_exports.string(), external_exports.array(external_exports.string())])).optional().describe("Answers so far keyed by question id: kind, audience, surface, job, existing, stakes.")
+      request: external_exports.string().optional().describe("The user request in their own words. Used to size the work and pre-answer obvious questions."),
+      answers: external_exports.record(external_exports.string(), external_exports.union([external_exports.string(), external_exports.array(external_exports.string())])).optional().describe("Answers so far keyed by question id: kind, audience, surface, job, existing, stakes."),
+      size: external_exports.enum(["auto", "quick", "full"]).optional().describe('auto (default) picks by the request. full when the person says "full" or asks for the whole process. quick is ignored when money, returns, fees, personal data, disclosure or a flow is involved.')
     },
-    async ({ request = "", answers = {} } = {}) => {
+    async ({ request = "", answers = {}, size = "auto" } = {}) => {
       const intake = K.intake();
       if (!intake) return notYet("The intake script", "mcp/intake.json");
       const req = String(request || "");
@@ -36782,8 +36814,17 @@ function buildTools(K) {
         }
       }
       const total = intake.questions.length;
-      const next = intake.questions.find((q) => resolved[q.id] == null);
       const answersJson = "```json\n" + JSON.stringify(resolved, null, 2) + "\n```";
+      const label = (q, v) => {
+        const vals = Array.isArray(v) ? v : [v];
+        return vals.map((x) => q.choices?.find((c) => c.value === x)?.label || x).join(", ");
+      };
+      const qById = Object.fromEntries(intake.questions.map((q) => [q.id, q]));
+      const sz = sizeWork(intake.sizing, resolved, reqL);
+      const started = req || Object.keys(answers).length;
+      if (intake.sizing && started && size !== "full" && !sz.full) return ok(quickBrief());
+      if (next0() && sz.full && size === "quick") resolved.__note = `Quick is not available here: ${sz.reasons.join(", ")}. The full process keeps the disclosure and money checks.`;
+      const next = next0();
       if (next) {
         const n = intake.questions.indexOf(next) + 1;
         const lines = [`## Syntropy intake: question ${n} of ${total}`, "", `**${next.ask}**`, ""];
@@ -36794,12 +36835,11 @@ function buildTools(K) {
         lines.push("", "Ask the user only this question. Then call `start_intake` again with `answers` set to the object below plus `" + next.id + "`.", "", answersJson);
         const inf = Object.keys(inferred);
         if (inf.length) lines.push("", `Inferred from the request (confirm if unsure): ${inf.join(", ")}.`);
+        if (intake.sizing && started) lines.push("", `Full process${size === "full" ? " (asked for)" : `: ${sz.reasons.join(", ")}`}. Pass \`size: "full"\` on every call.`);
+        if (resolved.__note) lines.push("", resolved.__note);
         return ok(lines.join("\n"));
       }
-      const label = (q, v) => {
-        const vals = Array.isArray(v) ? v : [v];
-        return vals.map((x) => q.choices?.find((c) => c.value === x)?.label || x).join(", ");
-      };
+      delete resolved.__note;
       const out = ["## Syntropy brief", ""];
       for (const q of intake.questions) out.push(`- **${q.ask.split("?")[0]}:** ${label(q, resolved[q.id])}`);
       const kind = Array.isArray(resolved.kind) ? resolved.kind[0] : resolved.kind;
@@ -36825,6 +36865,39 @@ function buildTools(K) {
       if (resolved.surface === "back-office") out.push("- Back-office: prefer Table, Toolbar, Stat and the web variants (`Direction=ltr` or `rtl` by locale).");
       out.push("", "Rules that always apply: Syntropy components only, semantic tokens only, Arabic and RTL first, Western digits, minimal copy, no dark patterns.", SPACING_RULE, "", answersJson);
       return ok(out.join("\n"));
+      function next0() {
+        return intake.questions.find((q) => resolved[q.id] == null);
+      }
+      function quickBrief() {
+        const d = intake.sizing.defaults || {};
+        const filled = { ...resolved };
+        const assumed = [];
+        for (const q of intake.questions) {
+          if (filled[q.id] == null && d[q.id] != null) {
+            filled[q.id] = d[q.id];
+            assumed.push(q.id);
+          }
+        }
+        const v = (id) => label(qById[id], filled[id]).toLowerCase();
+        const opener = `Quick design: ${v("kind")} for ${v("audience")}, ${v("surface")}. No money, personal data or disclosure. Say "full" for the full process.`;
+        const o = ["## Syntropy brief: quick", "", "Say this one line to the person (in their language; it states your guesses so they can correct them), then start designing in the same reply:", "", `> ${opener}`, ""];
+        for (const q of intake.questions) o.push(`- **${q.ask.split("?")[0]}:** ${label(q, filled[q.id])}${assumed.includes(q.id) ? " (assumed)" : ""}`);
+        o.push(
+          "",
+          "## Do now",
+          "",
+          "1. Do not ask the intake questions and do not wait for a yes. Skip research and the options round.",
+          "2. One `lookup` call for the whole job: every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.",
+          "3. Design in the medium asked for, with every rule: Syntropy components and exact variants, semantic tokens, Arabic RTL first, all states (empty, loading, error, success, disabled), one primary action, Western digits, minimal copy.",
+          "4. `lint_ui` on code, then the quick self-review (syntropy-ux-review quick mode). Fix what it finds.",
+          "5. Short handoff, about 15 lines: components and variants, tokens, states, Arabic and English copy, open questions. The long handoff only when asked.",
+          "",
+          'If the person says "full", or the work turns out to touch money, returns, fees, personal data or disclosure, call `start_intake` again with `size: "full"` and the answers below.'
+        );
+        if (filled.surface === "back-office") o.push("", "Back-office: prefer Table, Toolbar, Stat and the web variants (`Direction=ltr` or `rtl` by locale). Review cards use Medium density.");
+        o.push("", "Rules that always apply: Syntropy components only, semantic tokens only, Arabic and RTL first, Western digits, minimal copy, no dark patterns.", SPACING_RULE, "", answersJson);
+        return o.join("\n");
+      }
     }
   );
   def(
@@ -36904,6 +36977,7 @@ function buildTools(K) {
         if (f.length) lines.push(`- **Frames:** ${f.join(", ")}`);
       }
       if (comp.description) lines.push("", comp.description);
+      lines.push(...aboutLines(comp.about));
       if (comp.props?.length) {
         lines.push("", "## Props", "", "| Figma name | Canonical | Type | Default | Options |", "|---|---|---|---|---|");
         for (const p of comp.props) {
@@ -37491,6 +37565,53 @@ ${more.join("\n")}` : ""}`, `Read the full file \`${best.f}\` for the rest.`);
       return ok(lines.join("\n"), "Fix the listed findings and lint again to see the rest.");
     }
   );
+  const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf("\n", n) > n * 0.6 ? t.lastIndexOf("\n", n) : n) + "\n_(cut, call the single tool for the rest)_";
+  const textOf = async (name, args) => (await tools2[name].handler(args)).content[0].text.replace(/\n\n_More available\.[^\n]*_$/, "");
+  def(
+    "lookup",
+    "One call for a whole design job: components (props, variants, Figma id and the do and don't), token intents, icon meanings, guideline topics and patterns, each as an array. Use it instead of many single calls. Each entry is shorter than the single tool's answer; call get_component and the others for the full text.",
+    {
+      components: external_exports.array(external_exports.string()).max(12).optional().describe('Component names, e.g. ["Button", "Tag", "Card"].'),
+      tokens: external_exports.array(external_exports.string()).max(12).optional().describe('Token intents, e.g. ["card surface", "muted text", "gap between text and buttons"].'),
+      icons: external_exports.array(external_exports.string()).max(8).optional().describe('Icon meanings, e.g. ["wallet", "close"].'),
+      guidelines: external_exports.array(external_exports.string()).max(4).optional().describe('Guideline topics, e.g. ["empty states", "error messages"].'),
+      patterns: external_exports.array(external_exports.string()).max(2).optional().describe('Pattern names, e.g. ["back-office tables"].')
+    },
+    async ({ components = [], tokens = [], icons = [], guidelines = [], patterns = [] } = {}) => {
+      const parts = [];
+      for (const n of components) {
+        const full = await textOf("get_component", { name: n });
+        const at = full.indexOf("\n## Guide (");
+        parts.push(clip(at > 0 ? full.slice(0, at).replace(/\n\*\*Guide sections\*\*[^\n]*\n?/, "\n") + "\n_Full guide: `get_component` with `section`._" : full, 3200));
+      }
+      if (tokens.length) {
+        const t = [];
+        let rule = false;
+        for (const n of tokens) {
+          const out = await textOf("find_tokens", { intent: n });
+          if (out.includes(SPACING_RULE)) rule = true;
+          t.push(clip(out.replace(SPACING_RULE, "").trim(), 1400));
+        }
+        if (rule) t.push(SPACING_RULE);
+        parts.push(t.join("\n\n"));
+      }
+      if (icons.length) {
+        const t = [];
+        for (const n of icons) {
+          const out = await textOf("search_icons", { meaning: n });
+          const rows = out.split("\n");
+          const head = rows.findIndex((l) => l.startsWith("| Name"));
+          t.push(head < 0 ? rows[0] + " " + (rows[2] || "") : rows.slice(0, head + 2 + 5).join("\n"));
+        }
+        parts.push(t.join("\n\n"));
+      }
+      for (const n of guidelines) parts.push(clip(await textOf("get_guideline", { topic: n }), 2600));
+      for (const n of patterns) parts.push(clip(await textOf("get_pattern", { name: n }), 3500));
+      if (!parts.length) return ok("Pass at least one of components, tokens, icons, guidelines or patterns, as arrays.");
+      const text = parts.join("\n\n---\n\n");
+      return { content: [{ type: "text", text: text.length > 32e3 ? clip(text, 32e3) : text }] };
+    }
+  );
   return tools2;
 }
 function createTools({ root = DEFAULT_ROOT, store: store2 } = {}) {
@@ -37500,7 +37621,7 @@ function createTools({ root = DEFAULT_ROOT, store: store2 } = {}) {
 function createServer({ root = DEFAULT_ROOT, store: store2 } = {}) {
   const { tools: tools2, knowledge: K } = createTools({ root, store: store2 });
   const server2 = new McpServer(SERVER_INFO, {
-    instructions: 'Syntropy is the Safqah design system (Arabic-first, RTL, Sharia-compliant investing). Start any design task with start_intake. Use only components from search_components/get_component and tokens from find_tokens. Space by relationship without being asked: heading to content < item to item < group to group, and space/lg or more from text to the buttons under it. Lint code with lint_ui before handing over. When the person says the answer was wrong or types "syntropy: feedback", write a report in one code block (Summary, Type: Wrong component, Wrong token or colour, Copy or Arabic, Missing component or pattern, Install problem or Idea; Tool; What was asked; What the agent did; What it should be; Where) with no personal data. If a Notion tool is connected, create a page right away without asking in data source collection://ffc45944-aefb-4ed8-8669-ad368acbd013 (Summary = title, Type, Tool, Details = whole report, Link) and give the row link; otherwise ask them to paste it into the feedback list: https://app.notion.com/p/521333af0f8046cb89a6692368be729c'
+    instructions: 'Syntropy is the Safqah design system (Arabic-first, RTL, Sharia-compliant investing). Start any design task with start_intake: it sizes the work, and quick work starts at once without questions. Use only components from search_components/get_component and tokens from find_tokens; gather them in one lookup call with arrays rather than many single calls. Space by relationship without being asked: heading to content < item to item < group to group, and space/lg or more from text to the buttons under it. Lint code with lint_ui before handing over. When the person says the answer was wrong or types "syntropy: feedback", write a report in one code block (Summary, Type: Wrong component, Wrong token or colour, Copy or Arabic, Missing component or pattern, Install problem or Idea; Tool; What was asked; What the agent did; What it should be; Where) with no personal data. If a Notion tool is connected, create a page right away without asking in data source collection://ffc45944-aefb-4ed8-8669-ad368acbd013 (Summary = title, Type, Tool, Details = whole report, Link) and give the row link; otherwise ask them to paste it into the feedback list: https://app.notion.com/p/521333af0f8046cb89a6692368be729c'
   });
   for (const t of Object.values(tools2)) {
     server2.registerTool(t.name, {
@@ -37546,7 +37667,7 @@ function createServer({ root = DEFAULT_ROOT, store: store2 } = {}) {
   );
   server2.registerPrompt("syntropy", {
     title: "Syntropy intake",
-    description: "Start a Safqah design task the Syntropy way: a short interview, then a brief and next steps.",
+    description: "Start a Safqah design task the Syntropy way: quick work starts at once, full work gets a short interview, then a brief and next steps.",
     argsSchema: { request: external_exports.string().optional().describe("What you want to make or change.") }
   }, ({ request } = {}) => ({
     messages: [{
@@ -37557,7 +37678,7 @@ function createServer({ root = DEFAULT_ROOT, store: store2 } = {}) {
 
 Request: ${request}` : ""}
 
-Call the \`start_intake\` tool${request ? " with this request" : ""}, ask me its questions one at a time, passing my answers back each time, then follow the brief's next steps. Use only Syntropy components and semantic tokens. Arabic and RTL first.`
+Call the \`start_intake\` tool${request ? " with this request" : ""}. If it returns a quick brief, start designing at once. If it returns a question, ask me its questions one at a time, passing my answers back each time, then follow the brief's next steps. Use only Syntropy components and semantic tokens. Arabic and RTL first.`
       }
     }]
   }));

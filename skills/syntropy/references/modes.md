@@ -22,7 +22,7 @@ How to parse a `/syntropy` or `syntropy:` message into one of six modes, what ea
 | no command, a fact question | | Direct | the skill that owns the fact |
 
 ## Mode 1. Intake and design (`/syntropy`, `/syntropy <request>`)
-Steps: parse, auto-answer, ask the first unanswered question (one per message), restate the brief, confirm, size (Quick here; Feature or Flow to syntropy-product-workflow), research with syntropy-inspiration, two or three options mapped to Syntropy, recommend one, design in the requested medium, self-review, lint, handoff. Detail: `intake.md`.
+Steps: parse and size. Quick: one line with the guesses, then design, self-review, lint and a short handoff, no questions. Full: auto-answer, ask the first unanswered question (one per message), restate the brief, confirm, hand Feature or Flow to syntropy-product-workflow, research with syntropy-inspiration, two or three options mapped to Syntropy, recommend one, design in the requested medium, self-review, lint, handoff. Detail: `intake.md`.
 
 Example:
 > **Person:** /syntropy

@@ -194,6 +194,14 @@ test('lint_ui flags #4daa57 as no-raw-color', { skip: lintExists ? false : 'lint
   assert.match(out, /no-raw-color/);
 });
 
+test('lint_ui reads a file by path, so the code is not sent twice', { skip: lintExists ? false : 'lint/index.mjs not written yet' }, async () => {
+  const f = path.join(fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'lint-')), 'styles.css');
+  fs.writeFileSync(f, '.cta { background: #4daa57; }\n');
+  assert.match(await text('lint_ui', { path: f }), /no-raw-color/);
+  assert.match(await text('lint_ui', { path: f + '.missing' }), /Could not read/);
+  assert.match(await text('lint_ui', {}), /Pass `source`/);
+});
+
 test('lint_ui formats findings from any lintSource implementation', async () => {
   const fake = { lintSource: (src) => [{ rule: 'no-raw-color', severity: 'error', line: 1, column: 20, message: 'Raw color #4daa57', fix: 'var(--bg-brand-primary)' }] };
   const { tools: t } = createTools({ store: createBundleStore({}, { lint: fake }) });

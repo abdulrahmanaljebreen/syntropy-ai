@@ -422,7 +422,7 @@ function buildTools(K) {
           '1. Do not ask the intake questions and do not wait for a yes. Skip research and the options round.',
           '2. One `lookup` call for the whole job: every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.',
           '3. Design in the medium asked for, with every rule: Syntropy components and exact variants, semantic tokens, Arabic RTL first, all states (empty, loading, error, success, disabled), one primary action, Western digits, minimal copy.',
-          '4. `lint_ui` on code, then the quick self-review (syntropy-ux-review quick mode). Fix what it finds.',
+          '4. `lint_ui` on code (with `path` if you wrote a file, so the code is not sent twice), then the quick self-review (syntropy-ux-review quick mode). Fix what it finds.',
           '5. Short handoff, about 15 lines: components and variants, tokens, states, Arabic and English copy, open questions. The long handoff only when asked.',
           '',
           'If the person says "full", or the work turns out to touch money, returns, fees, personal data or disclosure, call `start_intake` again with `size: "full"` and the answers below.');
@@ -895,13 +895,23 @@ function buildTools(K) {
 
   // 10. lint_ui ----------------------------------------------------------
   def('lint_ui',
-    'Lint UI source (CSS, JSX/TSX, HTML, Dart, Swift) against Syntropy rules: raw colors, raw spacing, unknown components, em dashes, Eastern digits and more. Returns findings with line, rule and fix.',
+    'Lint UI source (CSS, JSX/TSX, HTML, Dart, Swift) against Syntropy rules: raw colors, raw spacing, unknown components, em dashes, Eastern digits and more. Returns findings with line, rule and fix. If you already wrote the file, pass `path` instead of pasting the code again.',
     {
-      source: z.string().describe('The code to lint.'),
+      source: z.string().optional().describe('The code to lint. Not needed when `path` is given.'),
+      path: z.string().optional().describe('Absolute path of a file you already wrote, on the machine running this server. Faster than sending `source`.'),
       filename: z.string().optional().describe('File name, used to pick the parser, e.g. "Card.tsx", "styles.css".'),
       kind: z.string().optional().describe('Override the source kind, e.g. "css", "jsx", "html", "dart".'),
     },
-    async ({ source, filename, kind }) => {
+    async ({ source, path: file, filename, kind }) => {
+      if (source == null && file) {
+        try {
+          const st = fs.statSync(file);
+          if (!st.isFile() || st.size > 2_000_000) return ok(`\`${file}\` is not a file under 2 MB. Pass \`source\` instead.`);
+          source = fs.readFileSync(file, 'utf8');
+          filename = filename || path.basename(file);
+        } catch (e) { return ok(`Could not read \`${file}\` (${e.code || e.message}). Pass \`source\` instead.`); }
+      }
+      if (source == null) return ok('Pass `source` (the code) or `path` (a file you already wrote).');
       let mod;
       try { mod = await K.store.importLint(); } catch (e) { return ok(`The linter failed to load: ${e.message}. Expected \`lint/index.mjs\` exporting \`lintSource\`.`); }
       if (!mod || typeof mod.lintSource !== 'function') return notYet('The Syntropy linter', 'lint/index.mjs (export lintSource)');

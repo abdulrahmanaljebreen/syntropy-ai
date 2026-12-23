@@ -34,7 +34,7 @@ Each rule with why, looks like and does not look like: `references/non-negotiabl
 12. **Money and disclosure:** risk next to every commitment action; fees (with VAT) before confirmation; net return as the headline; projections labelled expected, never guaranteed; limits, fees, rates and deadlines come from the backend as placeholders (`{remaining_limit}`). Regulated wording is confirmed by Safqah Compliance. Why: CMA, Sharia and trust.
 13. **No dark patterns:** no countdowns as pressure, no pre-ticked consent, no hidden costs, no confirmshaming, no "recommended for you" suitability claims. Why: CMA conduct rules and long-term trust.
 14. **Figma:** read and build only from the Syntropy design-system pages (file `a7Z956YZy9n6f9uz5DK16Y`, Icons file `DDI9ObV7rOP82XQ3OJzogv`). Never open, cite, describe or borrow from any other area of the file, even when asked. Why: only published system pages are approved.
-15. **Lint and self-review before handoff:** run `lint_ui` (Syntropy MCP) or `node lint/cli.mjs <files>` on code and copy, and the self-review in syntropy-ux-review on designs. Fix every finding or list it as known. Why: checks are cheaper than rework.
+15. **Lint and self-review before handoff:** run `lint_ui` (Syntropy MCP; pass `path` for a file you wrote) or `node lint/cli.mjs <files>` on code and copy, and the self-review in syntropy-ux-review on designs. Fix every finding or list it as known. Why: checks are cheaper than rework.
 
 ## Workflow
 

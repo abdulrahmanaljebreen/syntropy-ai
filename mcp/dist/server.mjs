@@ -36879,6 +36879,7 @@ function buildTools(K) {
           }
         }
         const v = (id) => label(qById[id], filled[id]).toLowerCase();
+        const cues = Object.entries(intake.sizing.patternCues || {}).map(([slug, ks]) => ({ slug, pos: Math.min(...ks.map((k) => kwPos(reqL, k))) })).filter((x) => x.pos < Infinity).sort((a, b) => /^(empty-states|errors-and-recovery)$/.test(a.slug) - /^(empty-states|errors-and-recovery)$/.test(b.slug) || a.pos - b.pos).slice(0, 3).map((x) => x.slug);
         const opener = `Quick design: ${v("kind")} for ${v("audience")}, ${v("surface")}. No money, personal data or disclosure. Say "full" for the full process.`;
         const o = ["## Syntropy brief: quick", "", "Say this one line to the person (in their language; it states your guesses so they can correct them), then start designing in the same reply:", "", `> ${opener}`, ""];
         for (const q of intake.questions) o.push(`- **${q.ask.split("?")[0]}:** ${label(q, filled[q.id])}${assumed.includes(q.id) ? " (assumed)" : ""}`);
@@ -36887,8 +36888,8 @@ function buildTools(K) {
           "## Do now",
           "",
           "1. Do not ask the intake questions and do not wait for a yes. Skip research and the options round.",
-          "2. One `lookup` call for the whole job: every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.",
-          "3. Design in the medium asked for, with every rule: Syntropy components and exact variants, semantic tokens, Arabic RTL first, all states (empty, loading, error, success, disabled), one primary action, Western digits, minimal copy.",
+          cues.length ? `2. One \`lookup\` call for the whole job, with \`patterns: ${JSON.stringify(cues)}\` (the existing Safqah patterns for this job: follow their layout, regions and states) and every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.` : "2. One `lookup` call for the whole job: the existing Safqah pattern if one fits (`get_pattern()` lists them; follow its layout and states), and every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.",
+          "3. Design in the medium asked for. Cover every state the pattern lists for this job, not only the obvious one. Keep every rule: Syntropy components and exact variants, semantic tokens, Arabic RTL first, all states (empty, loading, error, success, disabled), one primary action, Western digits, minimal copy.",
           "4. `lint_ui` on code (with `path` if you wrote a file, so the code is not sent twice), then the quick self-review (syntropy-ux-review quick mode). Fix what it finds.",
           "5. Short handoff, about 15 lines: components and variants, tokens, states, Arabic and English copy, open questions. The long handoff only when asked.",
           "",
@@ -37587,7 +37588,7 @@ ${more.join("\n")}` : ""}`, `Read the full file \`${best.f}\` for the rest.`);
       tokens: external_exports.array(external_exports.string()).max(12).optional().describe('Token intents, e.g. ["card surface", "muted text", "gap between text and buttons"].'),
       icons: external_exports.array(external_exports.string()).max(8).optional().describe('Icon meanings, e.g. ["wallet", "close"].'),
       guidelines: external_exports.array(external_exports.string()).max(4).optional().describe('Guideline topics, e.g. ["empty states", "error messages"].'),
-      patterns: external_exports.array(external_exports.string()).max(2).optional().describe('Pattern names, e.g. ["back-office tables"].')
+      patterns: external_exports.array(external_exports.string()).max(3).optional().describe('Pattern names, e.g. ["back-office tables"].')
     },
     async ({ components = [], tokens = [], icons = [], guidelines = [], patterns = [] } = {}) => {
       const parts = [];
@@ -37618,7 +37619,7 @@ ${more.join("\n")}` : ""}`, `Read the full file \`${best.f}\` for the rest.`);
         parts.push(t.join("\n\n"));
       }
       for (const n of guidelines) parts.push(clip(await textOf("get_guideline", { topic: n }), 2600));
-      for (const n of patterns) parts.push(clip(await textOf("get_pattern", { name: n }), 3500));
+      for (const n of patterns) parts.push(clip(await textOf("get_pattern", { name: n }), 5500));
       if (!parts.length) return ok("Pass at least one of components, tokens, icons, guidelines or patterns, as arrays.");
       const text = parts.join("\n\n---\n\n");
       return { content: [{ type: "text", text: text.length > 32e3 ? clip(text, 32e3) : text }] };

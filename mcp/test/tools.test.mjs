@@ -103,6 +103,15 @@ test('start_intake: a small request is quick, with guesses and no question', asy
   }
 });
 
+test('start_intake: the quick brief names the existing patterns for the job', async () => {
+  const c = await text('start_intake', { request: 'design the loading and error states for the deals list on web' });
+  assert.match(c, /patterns: \["deal-list","errors-and-recovery"\]/);
+  const a = await text('start_intake', { request: 'a back-office approval card for the compliance team' });
+  assert.match(a, /"backoffice-tables"/);
+  const none = await text('start_intake', { request: 'a small badge' });
+  assert.match(none, /get_pattern\(\)/);
+});
+
 test('start_intake: money, returns, fees, personal data, disclosure and flows are always full', async () => {
   for (const request of [
     'design the withdraw to bank screen in the app',

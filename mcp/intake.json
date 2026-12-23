@@ -75,6 +75,20 @@
     "fullStakes": ["money-movement", "personal-data", "regulated-disclosure"],
     "fullKeywords": ["return", "returns", "profit", "profits", "fee", "fees", "vat", "yield", "irr", "zakah", "zakat", "عائد", "العائد", "عوائد", "ربح", "أرباح", "رسوم", "ضريبة", "زكاة"],
     "fullScreens": 4,
+    "patternCues": {
+      "deal-list": ["deals list", "deal list", "deals tab", "list of deals", "قائمة الصفقات", "قائمة الفرص"],
+      "deal-page": ["deal page", "deal details", "صفحة الصفقة", "تفاصيل الصفقة"],
+      "portfolio": ["portfolio", "my investments", "محفظتي", "استثماراتي"],
+      "backoffice-tables": ["back-office", "backoffice", "back office", "admin", "approval", "review card", "table", "لوحة التحكم", "جدول"],
+      "empty-states": ["empty", "no data", "nothing yet", "no investments", "فارغ", "فارغة", "لا يوجد"],
+      "errors-and-recovery": ["error", "errors", "failed", "failure", "offline", "retry", "loading", "خطأ", "فشل", "تحميل"],
+      "forms": ["form", "field", "fields", "input", "نموذج", "حقل"],
+      "settings-and-profile": ["settings", "profile", "الإعدادات", "الملف الشخصي"],
+      "notifications-and-permissions": ["notification", "notifications", "permission", "إشعار", "الإشعارات"],
+      "charts-and-dashboards": ["chart", "charts", "dashboard", "graph", "رسم بياني"],
+      "goals": ["goal", "goals", "الهدف"],
+      "onboarding-and-sign-in": ["sign in", "sign-in", "login", "log in", "onboarding", "تسجيل الدخول"]
+    },
     "defaults": { "kind": "new-screen", "audience": "retail-investor", "surface": "app-compact", "job": "Help the person finish this task without confusion", "existing": "none", "stakes": ["none"] }
   },
   "stakeGuidelines": {

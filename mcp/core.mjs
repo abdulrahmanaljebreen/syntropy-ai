@@ -424,11 +424,13 @@ function buildTools(K) {
         const opener = `Quick design: ${v('kind')} for ${v('audience')}, ${v('surface')}. No money, personal data or disclosure. Say "full" for the full process.`;
         const o = ['## Syntropy brief: quick', '', 'Say this one line to the person (in their language; it states your guesses so they can correct them), then start designing in the same reply:', '', `> ${opener}`, ''];
         for (const q of intake.questions) o.push(`- **${q.ask.split('?')[0]}:** ${label(q, filled[q.id])}${assumed.includes(q.id) ? ' (assumed)' : ''}`);
+        const aboutStates = /\b(states?|loading|error|errors|empty|offline|failed|failure|retry|skeleton)\b|حالة|حالات|تحميل|خطأ|فارغ/i.test(req);
         o.push('', '## Do now', '',
           '1. Do not ask the intake questions and do not wait for a yes. Skip research and the options round.',
           cues.length
             ? `2. One \`lookup\` call for the whole job, with \`patterns: ${JSON.stringify(cues)}\` (the existing Safqah patterns for this job: follow their layout, regions and states) and every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.`
             : '2. One `lookup` call for the whole job: the existing Safqah pattern if one fits (`get_pattern()` lists them; follow its layout and states), and every component, token intent, icon and guideline you need, in arrays. Add a second call only for something the first one missed.',
+          ...(aboutStates ? ['2b. This job is about states. Add `guidelines: ["states"]` to the lookup (the full state ladder), then write the list of every state that applies before designing: first load, refresh, partial, empty versus error, retry failed again, recovered, offline, slow. Design each one on the list.'] : []),
           '3. Design in the medium asked for. Cover every state the pattern lists for this job, not only the obvious one. Keep every rule: Syntropy components and exact variants, semantic tokens, Arabic RTL first, all states (empty, loading, error, success, disabled), one primary action, Western digits, minimal copy.',
           '4. `lint_ui` on code (with `path` if you wrote a file, so the code is not sent twice), then the quick self-review (syntropy-ux-review quick mode). Fix what it finds.',
           '5. Short handoff, about 15 lines: components and variants, tokens, states, Arabic and English copy, open questions. The long handoff only when asked.',

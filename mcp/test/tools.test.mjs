@@ -108,6 +108,8 @@ test('start_intake: the quick brief names the existing patterns for the job', as
   assert.match(c, /patterns: \["deal-list","errors-and-recovery"\]/);
   const a = await text('start_intake', { request: 'a back-office approval card for the compliance team' });
   assert.match(a, /"backoffice-tables"/);
+  assert.match(c, /guidelines: \["states"\]/);
+  assert.doesNotMatch(a, /guidelines: \["states"\]/);
   const none = await text('start_intake', { request: 'a small badge' });
   assert.match(none, /get_pattern\(\)/);
 });

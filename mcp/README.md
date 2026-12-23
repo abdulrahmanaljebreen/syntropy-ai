@@ -6,7 +6,8 @@ Serves Syntropy, the Safqah design system, to any MCP-capable agent: Claude Code
 
 | Tool | What it does |
 |---|---|
-| `start_intake` | The /syntropy interview: one question at a time, then a brief and next steps. Start here. |
+| `start_intake` | Start here. Sizes the work: quick work gets a brief with stated guesses and no questions; full work (flows, money, returns, fees, personal data, disclosure) gets the interview, one question at a time, then a brief. |
+| `lookup` | One call for a whole job: arrays of components, token intents, icons, guideline topics and patterns. Replaces many single calls. |
 | `search_components` | Fuzzy search components by name, page, family, description, prop names. |
 | `get_component` | Props table, variants, Figma link, example images and guide (or one guide section). |
 | `find_tokens` | Tokens by intent ("muted text", "card surface", "error border"). Semantic first. |

@@ -53,9 +53,9 @@
       "ask": "What is at stake? Pick all that apply.",
       "type": "multi",
       "choices": [
-        { "value": "money-movement", "label": "Money movement", "keywords": ["payment", "pay", "invest", "withdraw", "deposit", "transfer", "payout", "wallet", "refund", "دفع", "سحب", "إيداع", "تحويل", "محفظة", "استثمار"] },
-        { "value": "personal-data", "label": "Personal data", "keywords": ["kyc", "identity", "national id", "iban", "personal", "phone number", "address", "nafath", "نفاذ", "هوية", "آيبان", "بيانات شخصية"] },
-        { "value": "regulated-disclosure", "label": "Regulated disclosure", "keywords": ["disclosure", "cma", "sharia", "shariah", "risk", "prospectus", "offering", "terms", "إفصاح", "هيئة السوق", "شرعي", "مخاطر", "نشرة"] },
+        { "value": "money-movement", "label": "Money movement", "keywords": ["payment", "pay", "invest", "withdraw", "deposit", "transfer", "payout", "wallet", "refund", "cash-out", "cash out", "checkout", "reserve", "reservation", "دفع", "سحب", "إيداع", "تحويل", "محفظة", "استثمار", "حجز"] },
+        { "value": "personal-data", "label": "Personal data", "keywords": ["kyc", "identity", "national id", "iban", "personal", "phone number", "address", "nafath", "consent", "نفاذ", "هوية", "آيبان", "بيانات شخصية", "موافقة"] },
+        { "value": "regulated-disclosure", "label": "Regulated disclosure", "keywords": ["disclosure", "cma", "sharia", "shariah", "risk warning", "risk disclosure", "risk level", "prospectus", "offering", "terms and conditions", "إفصاح", "هيئة السوق", "شرعي", "تحذير المخاطر", "إفصاح المخاطر", "نشرة"] },
         { "value": "deadline", "label": "A deadline", "keywords": ["deadline", "urgent", "asap", "by friday", "this week", "موعد", "عاجل"] },
         { "value": "none", "label": "None of these", "keywords": [] }
       ]
@@ -66,7 +66,30 @@
     "new-flow": ["research_plan", "get_pattern", "get_guideline", "search_components", "find_tokens", "lint_ui"],
     "change-live": ["get_component", "get_guideline", "find_tokens", "lint_ui"],
     "review": ["lint_ui", "get_guideline", "get_component", "find_tokens"],
-    "explanation": ["get_component", "get_guideline", "get_pattern", "find_links"]
+    "explanation": ["get_component", "get_guideline", "get_pattern", "find_links"],
+    "quick": ["lookup", "lint_ui"]
+  },
+  "sizing": {
+    "about": "Quick skips the interview, research, options and the long handoff, never the rules, lint or self-review. Full is forced for flows, more than three screens, a set of states for a whole screen, money, returns or fees, personal data and regulated disclosure.",
+    "fullKinds": ["new-flow"],
+    "fullStakes": ["money-movement", "personal-data", "regulated-disclosure"],
+    "fullKeywords": ["return", "returns", "profit", "profits", "fee", "fees", "vat", "yield", "irr", "zakah", "zakat", "عائد", "العائد", "عوائد", "ربح", "أرباح", "رسوم", "ضريبة", "زكاة"],
+    "fullScreens": 4,
+    "patternCues": {
+      "deal-list": ["deals list", "deal list", "deals tab", "list of deals", "قائمة الصفقات", "قائمة الفرص"],
+      "deal-page": ["deal page", "deal details", "صفحة الصفقة", "تفاصيل الصفقة"],
+      "portfolio": ["portfolio", "my investments", "محفظتي", "استثماراتي"],
+      "backoffice-tables": ["back-office", "backoffice", "back office", "admin", "approval", "review card", "table", "لوحة التحكم", "جدول"],
+      "empty-states": ["empty", "no data", "nothing yet", "no investments", "فارغ", "فارغة", "لا يوجد"],
+      "errors-and-recovery": ["error", "errors", "failed", "failure", "offline", "retry", "loading", "خطأ", "فشل", "تحميل"],
+      "forms": ["form", "field", "fields", "input", "نموذج", "حقل"],
+      "settings-and-profile": ["settings", "profile", "الإعدادات", "الملف الشخصي"],
+      "notifications-and-permissions": ["notification", "notifications", "permission", "إشعار", "الإشعارات"],
+      "charts-and-dashboards": ["chart", "charts", "dashboard", "graph", "رسم بياني"],
+      "goals": ["goal", "goals", "الهدف"],
+      "onboarding-and-sign-in": ["sign in", "sign-in", "login", "log in", "onboarding", "تسجيل الدخول"]
+    },
+    "defaults": { "kind": "new-screen", "audience": "retail-investor", "surface": "app-compact", "job": "Help the person finish this task without confusion", "existing": "none", "stakes": ["none"] }
   },
   "stakeGuidelines": {
     "money-movement": "money movement, confirmation, fees",

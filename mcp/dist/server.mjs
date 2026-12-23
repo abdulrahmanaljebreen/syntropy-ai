@@ -36753,6 +36753,8 @@ function sizeWork(sizing, resolved, reqL = "") {
   for (const s of stakes) reasons.push(names[s] || s);
   const kw = (sizing.fullKeywords || []).filter((k) => kwPos(reqL, k) < Infinity);
   if (kw.length) reasons.push(`returns, fees or profit ("${kw[0]}")`);
+  const stateWords = ["loading", "error", "errors", "empty", "offline", "skeleton", "\u062A\u062D\u0645\u064A\u0644", "\u062E\u0637\u0623", "\u0641\u0627\u0631\u063A"].filter((k) => kwPos(reqL, k) < Infinity);
+  if (kwPos(reqL, "states") < Infinity || reqL.includes("\u062D\u0627\u0644\u0627\u062A") || stateWords.length >= 2) reasons.push("a set of states for a whole screen");
   const m = /(\d+)\s*(screens|شاشات)/.exec(reqL);
   if (m && Number(m[1]) >= (sizing.fullScreens || 4)) reasons.push(`${m[1]} screens`);
   return { full: reasons.length > 0, reasons };

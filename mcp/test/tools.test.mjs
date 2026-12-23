@@ -94,6 +94,7 @@ test('start_intake: a small request is quick, with guesses and no question', asy
     'design a back-office approval card where a compliance officer accepts or rejects a PEP investor, with the list of risk factors',
     'design the empty state of the portfolio tab in the app',
     'صمم حالة التحميل لقائمة الصفقات في الويب',
+    'the empty state of the goals tab',
   ]) {
     const out = await text('start_intake', { request });
     assert.match(out, /Syntropy brief: quick/, request);
@@ -104,8 +105,9 @@ test('start_intake: a small request is quick, with guesses and no question', asy
 });
 
 test('start_intake: the quick brief names the existing patterns for the job', async () => {
-  const c = await text('start_intake', { request: 'design the loading and error states for the deals list on web' });
+  const c = await text('start_intake', { request: 'design the loading state for the deals list on web' });
   assert.match(c, /patterns: \["deal-list","errors-and-recovery"\]/);
+  assert.match(c, /Syntropy brief: quick/);
   const a = await text('start_intake', { request: 'a back-office approval card for the compliance team' });
   assert.match(a, /"backoffice-tables"/);
   assert.match(c, /guidelines: \["states"\]/);
@@ -124,6 +126,9 @@ test('start_intake: money, returns, fees, personal data, disclosure and flows ar
     'the onboarding flow',
     'design 5 screens for goals',
     'شاشة سحب الأرباح',
+    'design the loading and error states for the deals list on web',
+    'all the states for the portfolio screen',
+    'صمم حالات الخطأ لقائمة الصفقات',
   ]) {
     const out = await text('start_intake', { request, size: 'quick' });
     assert.doesNotMatch(out, /Syntropy brief: quick/, request);

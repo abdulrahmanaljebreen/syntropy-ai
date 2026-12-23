@@ -70,7 +70,7 @@
     "quick": ["lookup", "lint_ui"]
   },
   "sizing": {
-    "about": "Quick skips the interview, research, options and the long handoff, never the rules, lint or self-review. Full is forced for flows, more than three screens, money, returns or fees, personal data and regulated disclosure.",
+    "about": "Quick skips the interview, research, options and the long handoff, never the rules, lint or self-review. Full is forced for flows, more than three screens, a set of states for a whole screen, money, returns or fees, personal data and regulated disclosure.",
     "fullKinds": ["new-flow"],
     "fullStakes": ["money-movement", "personal-data", "regulated-disclosure"],
     "fullKeywords": ["return", "returns", "profit", "profits", "fee", "fees", "vat", "yield", "irr", "zakah", "zakat", "عائد", "العائد", "عوائد", "ربح", "أرباح", "رسوم", "ضريبة", "زكاة"],

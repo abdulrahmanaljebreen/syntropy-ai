@@ -299,6 +299,9 @@ export function sizeWork(sizing, resolved, reqL = '') {
   for (const s of stakes) reasons.push(names[s] || s);
   const kw = (sizing.fullKeywords || []).filter((k) => kwPos(reqL, k) < Infinity);
   if (kw.length) reasons.push(`returns, fees or profit ("${kw[0]}")`);
+  // A whole set of states for a screen is several designs in one; full covers them more thoroughly.
+  const stateWords = ['loading', 'error', 'errors', 'empty', 'offline', 'skeleton', 'تحميل', 'خطأ', 'فارغ'].filter((k) => kwPos(reqL, k) < Infinity);
+  if (kwPos(reqL, 'states') < Infinity || reqL.includes('حالات') || stateWords.length >= 2) reasons.push('a set of states for a whole screen');
   const m = /(\d+)\s*(screens|شاشات)/.exec(reqL);
   if (m && Number(m[1]) >= (sizing.fullScreens || 4)) reasons.push(`${m[1]} screens`);
   return { full: reasons.length > 0, reasons };

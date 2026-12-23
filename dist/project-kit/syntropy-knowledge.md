@@ -52,8 +52,8 @@ Arabic triggers count too: «ابحث» = research, «راجع» = review, «ا�
 
 ### Step 1. Size the work: quick or full (`references/intake.md`)
 If the Syntropy MCP is connected, call `start_intake` with the request; it sizes the work and says what to do. Otherwise size it here:
-- **Full** when any of these hold: a new flow; more than three screens; money moves (invest, reserve, pay, withdraw, wallet, payout, refund); returns, profit, fees, VAT or zakah are shown; personal data or consent is collected; regulated disclosure (risk warning, Sharia, CMA, terms); or the person says "full". Quick can never be chosen for these, even when asked.
-- **Quick** for everything else: a card, a section, a fix, one simple screen, empty, loading and error states, back-office cards and tables.
+- **Full** when any of these hold: a new flow; more than three screens; a set of states for a whole screen ("loading and error states for the deals list"); money moves (invest, reserve, pay, withdraw, wallet, payout, refund); returns, profit, fees, VAT or zakah are shown; personal data or consent is collected; regulated disclosure (risk warning, Sharia, CMA, terms); or the person says "full". Quick can never be chosen for these, even when asked.
+- **Quick** for everything else: a card, a section, a fix, one simple screen, a single state (an empty state), back-office cards and tables.
 
 **Quick** skips the interview, the brief confirmation, research, options and the long handoff. It never skips the existing pattern for the job (`get_pattern`, or `syntropy-patterns`: follow its layout and every state it lists), components, tokens, the 15 rules, the spacing rules, states, lint or self-review. Open with one line that states your guesses, in the person's language, then design in the same reply: *"Quick design: back-office card for the compliance team. No money, personal data or disclosure. Say 'full' for the full process."* If they say "full", or the work turns out to touch money or disclosure, switch to full and keep what they told you.
 

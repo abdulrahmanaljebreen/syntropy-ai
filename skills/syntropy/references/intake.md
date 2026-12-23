@@ -5,12 +5,12 @@ How to size new work and, for full work, run the `/syntropy` interview: six ques
 ## Quick or full, first
 | Size | When | What happens |
 |---|---|---|
-| Full | A new flow; more than three screens; money moves; returns, profit, fees, VAT or zakah are shown; personal data or consent; regulated disclosure (risk warning, Sharia, CMA, terms); or the person says "full" | The interview below, the brief and its confirmation, research, options, design, self-review, full handoff |
-| Quick | Anything else: a card, a section, a fix, one simple screen, states, back-office cards and tables | No questions. One line states the guesses, then design at once. Same components, tokens, rules, states, lint and self-review. Short handoff |
+| Full | A new flow; more than three screens; a set of states for a whole screen; money moves; returns, profit, fees, VAT or zakah are shown; personal data or consent; regulated disclosure (risk warning, Sharia, CMA, terms); or the person says "full" | The interview below, the brief and its confirmation, research, options, design, self-review, full handoff |
+| Quick | Anything else: a card, a section, a fix, one simple screen, a single state, back-office cards and tables | No questions. One line states the guesses, then design at once. Same components, tokens, rules, states, lint and self-review. Short handoff |
 
 Quick opener, in the person's language: *"Quick design: empty portfolio state for retail investors, app. No money, personal data or disclosure. Say 'full' for the full process."* «تصميم سريع: حالة المحفظة الفارغة للمستثمر الفرد في التطبيق. لا يوجد تحويل أموال أو بيانات شخصية أو إفصاح. قل «كامل» للعملية الكاملة.»
 
-Quick is never allowed for full cases, even when asked. Why: these are the cases where a wrong guess costs money or breaks a rule. Guesses for quick when the request says nothing: a new screen, retail investor, app compact, no stakes.
+Quick is never allowed for full cases, even when asked. Why: these are the cases where a wrong guess costs money or breaks a rule, and (for state sets) where the full process was measurably more thorough. Guesses for quick when the request says nothing: a new screen, retail investor, app compact, no stakes.
 
 ## Rules
 1. Ask **one question per message**, never two. Why: batched questions get half-answered and feel like a form.

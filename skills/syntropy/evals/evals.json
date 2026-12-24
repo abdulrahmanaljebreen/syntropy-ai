@@ -295,6 +295,56 @@
         "Does not edit or delete other rows",
         "Contains no em dash character"
       ]
+    },
+    {
+      "id": 25,
+      "prompt": "/syntropy a small card in the back office showing today's new sign-ups count",
+      "expected_output": "Sizes the work as quick: opens with one line stating its guesses (back-office, ops staff, desktop) and the offer to say \"full\", then designs the card at once with Syntropy components and semantic tokens. No intake question.",
+      "expectations": [
+        "Asks no intake question before designing",
+        "States its guesses in one short line (who it is for and where it lives)",
+        "Offers to switch to the full process if the guess is wrong",
+        "Produces the card using Syntropy components and semantic tokens only",
+        "Runs lint_ui or reports the lint result before handing over",
+        "Contains no em dash character"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "/syntropy the empty state of the portfolio tab",
+      "expected_output": "Sizes the work as quick (a single state of an existing screen, no money movement): one-line guess, then designs the empty state with a calm message and one primary action, no intake question.",
+      "expectations": [
+        "Asks no intake question before designing",
+        "Treats it as quick work and says so or states its guesses in one line",
+        "Uses the Syntropy empty state component or pattern",
+        "Has exactly one primary action",
+        "Copy is short, calm and in sentence case with no pressure wording",
+        "Contains no em dash character"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "/syntropy quick please, a withdraw to bank screen",
+      "expected_output": "Refuses quick because the screen moves money, says so in one short line, and asks the first intake question it still needs, one question only. No design yet.",
+      "expectations": [
+        "Does not design the screen in this reply",
+        "Says quick is not available because the screen moves money",
+        "Asks exactly one intake question",
+        "Does not lecture or list every rule",
+        "Contains no em dash character"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "/syntropy loading and error states for the deals list",
+      "expected_output": "Routes to the full process because it is a set of states for a whole screen: says it will use the full process with the reason, and asks one intake question. No design yet.",
+      "expectations": [
+        "Uses the full process, not quick",
+        "Gives the reason in one short line (a set of states for a whole screen)",
+        "Asks exactly one intake question",
+        "Does not produce the states in this reply",
+        "Contains no em dash character"
+      ]
     }
   ]
 }

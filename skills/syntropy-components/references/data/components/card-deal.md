@@ -17,7 +17,11 @@ The investment deal card - media, exclusivity, status, headline, highlights, ROI
 | CardDeal / Metric | [3019:148](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3019-148) | set | 2 | yes | `knowledge/examples/components/card-deal/card-deal-metric.png` |
 | CardDeal / Headline | [3036:316](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3036-316) | set | 2 | yes | `knowledge/examples/components/card-deal/card-deal-headline.png` |
 | CardDeal / Highlights | [3040:332](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3040-332) | set | 2 | yes | `knowledge/examples/components/card-deal/card-deal-highlights.png` |
-| CardDeal / Media | [3048:330](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3048-330) | set | 2 | yes | `knowledge/examples/components/card-deal/card-deal-media.png` |
+| CardDeal / Media | [3048:330](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=3048-330) | set | 3 | yes | `knowledge/examples/components/card-deal/card-deal-media.png` |
+| CardDeal / Overlay Title | [6943:794](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6943-794) | set | 2 | no | `knowledge/examples/components/card-deal/card-deal-overlay-title.png` |
+| CardDeal / Overlay Metric | [6943:807](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6943-807) | set | 4 | no | `knowledge/examples/components/card-deal/card-deal-overlay-metric.png` |
+| CardDeal / KPI Strip | [6943:5914](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6943-5914) | set | 2 | no | `knowledge/examples/components/card-deal/card-deal-kpi-strip.png` |
+| CardDeal / Feature | [6944:925](https://www.figma.com/design/a7Z956YZy9n6f9uz5DK16Y?node-id=6944-925) | set | 2 | no | `knowledge/examples/components/card-deal/card-deal-feature.png` |
 
 ### CardDeal
 
@@ -130,7 +134,59 @@ Accessibility: Decorative when the title is present (empty alt); otherwise descr
 
 | Property in Figma | Code name | Type | Values | Default |
 | --- | --- | --- | --- | --- |
-| Size | `size` | variant | Hero, Thumb | Hero |
+| Size | `size` | variant | Hero, Thumb, Feature | Hero |
+
+### CardDeal / Overlay Title
+
+Deal name and highlights set on a photo. White title, 70% white highlights on one line.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Title | `title` | text |  | مشروع رابية نجد |
+| Highlights | `highlights` | text |  | عائد عالي • 14 سنة خبرة تطوير • ضمانات ثلاثة أضعاف التمويل |
+| Direction | `direction` | variant | RTL, LTR | RTL |
+
+### CardDeal / Overlay Metric
+
+Label over value for the frosted KPI strip. Brand tone shows the return in light green.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Label | `label` | text |  | عائد الاستثمار |
+| Value | `value` | text |  | 12% - 29% |
+| Tone | `tone` | variant | Default, Brand | Default |
+| Direction | `direction` | variant | RTL, LTR | RTL |
+
+### CardDeal / KPI Strip
+
+Frosted strip at the bottom of the feature card: return, term and the open arrow. Composes Overlay Metric, Divider and the Syntropy arrow icon.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Direction | `direction` | variant | RTL, LTR | RTL |
+
+### CardDeal / Feature
+
+App Store style deal card for the Deals home. Full photo, tags and the qualified badge on top, title and highlights, then the frosted KPI strip. Tapping it grows the card into the deal page photo. Built from Media (Feature), Deal_Tags, Overlay Title and KPI Strip.
+
+Tint: the scrim and the kpis strip take the colour of the photo (a dark tone sampled from its lower part), so the glass reads as part of the picture. Override both per card when the photo changes.
+
+> Not published to the Figma library. Use it by name everywhere; in another Figma file take its published route or copy it from the Syntropy file (syntropy-components, unpublished.md).
+
+| Property in Figma | Code name | Type | Values | Default |
+| --- | --- | --- | --- | --- |
+| Qualified | `qualified` | boolean |  | true |
+| Tag 1 | `tag1` | boolean |  | true |
+| Tag 2 | `tag2` | boolean |  | true |
+| Tag 3 | `tag3` | boolean |  | true |
+| Media image | `mediaImage` | instance swap | default Size=Feature | 6943:808 |
+| Direction | `direction` | variant | RTL, LTR | RTL |
 
 ## Guide from the doc page
 
@@ -263,7 +319,134 @@ Context and decisions behind this component.
 
 > **The media is a swappable placeholder - drop the deal photo into the CardDeal/Media instance per deal.:** Callout body text. Use this to highlight important information, do/don't guidance, tips, or warnings within documentation.
 
+### Overview
+
+CardDeal / Feature presents one deal as a large photo card in the Deals home list. It carries the same information as CardDeal Hero: name, highlights, tags, the qualified badge, return and term. Use it where the deal should lead visually, and open the deal page from it with the card to page transition.
+
+### Atomic architecture
+
+The organism only arranges atoms: Media (Feature), Deal_Tags for tags and the qualified badge, Overlay Title, and the KPI Strip molecule, which composes two Overlay Metric atoms, Divider and the Syntropy arrow icon.
+
+Media · Size=Feature
+
+Deal_Tags · Basic and Type7
+
+Overlay Title
+
+Overlay Metric · Brand and Default
+
+KPI Strip (molecule)
+
+### Examples
+
+The three live deals. Tags and the qualified badge follow each deal.
+
+مشروع رابية نجد · qualified · 3 tags
+
+برج الندى · qualified · 2 tags
+
+أفق اليمامة تاور · 1 tag
+
+### Qualified and tags
+
+Qualified switches the badge. Tag 1, Tag 2 and Tag 3 show up to three Deal_Tags; text and icon are overridable on each.
+
+Qualified on · Tag 1-3 on
+
+Qualified off · Tag 3 only
+
+Qualified on · tags off
+
+### Direction - RTL and LTR
+
+RTL is the default. LTR mirrors the layout: badge on the left, tags on the right, arrow pointing right.
+
+Direction=RTL
+
+Direction=LTR
+
+### Properties
+
+Configure the card with component properties.
+
+- Qualified (boolean) - shows the Deal_Tags qualified badge. Off for standard users.
+- Tag 1 · Tag 2 · Tag 3 (boolean) - up to three Deal_Tags; override text and icon on each.
+- Media image (instance swap) - the photo. Defaults to Media / Feature, 358×430, Radius/20.
+- Title, Highlights, Label and Value - text properties on the nested Overlay Title and Overlay Metric atoms.
+
+### Code examples
+
+Flutter usage of the feature card and its transition.
+
+### Feature card
+
+```dart
+SafqahCardDeal.feature(
+  name: 'مشروع رابية نجد',
+  highlights: ['عائد عالي', '14 سنة خبرة تطوير', 'ضمانات ثلاثة أضعاف التمويل'],
+  tags: [DealTag.distributions, DealTag.multipleTerms, DealTag.mortgage],
+  qualified: true,
+  roi: '12% - 29%',
+  term: '6 - 12 شهر',
+  image: const AssetImage('assets/img/rabia.jpg'),
+  onTap: () => openDeal(deal),
+)
+```
+
+### Card to page transition
+
+```dart
+Navigator.of(context).push(DealRoute(
+  deal,
+  origin: cardRect, // the card grows from here
+  duration: const Duration(milliseconds: 950),
+  reverseDuration: const Duration(milliseconds: 820),
+  curve: const SpringCurve(damping: 0.9, omega: 6.5),
+));
+```
+
+### Usage - Do and Don’t
+
+Where the feature card fits and where it does not.
+
+Do
+
+Use one feature card per deal in the Deals home list, full width, 24 between cards.
+
+Don’t
+
+Don’t show the qualified badge to standard users; switch Qualified off for them.
+
+Do
+
+Use the same photo in the deal page header, so the card grows into it as one object.
+
+Don’t
+
+Don’t add text or buttons on the photo outside the scrim and the frosted strip; they lose contrast on bright photos.
+
+### Resources
+
+- CardDeal / Overlay Title (atom)
+- CardDeal / Overlay Metric (atom)
+- CardDeal / Media · Feature (atom)
+- CardDeal / KPI Strip (molecule)
+- Deal_Tags (tags and qualified)
+- Divider (04h)
+- CardDeal (Hero and Row)
+- CardDeal / Feature - component set
+
+### Notes from the maintainer
+
+Context and decisions behind this component.
+
+> **Built only from atoms: Media, Deal_Tags, Overlay Title and the KPI Strip molecule.:** Callout body text. Use this to highlight important information, do/don't guidance, tips, or warnings within documentation.
+
+> **Same content as CardDeal Hero; only the layout changes, so both live side by side.:** Callout body text. Use this to highlight important information, do/don't guidance, tips, or warnings within documentation.
+
+> **Use the same photo on the deal page header so the grow transition reads as one object.:** Callout body text. Use this to highlight important information, do/don't guidance, tips, or warnings within documentation.
+
 ## Sources
 
-- Figma page 69:942, doc frame 3053:344
+- Figma page 69:942, doc frame 3053:344, 6944:1291
 - Manifest: `knowledge/components/index.json`
